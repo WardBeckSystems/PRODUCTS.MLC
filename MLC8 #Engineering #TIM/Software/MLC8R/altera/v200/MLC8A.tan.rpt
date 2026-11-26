@@ -1,0 +1,467 @@
+Timing Analyzer report for MLC8A
+Mon Nov 06 12:31:09 2006
+Version 5.1 Build 176 10/26/2005 Service Pack 0.15 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Timing Analyzer Settings
+  4. Clock Settings Summary
+  5. Clock Setup: 'osc_in'
+  6. tsu
+  7. tco
+  8. tpd
+  9. th
+ 10. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2005 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                                                                                                                                             ;
++------------------------------+-------+---------------+----------------------------------+----------------------------------+---------------------------------+------------+----------+--------------+
+; Type                         ; Slack ; Required Time ; Actual Time                      ; From                             ; To                              ; From Clock ; To Clock ; Failed Paths ;
++------------------------------+-------+---------------+----------------------------------+----------------------------------+---------------------------------+------------+----------+--------------+
+; Worst-case tsu               ; N/A   ; None          ; 3.887 ns                         ; data_in1                         ; pwm_demod:inst7|sample_clk_edge ; --         ; osc_in   ; 0            ;
+; Worst-case tco               ; N/A   ; None          ; 10.542 ns                        ; pwm_demod:inst7|latch_counter[1] ; mtr_oe_1                        ; osc_in     ; --       ; 0            ;
+; Worst-case tpd               ; N/A   ; None          ; 10.272 ns                        ; data_in1                         ; mtr_datain_1                    ; --         ; --       ; 0            ;
+; Worst-case th                ; N/A   ; None          ; -3.639 ns                        ; data_in1                         ; pwm_demod:inst7|sample_clk_edge ; --         ; osc_in   ; 0            ;
+; Clock Setup: 'osc_in'        ; N/A   ; None          ; 338.29 MHz ( period = 2.956 ns ) ; blanking_pulse:inst6|counter[8]  ; blanking_pulse:inst6|counter[0] ; osc_in     ; osc_in   ; 0            ;
+; Total number of failed paths ;       ;               ;                                  ;                                  ;                                 ;            ;          ; 0            ;
++------------------------------+-------+---------------+----------------------------------+----------------------------------+---------------------------------+------------+----------+--------------+
+
+
++------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Settings                                                                             ;
++-------------------------------------------------------+--------------------+------+----+-------------+
+; Option                                                ; Setting            ; From ; To ; Entity Name ;
++-------------------------------------------------------+--------------------+------+----+-------------+
+; Device Name                                           ; EP2C5T144C7        ;      ;    ;             ;
+; Timing Models                                         ; Preliminary        ;      ;    ;             ;
+; Number of source nodes to report per destination node ; 10                 ;      ;    ;             ;
+; Number of destination nodes to report                 ; 10                 ;      ;    ;             ;
+; Number of paths to report                             ; 200                ;      ;    ;             ;
+; Report Minimum Timing Checks                          ; Off                ;      ;    ;             ;
+; Use Fast Timing Models                                ; Off                ;      ;    ;             ;
+; Report IO Paths Separately                            ; Off                ;      ;    ;             ;
+; Default hold multicycle                               ; Same As Multicycle ;      ;    ;             ;
+; Cut paths between unrelated clock domains             ; On                 ;      ;    ;             ;
+; Cut off read during write signal paths                ; On                 ;      ;    ;             ;
+; Cut off feedback from I/O pins                        ; On                 ;      ;    ;             ;
+; Report Combined Fast/Slow Timing                      ; Off                ;      ;    ;             ;
+; Ignore Clock Settings                                 ; Off                ;      ;    ;             ;
+; Analyze latches as synchronous elements               ; On                 ;      ;    ;             ;
+; Enable Recovery/Removal analysis                      ; Off                ;      ;    ;             ;
+; Enable Clock Latency                                  ; Off                ;      ;    ;             ;
++-------------------------------------------------------+--------------------+------+----+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Settings Summary                                                                                                                                                             ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; Clock Node Name ; Clock Setting Name ; Type     ; Fmax Requirement ; Early Latency ; Late Latency ; Based on ; Multiply Base Fmax by ; Divide Base Fmax by ; Offset ; Phase offset ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; osc_in          ;                    ; User Pin ; None             ; 0.000 ns      ; 0.000 ns     ; --       ; N/A                   ; N/A                 ; N/A    ;              ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'osc_in'                                                                                                                                                                                                                                                                      ;
++-----------------------------------------+-----------------------------------------------------+---------------------------------------+----------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack                                   ; Actual fmax (period)                                ; From                                  ; To                                     ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-----------------------------------------+-----------------------------------------------------+---------------------------------------+----------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A                                     ; 338.29 MHz ( period = 2.956 ns )                    ; blanking_pulse:inst6|counter[8]       ; blanking_pulse:inst6|counter[4]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.717 ns                ;
+; N/A                                     ; 338.29 MHz ( period = 2.956 ns )                    ; blanking_pulse:inst6|counter[8]       ; blanking_pulse:inst6|counter[5]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.717 ns                ;
+; N/A                                     ; 338.29 MHz ( period = 2.956 ns )                    ; blanking_pulse:inst6|counter[8]       ; blanking_pulse:inst6|counter[7]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.717 ns                ;
+; N/A                                     ; 338.29 MHz ( period = 2.956 ns )                    ; blanking_pulse:inst6|counter[8]       ; blanking_pulse:inst6|counter[6]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.717 ns                ;
+; N/A                                     ; 338.29 MHz ( period = 2.956 ns )                    ; blanking_pulse:inst6|counter[8]       ; blanking_pulse:inst6|counter[3]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.717 ns                ;
+; N/A                                     ; 338.29 MHz ( period = 2.956 ns )                    ; blanking_pulse:inst6|counter[8]       ; blanking_pulse:inst6|counter[2]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.717 ns                ;
+; N/A                                     ; 338.29 MHz ( period = 2.956 ns )                    ; blanking_pulse:inst6|counter[8]       ; blanking_pulse:inst6|counter[1]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.717 ns                ;
+; N/A                                     ; 338.29 MHz ( period = 2.956 ns )                    ; blanking_pulse:inst6|counter[8]       ; blanking_pulse:inst6|counter[11]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.717 ns                ;
+; N/A                                     ; 338.29 MHz ( period = 2.956 ns )                    ; blanking_pulse:inst6|counter[8]       ; blanking_pulse:inst6|counter[10]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.717 ns                ;
+; N/A                                     ; 338.29 MHz ( period = 2.956 ns )                    ; blanking_pulse:inst6|counter[8]       ; blanking_pulse:inst6|counter[9]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.717 ns                ;
+; N/A                                     ; 338.29 MHz ( period = 2.956 ns )                    ; blanking_pulse:inst6|counter[8]       ; blanking_pulse:inst6|counter[8]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.717 ns                ;
+; N/A                                     ; 338.29 MHz ( period = 2.956 ns )                    ; blanking_pulse:inst6|counter[8]       ; blanking_pulse:inst6|counter[0]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.717 ns                ;
+; N/A                                     ; 341.41 MHz ( period = 2.929 ns )                    ; blanking_pulse:inst6|counter[9]       ; blanking_pulse:inst6|counter[4]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.690 ns                ;
+; N/A                                     ; 341.41 MHz ( period = 2.929 ns )                    ; blanking_pulse:inst6|counter[9]       ; blanking_pulse:inst6|counter[5]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.690 ns                ;
+; N/A                                     ; 341.41 MHz ( period = 2.929 ns )                    ; blanking_pulse:inst6|counter[9]       ; blanking_pulse:inst6|counter[7]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.690 ns                ;
+; N/A                                     ; 341.41 MHz ( period = 2.929 ns )                    ; blanking_pulse:inst6|counter[9]       ; blanking_pulse:inst6|counter[6]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.690 ns                ;
+; N/A                                     ; 341.41 MHz ( period = 2.929 ns )                    ; blanking_pulse:inst6|counter[9]       ; blanking_pulse:inst6|counter[3]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.690 ns                ;
+; N/A                                     ; 341.41 MHz ( period = 2.929 ns )                    ; blanking_pulse:inst6|counter[9]       ; blanking_pulse:inst6|counter[2]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.690 ns                ;
+; N/A                                     ; 341.41 MHz ( period = 2.929 ns )                    ; blanking_pulse:inst6|counter[9]       ; blanking_pulse:inst6|counter[1]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.690 ns                ;
+; N/A                                     ; 341.41 MHz ( period = 2.929 ns )                    ; blanking_pulse:inst6|counter[9]       ; blanking_pulse:inst6|counter[11]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.690 ns                ;
+; N/A                                     ; 341.41 MHz ( period = 2.929 ns )                    ; blanking_pulse:inst6|counter[9]       ; blanking_pulse:inst6|counter[10]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.690 ns                ;
+; N/A                                     ; 341.41 MHz ( period = 2.929 ns )                    ; blanking_pulse:inst6|counter[9]       ; blanking_pulse:inst6|counter[9]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.690 ns                ;
+; N/A                                     ; 341.41 MHz ( period = 2.929 ns )                    ; blanking_pulse:inst6|counter[9]       ; blanking_pulse:inst6|counter[8]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.690 ns                ;
+; N/A                                     ; 341.41 MHz ( period = 2.929 ns )                    ; blanking_pulse:inst6|counter[9]       ; blanking_pulse:inst6|counter[0]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.690 ns                ;
+; N/A                                     ; 342.47 MHz ( period = 2.920 ns )                    ; blanking_pulse:inst6|counter[1]       ; blanking_pulse:inst6|counter[4]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.681 ns                ;
+; N/A                                     ; 342.47 MHz ( period = 2.920 ns )                    ; blanking_pulse:inst6|counter[1]       ; blanking_pulse:inst6|counter[5]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.681 ns                ;
+; N/A                                     ; 342.47 MHz ( period = 2.920 ns )                    ; blanking_pulse:inst6|counter[1]       ; blanking_pulse:inst6|counter[7]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.681 ns                ;
+; N/A                                     ; 342.47 MHz ( period = 2.920 ns )                    ; blanking_pulse:inst6|counter[1]       ; blanking_pulse:inst6|counter[6]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.681 ns                ;
+; N/A                                     ; 342.47 MHz ( period = 2.920 ns )                    ; blanking_pulse:inst6|counter[1]       ; blanking_pulse:inst6|counter[3]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.681 ns                ;
+; N/A                                     ; 342.47 MHz ( period = 2.920 ns )                    ; blanking_pulse:inst6|counter[1]       ; blanking_pulse:inst6|counter[2]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.681 ns                ;
+; N/A                                     ; 342.47 MHz ( period = 2.920 ns )                    ; blanking_pulse:inst6|counter[1]       ; blanking_pulse:inst6|counter[1]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.681 ns                ;
+; N/A                                     ; 342.47 MHz ( period = 2.920 ns )                    ; blanking_pulse:inst6|counter[1]       ; blanking_pulse:inst6|counter[11]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.681 ns                ;
+; N/A                                     ; 342.47 MHz ( period = 2.920 ns )                    ; blanking_pulse:inst6|counter[1]       ; blanking_pulse:inst6|counter[10]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.681 ns                ;
+; N/A                                     ; 342.47 MHz ( period = 2.920 ns )                    ; blanking_pulse:inst6|counter[1]       ; blanking_pulse:inst6|counter[9]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.681 ns                ;
+; N/A                                     ; 342.47 MHz ( period = 2.920 ns )                    ; blanking_pulse:inst6|counter[1]       ; blanking_pulse:inst6|counter[8]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.681 ns                ;
+; N/A                                     ; 342.47 MHz ( period = 2.920 ns )                    ; blanking_pulse:inst6|counter[1]       ; blanking_pulse:inst6|counter[0]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.681 ns                ;
+; N/A                                     ; 345.18 MHz ( period = 2.897 ns )                    ; blanking_pulse:inst6|counter[0]       ; blanking_pulse:inst6|counter[4]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.658 ns                ;
+; N/A                                     ; 345.18 MHz ( period = 2.897 ns )                    ; blanking_pulse:inst6|counter[0]       ; blanking_pulse:inst6|counter[5]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.658 ns                ;
+; N/A                                     ; 345.18 MHz ( period = 2.897 ns )                    ; blanking_pulse:inst6|counter[0]       ; blanking_pulse:inst6|counter[7]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.658 ns                ;
+; N/A                                     ; 345.18 MHz ( period = 2.897 ns )                    ; blanking_pulse:inst6|counter[0]       ; blanking_pulse:inst6|counter[6]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.658 ns                ;
+; N/A                                     ; 345.18 MHz ( period = 2.897 ns )                    ; blanking_pulse:inst6|counter[0]       ; blanking_pulse:inst6|counter[3]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.658 ns                ;
+; N/A                                     ; 345.18 MHz ( period = 2.897 ns )                    ; blanking_pulse:inst6|counter[0]       ; blanking_pulse:inst6|counter[2]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.658 ns                ;
+; N/A                                     ; 345.18 MHz ( period = 2.897 ns )                    ; blanking_pulse:inst6|counter[0]       ; blanking_pulse:inst6|counter[1]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.658 ns                ;
+; N/A                                     ; 345.18 MHz ( period = 2.897 ns )                    ; blanking_pulse:inst6|counter[0]       ; blanking_pulse:inst6|counter[11]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.658 ns                ;
+; N/A                                     ; 345.18 MHz ( period = 2.897 ns )                    ; blanking_pulse:inst6|counter[0]       ; blanking_pulse:inst6|counter[10]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.658 ns                ;
+; N/A                                     ; 345.18 MHz ( period = 2.897 ns )                    ; blanking_pulse:inst6|counter[0]       ; blanking_pulse:inst6|counter[9]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.658 ns                ;
+; N/A                                     ; 345.18 MHz ( period = 2.897 ns )                    ; blanking_pulse:inst6|counter[0]       ; blanking_pulse:inst6|counter[8]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.658 ns                ;
+; N/A                                     ; 345.18 MHz ( period = 2.897 ns )                    ; blanking_pulse:inst6|counter[0]       ; blanking_pulse:inst6|counter[0]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.658 ns                ;
+; N/A                                     ; 356.25 MHz ( period = 2.807 ns )                    ; blanking_pulse:inst6|counter[10]      ; blanking_pulse:inst6|counter[4]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.568 ns                ;
+; N/A                                     ; 356.25 MHz ( period = 2.807 ns )                    ; blanking_pulse:inst6|counter[10]      ; blanking_pulse:inst6|counter[5]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.568 ns                ;
+; N/A                                     ; 356.25 MHz ( period = 2.807 ns )                    ; blanking_pulse:inst6|counter[10]      ; blanking_pulse:inst6|counter[7]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.568 ns                ;
+; N/A                                     ; 356.25 MHz ( period = 2.807 ns )                    ; blanking_pulse:inst6|counter[10]      ; blanking_pulse:inst6|counter[6]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.568 ns                ;
+; N/A                                     ; 356.25 MHz ( period = 2.807 ns )                    ; blanking_pulse:inst6|counter[10]      ; blanking_pulse:inst6|counter[3]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.568 ns                ;
+; N/A                                     ; 356.25 MHz ( period = 2.807 ns )                    ; blanking_pulse:inst6|counter[10]      ; blanking_pulse:inst6|counter[2]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.568 ns                ;
+; N/A                                     ; 356.25 MHz ( period = 2.807 ns )                    ; blanking_pulse:inst6|counter[10]      ; blanking_pulse:inst6|counter[1]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.568 ns                ;
+; N/A                                     ; 356.25 MHz ( period = 2.807 ns )                    ; blanking_pulse:inst6|counter[10]      ; blanking_pulse:inst6|counter[11]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.568 ns                ;
+; N/A                                     ; 356.25 MHz ( period = 2.807 ns )                    ; blanking_pulse:inst6|counter[10]      ; blanking_pulse:inst6|counter[10]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.568 ns                ;
+; N/A                                     ; 356.25 MHz ( period = 2.807 ns )                    ; blanking_pulse:inst6|counter[10]      ; blanking_pulse:inst6|counter[9]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.568 ns                ;
+; N/A                                     ; 356.25 MHz ( period = 2.807 ns )                    ; blanking_pulse:inst6|counter[10]      ; blanking_pulse:inst6|counter[8]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.568 ns                ;
+; N/A                                     ; 356.25 MHz ( period = 2.807 ns )                    ; blanking_pulse:inst6|counter[10]      ; blanking_pulse:inst6|counter[0]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.568 ns                ;
+; N/A                                     ; 360.75 MHz ( period = 2.772 ns )                    ; blanking_pulse:inst6|counter[2]       ; blanking_pulse:inst6|counter[4]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.533 ns                ;
+; N/A                                     ; 360.75 MHz ( period = 2.772 ns )                    ; blanking_pulse:inst6|counter[2]       ; blanking_pulse:inst6|counter[5]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.533 ns                ;
+; N/A                                     ; 360.75 MHz ( period = 2.772 ns )                    ; blanking_pulse:inst6|counter[2]       ; blanking_pulse:inst6|counter[7]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.533 ns                ;
+; N/A                                     ; 360.75 MHz ( period = 2.772 ns )                    ; blanking_pulse:inst6|counter[2]       ; blanking_pulse:inst6|counter[6]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.533 ns                ;
+; N/A                                     ; 360.75 MHz ( period = 2.772 ns )                    ; blanking_pulse:inst6|counter[2]       ; blanking_pulse:inst6|counter[3]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.533 ns                ;
+; N/A                                     ; 360.75 MHz ( period = 2.772 ns )                    ; blanking_pulse:inst6|counter[2]       ; blanking_pulse:inst6|counter[2]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.533 ns                ;
+; N/A                                     ; 360.75 MHz ( period = 2.772 ns )                    ; blanking_pulse:inst6|counter[2]       ; blanking_pulse:inst6|counter[1]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.533 ns                ;
+; N/A                                     ; 360.75 MHz ( period = 2.772 ns )                    ; blanking_pulse:inst6|counter[2]       ; blanking_pulse:inst6|counter[11]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.533 ns                ;
+; N/A                                     ; 360.75 MHz ( period = 2.772 ns )                    ; blanking_pulse:inst6|counter[2]       ; blanking_pulse:inst6|counter[10]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.533 ns                ;
+; N/A                                     ; 360.75 MHz ( period = 2.772 ns )                    ; blanking_pulse:inst6|counter[2]       ; blanking_pulse:inst6|counter[9]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.533 ns                ;
+; N/A                                     ; 360.75 MHz ( period = 2.772 ns )                    ; blanking_pulse:inst6|counter[2]       ; blanking_pulse:inst6|counter[8]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.533 ns                ;
+; N/A                                     ; 360.75 MHz ( period = 2.772 ns )                    ; blanking_pulse:inst6|counter[2]       ; blanking_pulse:inst6|counter[0]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.533 ns                ;
+; N/A                                     ; 378.50 MHz ( period = 2.642 ns )                    ; blanking_pulse:inst6|counter[11]      ; blanking_pulse:inst6|counter[4]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.403 ns                ;
+; N/A                                     ; 378.50 MHz ( period = 2.642 ns )                    ; blanking_pulse:inst6|counter[11]      ; blanking_pulse:inst6|counter[5]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.403 ns                ;
+; N/A                                     ; 378.50 MHz ( period = 2.642 ns )                    ; blanking_pulse:inst6|counter[11]      ; blanking_pulse:inst6|counter[7]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.403 ns                ;
+; N/A                                     ; 378.50 MHz ( period = 2.642 ns )                    ; blanking_pulse:inst6|counter[11]      ; blanking_pulse:inst6|counter[6]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.403 ns                ;
+; N/A                                     ; 378.50 MHz ( period = 2.642 ns )                    ; blanking_pulse:inst6|counter[11]      ; blanking_pulse:inst6|counter[3]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.403 ns                ;
+; N/A                                     ; 378.50 MHz ( period = 2.642 ns )                    ; blanking_pulse:inst6|counter[11]      ; blanking_pulse:inst6|counter[2]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.403 ns                ;
+; N/A                                     ; 378.50 MHz ( period = 2.642 ns )                    ; blanking_pulse:inst6|counter[11]      ; blanking_pulse:inst6|counter[1]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.403 ns                ;
+; N/A                                     ; 378.50 MHz ( period = 2.642 ns )                    ; blanking_pulse:inst6|counter[11]      ; blanking_pulse:inst6|counter[11]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.403 ns                ;
+; N/A                                     ; 378.50 MHz ( period = 2.642 ns )                    ; blanking_pulse:inst6|counter[11]      ; blanking_pulse:inst6|counter[10]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.403 ns                ;
+; N/A                                     ; 378.50 MHz ( period = 2.642 ns )                    ; blanking_pulse:inst6|counter[11]      ; blanking_pulse:inst6|counter[9]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.403 ns                ;
+; N/A                                     ; 378.50 MHz ( period = 2.642 ns )                    ; blanking_pulse:inst6|counter[11]      ; blanking_pulse:inst6|counter[8]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.403 ns                ;
+; N/A                                     ; 378.50 MHz ( period = 2.642 ns )                    ; blanking_pulse:inst6|counter[11]      ; blanking_pulse:inst6|counter[0]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.403 ns                ;
+; N/A                                     ; 378.79 MHz ( period = 2.640 ns )                    ; blanking_pulse:inst6|counter[7]       ; blanking_pulse:inst6|counter[4]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.401 ns                ;
+; N/A                                     ; 378.79 MHz ( period = 2.640 ns )                    ; blanking_pulse:inst6|counter[7]       ; blanking_pulse:inst6|counter[5]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.401 ns                ;
+; N/A                                     ; 378.79 MHz ( period = 2.640 ns )                    ; blanking_pulse:inst6|counter[7]       ; blanking_pulse:inst6|counter[7]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.401 ns                ;
+; N/A                                     ; 378.79 MHz ( period = 2.640 ns )                    ; blanking_pulse:inst6|counter[7]       ; blanking_pulse:inst6|counter[6]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.401 ns                ;
+; N/A                                     ; 378.79 MHz ( period = 2.640 ns )                    ; blanking_pulse:inst6|counter[7]       ; blanking_pulse:inst6|counter[3]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.401 ns                ;
+; N/A                                     ; 378.79 MHz ( period = 2.640 ns )                    ; blanking_pulse:inst6|counter[7]       ; blanking_pulse:inst6|counter[2]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.401 ns                ;
+; N/A                                     ; 378.79 MHz ( period = 2.640 ns )                    ; blanking_pulse:inst6|counter[7]       ; blanking_pulse:inst6|counter[1]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.401 ns                ;
+; N/A                                     ; 378.79 MHz ( period = 2.640 ns )                    ; blanking_pulse:inst6|counter[7]       ; blanking_pulse:inst6|counter[11]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.401 ns                ;
+; N/A                                     ; 378.79 MHz ( period = 2.640 ns )                    ; blanking_pulse:inst6|counter[7]       ; blanking_pulse:inst6|counter[10]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.401 ns                ;
+; N/A                                     ; 378.79 MHz ( period = 2.640 ns )                    ; blanking_pulse:inst6|counter[7]       ; blanking_pulse:inst6|counter[9]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.401 ns                ;
+; N/A                                     ; 378.79 MHz ( period = 2.640 ns )                    ; blanking_pulse:inst6|counter[7]       ; blanking_pulse:inst6|counter[8]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.401 ns                ;
+; N/A                                     ; 378.79 MHz ( period = 2.640 ns )                    ; blanking_pulse:inst6|counter[7]       ; blanking_pulse:inst6|counter[0]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.401 ns                ;
+; N/A                                     ; 381.39 MHz ( period = 2.622 ns )                    ; pwm_demod:inst7|latch_counter[0]      ; pwm_demod:inst7|latch_counter[12]      ; osc_in     ; osc_in   ; None                        ; None                      ; 2.383 ns                ;
+; N/A                                     ; 381.83 MHz ( period = 2.619 ns )                    ; blanking_pulse:inst6|counter[3]       ; blanking_pulse:inst6|counter[4]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.380 ns                ;
+; N/A                                     ; 381.83 MHz ( period = 2.619 ns )                    ; blanking_pulse:inst6|counter[3]       ; blanking_pulse:inst6|counter[5]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.380 ns                ;
+; N/A                                     ; 381.83 MHz ( period = 2.619 ns )                    ; blanking_pulse:inst6|counter[3]       ; blanking_pulse:inst6|counter[7]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.380 ns                ;
+; N/A                                     ; 381.83 MHz ( period = 2.619 ns )                    ; blanking_pulse:inst6|counter[3]       ; blanking_pulse:inst6|counter[6]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.380 ns                ;
+; N/A                                     ; 381.83 MHz ( period = 2.619 ns )                    ; blanking_pulse:inst6|counter[3]       ; blanking_pulse:inst6|counter[3]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.380 ns                ;
+; N/A                                     ; 381.83 MHz ( period = 2.619 ns )                    ; blanking_pulse:inst6|counter[3]       ; blanking_pulse:inst6|counter[2]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.380 ns                ;
+; N/A                                     ; 381.83 MHz ( period = 2.619 ns )                    ; blanking_pulse:inst6|counter[3]       ; blanking_pulse:inst6|counter[1]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.380 ns                ;
+; N/A                                     ; 381.83 MHz ( period = 2.619 ns )                    ; blanking_pulse:inst6|counter[3]       ; blanking_pulse:inst6|counter[11]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.380 ns                ;
+; N/A                                     ; 381.83 MHz ( period = 2.619 ns )                    ; blanking_pulse:inst6|counter[3]       ; blanking_pulse:inst6|counter[10]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.380 ns                ;
+; N/A                                     ; 381.83 MHz ( period = 2.619 ns )                    ; blanking_pulse:inst6|counter[3]       ; blanking_pulse:inst6|counter[9]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.380 ns                ;
+; N/A                                     ; 381.83 MHz ( period = 2.619 ns )                    ; blanking_pulse:inst6|counter[3]       ; blanking_pulse:inst6|counter[8]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.380 ns                ;
+; N/A                                     ; 381.83 MHz ( period = 2.619 ns )                    ; blanking_pulse:inst6|counter[3]       ; blanking_pulse:inst6|counter[0]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.380 ns                ;
+; N/A                                     ; 384.47 MHz ( period = 2.601 ns )                    ; blanking_pulse:inst6|counter[6]       ; blanking_pulse:inst6|counter[4]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.362 ns                ;
+; N/A                                     ; 384.47 MHz ( period = 2.601 ns )                    ; blanking_pulse:inst6|counter[6]       ; blanking_pulse:inst6|counter[5]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.362 ns                ;
+; N/A                                     ; 384.47 MHz ( period = 2.601 ns )                    ; blanking_pulse:inst6|counter[6]       ; blanking_pulse:inst6|counter[7]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.362 ns                ;
+; N/A                                     ; 384.47 MHz ( period = 2.601 ns )                    ; blanking_pulse:inst6|counter[6]       ; blanking_pulse:inst6|counter[6]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.362 ns                ;
+; N/A                                     ; 384.47 MHz ( period = 2.601 ns )                    ; blanking_pulse:inst6|counter[6]       ; blanking_pulse:inst6|counter[3]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.362 ns                ;
+; N/A                                     ; 384.47 MHz ( period = 2.601 ns )                    ; blanking_pulse:inst6|counter[6]       ; blanking_pulse:inst6|counter[2]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.362 ns                ;
+; N/A                                     ; 384.47 MHz ( period = 2.601 ns )                    ; blanking_pulse:inst6|counter[6]       ; blanking_pulse:inst6|counter[1]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.362 ns                ;
+; N/A                                     ; 384.47 MHz ( period = 2.601 ns )                    ; blanking_pulse:inst6|counter[6]       ; blanking_pulse:inst6|counter[11]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.362 ns                ;
+; N/A                                     ; 384.47 MHz ( period = 2.601 ns )                    ; blanking_pulse:inst6|counter[6]       ; blanking_pulse:inst6|counter[10]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.362 ns                ;
+; N/A                                     ; 384.47 MHz ( period = 2.601 ns )                    ; blanking_pulse:inst6|counter[6]       ; blanking_pulse:inst6|counter[9]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.362 ns                ;
+; N/A                                     ; 384.47 MHz ( period = 2.601 ns )                    ; blanking_pulse:inst6|counter[6]       ; blanking_pulse:inst6|counter[8]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.362 ns                ;
+; N/A                                     ; 384.47 MHz ( period = 2.601 ns )                    ; blanking_pulse:inst6|counter[6]       ; blanking_pulse:inst6|counter[0]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.362 ns                ;
+; N/A                                     ; 384.76 MHz ( period = 2.599 ns )                    ; pwm_demod:inst7|sample_clk_counter[0] ; pwm_demod:inst7|sample_clk_counter[11] ; osc_in     ; osc_in   ; None                        ; None                      ; 2.360 ns                ;
+; N/A                                     ; 389.26 MHz ( period = 2.569 ns )                    ; pwm_demod:inst7|latch_counter[1]      ; pwm_demod:inst7|latch_counter[12]      ; osc_in     ; osc_in   ; None                        ; None                      ; 2.330 ns                ;
+; N/A                                     ; 393.39 MHz ( period = 2.542 ns )                    ; pwm_demod:inst7|sample_clk_enable     ; pwm_demod:inst7|sample_clk_counter[11] ; osc_in     ; osc_in   ; None                        ; None                      ; 0.929 ns                ;
+; N/A                                     ; 393.39 MHz ( period = 2.542 ns )                    ; pwm_demod:inst7|sample_clk_enable     ; pwm_demod:inst7|sample_clk_counter[9]  ; osc_in     ; osc_in   ; None                        ; None                      ; 0.929 ns                ;
+; N/A                                     ; 393.39 MHz ( period = 2.542 ns )                    ; pwm_demod:inst7|sample_clk_enable     ; pwm_demod:inst7|sample_clk_counter[10] ; osc_in     ; osc_in   ; None                        ; None                      ; 0.929 ns                ;
+; N/A                                     ; 393.39 MHz ( period = 2.542 ns )                    ; pwm_demod:inst7|sample_clk_enable     ; pwm_demod:inst7|sample_clk_counter[8]  ; osc_in     ; osc_in   ; None                        ; None                      ; 0.929 ns                ;
+; N/A                                     ; 393.39 MHz ( period = 2.542 ns )                    ; pwm_demod:inst7|sample_clk_enable     ; pwm_demod:inst7|sample_clk_counter[6]  ; osc_in     ; osc_in   ; None                        ; None                      ; 0.929 ns                ;
+; N/A                                     ; 393.39 MHz ( period = 2.542 ns )                    ; pwm_demod:inst7|sample_clk_enable     ; pwm_demod:inst7|sample_clk_counter[7]  ; osc_in     ; osc_in   ; None                        ; None                      ; 0.929 ns                ;
+; N/A                                     ; 393.39 MHz ( period = 2.542 ns )                    ; pwm_demod:inst7|sample_clk_enable     ; pwm_demod:inst7|sample_clk_counter[4]  ; osc_in     ; osc_in   ; None                        ; None                      ; 0.929 ns                ;
+; N/A                                     ; 393.39 MHz ( period = 2.542 ns )                    ; pwm_demod:inst7|sample_clk_enable     ; pwm_demod:inst7|sample_clk_counter[5]  ; osc_in     ; osc_in   ; None                        ; None                      ; 0.929 ns                ;
+; N/A                                     ; 393.39 MHz ( period = 2.542 ns )                    ; pwm_demod:inst7|sample_clk_enable     ; pwm_demod:inst7|sample_clk_counter[3]  ; osc_in     ; osc_in   ; None                        ; None                      ; 0.929 ns                ;
+; N/A                                     ; 393.39 MHz ( period = 2.542 ns )                    ; pwm_demod:inst7|sample_clk_enable     ; pwm_demod:inst7|sample_clk_counter[1]  ; osc_in     ; osc_in   ; None                        ; None                      ; 0.929 ns                ;
+; N/A                                     ; 393.39 MHz ( period = 2.542 ns )                    ; pwm_demod:inst7|sample_clk_enable     ; pwm_demod:inst7|sample_clk_counter[0]  ; osc_in     ; osc_in   ; None                        ; None                      ; 0.929 ns                ;
+; N/A                                     ; 393.39 MHz ( period = 2.542 ns )                    ; pwm_demod:inst7|sample_clk_enable     ; pwm_demod:inst7|sample_clk_counter[2]  ; osc_in     ; osc_in   ; None                        ; None                      ; 0.929 ns                ;
+; N/A                                     ; 393.39 MHz ( period = 2.542 ns )                    ; pwm_demod:inst7|latch_counter[0]      ; pwm_demod:inst7|latch_counter[11]      ; osc_in     ; osc_in   ; None                        ; None                      ; 2.303 ns                ;
+; N/A                                     ; 396.98 MHz ( period = 2.519 ns )                    ; pwm_demod:inst7|sample_clk_counter[0] ; pwm_demod:inst7|sample_clk_counter[10] ; osc_in     ; osc_in   ; None                        ; None                      ; 2.280 ns                ;
+; N/A                                     ; 401.77 MHz ( period = 2.489 ns )                    ; pwm_demod:inst7|latch_counter[1]      ; pwm_demod:inst7|latch_counter[11]      ; osc_in     ; osc_in   ; None                        ; None                      ; 2.250 ns                ;
+; N/A                                     ; 404.04 MHz ( period = 2.475 ns )                    ; pwm_demod:inst7|sample_clk_counter[1] ; pwm_demod:inst7|sample_clk_counter[11] ; osc_in     ; osc_in   ; None                        ; None                      ; 2.236 ns                ;
+; N/A                                     ; 404.86 MHz ( period = 2.470 ns )                    ; pwm_demod:inst7|latch_counter[2]      ; pwm_demod:inst7|latch_counter[12]      ; osc_in     ; osc_in   ; None                        ; None                      ; 2.231 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[0]      ; pwm_demod:inst7|latch_counter[10]      ; osc_in     ; osc_in   ; None                        ; None                      ; 2.223 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[5]       ; blanking_pulse:inst6|counter[4]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.215 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[5]       ; blanking_pulse:inst6|counter[5]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.215 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[5]       ; blanking_pulse:inst6|counter[7]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.215 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[5]       ; blanking_pulse:inst6|counter[6]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.215 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[5]       ; blanking_pulse:inst6|counter[3]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.215 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[5]       ; blanking_pulse:inst6|counter[2]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.215 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[5]       ; blanking_pulse:inst6|counter[1]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.215 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[5]       ; blanking_pulse:inst6|counter[11]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.215 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[5]       ; blanking_pulse:inst6|counter[10]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.215 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[5]       ; blanking_pulse:inst6|counter[9]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.215 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[5]       ; blanking_pulse:inst6|counter[8]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.215 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[5]       ; blanking_pulse:inst6|counter[0]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.215 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|sample_clk_counter[0] ; pwm_demod:inst7|sample_clk_counter[9]  ; osc_in     ; osc_in   ; None                        ; None                      ; 2.200 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[3]      ; pwm_demod:inst7|latch_counter[12]      ; osc_in     ; osc_in   ; None                        ; None                      ; 2.196 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|sample_clk_counter[2] ; pwm_demod:inst7|sample_clk_counter[11] ; osc_in     ; osc_in   ; None                        ; None                      ; 2.195 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[1]      ; pwm_demod:inst7|latch_counter[10]      ; osc_in     ; osc_in   ; None                        ; None                      ; 2.170 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|sample_clk_counter[1] ; pwm_demod:inst7|sample_clk_counter[10] ; osc_in     ; osc_in   ; None                        ; None                      ; 2.156 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[2]      ; pwm_demod:inst7|latch_counter[11]      ; osc_in     ; osc_in   ; None                        ; None                      ; 2.151 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[0]      ; pwm_demod:inst7|latch_counter[9]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.143 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|sample_clk_counter[0] ; pwm_demod:inst7|sample_clk_counter[8]  ; osc_in     ; osc_in   ; None                        ; None                      ; 2.120 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[3]      ; pwm_demod:inst7|latch_counter[11]      ; osc_in     ; osc_in   ; None                        ; None                      ; 2.116 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|sample_clk_counter[3] ; pwm_demod:inst7|sample_clk_counter[11] ; osc_in     ; osc_in   ; None                        ; None                      ; 2.115 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|sample_clk_counter[2] ; pwm_demod:inst7|sample_clk_counter[10] ; osc_in     ; osc_in   ; None                        ; None                      ; 2.115 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[1]      ; pwm_demod:inst7|latch_counter[9]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.090 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|sample_clk_counter[1] ; pwm_demod:inst7|sample_clk_counter[9]  ; osc_in     ; osc_in   ; None                        ; None                      ; 2.076 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[4]      ; pwm_demod:inst7|latch_counter[12]      ; osc_in     ; osc_in   ; None                        ; None                      ; 2.072 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[2]      ; pwm_demod:inst7|latch_counter[10]      ; osc_in     ; osc_in   ; None                        ; None                      ; 2.071 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[0]      ; pwm_demod:inst7|latch_counter[8]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.063 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[4]       ; blanking_pulse:inst6|counter[4]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.062 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[4]       ; blanking_pulse:inst6|counter[5]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.062 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[4]       ; blanking_pulse:inst6|counter[7]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.062 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[4]       ; blanking_pulse:inst6|counter[6]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.062 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[4]       ; blanking_pulse:inst6|counter[3]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.062 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[4]       ; blanking_pulse:inst6|counter[2]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.062 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[4]       ; blanking_pulse:inst6|counter[1]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.062 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[4]       ; blanking_pulse:inst6|counter[11]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.062 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[4]       ; blanking_pulse:inst6|counter[10]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.062 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[4]       ; blanking_pulse:inst6|counter[9]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.062 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[4]       ; blanking_pulse:inst6|counter[8]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.062 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; blanking_pulse:inst6|counter[4]       ; blanking_pulse:inst6|counter[0]        ; osc_in     ; osc_in   ; None                        ; None                      ; 2.062 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|sample_clk_counter[0] ; pwm_demod:inst7|sample_clk_counter[7]  ; osc_in     ; osc_in   ; None                        ; None                      ; 2.040 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[5]      ; pwm_demod:inst7|latch_counter[12]      ; osc_in     ; osc_in   ; None                        ; None                      ; 2.036 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[3]      ; pwm_demod:inst7|latch_counter[10]      ; osc_in     ; osc_in   ; None                        ; None                      ; 2.036 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|sample_clk_counter[2] ; pwm_demod:inst7|sample_clk_counter[9]  ; osc_in     ; osc_in   ; None                        ; None                      ; 2.035 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|sample_clk_counter[3] ; pwm_demod:inst7|sample_clk_counter[10] ; osc_in     ; osc_in   ; None                        ; None                      ; 2.035 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[1]      ; pwm_demod:inst7|latch_counter[8]       ; osc_in     ; osc_in   ; None                        ; None                      ; 2.010 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|sample_clk_counter[4] ; pwm_demod:inst7|sample_clk_counter[11] ; osc_in     ; osc_in   ; None                        ; None                      ; 2.003 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|sample_clk_counter[1] ; pwm_demod:inst7|sample_clk_counter[8]  ; osc_in     ; osc_in   ; None                        ; None                      ; 1.996 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[4]      ; pwm_demod:inst7|latch_counter[11]      ; osc_in     ; osc_in   ; None                        ; None                      ; 1.992 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[2]      ; pwm_demod:inst7|latch_counter[9]       ; osc_in     ; osc_in   ; None                        ; None                      ; 1.991 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|sample_clk_counter[0] ; pwm_demod:inst7|sample_clk_counter[6]  ; osc_in     ; osc_in   ; None                        ; None                      ; 1.960 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[5]      ; pwm_demod:inst7|latch_counter[11]      ; osc_in     ; osc_in   ; None                        ; None                      ; 1.956 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[3]      ; pwm_demod:inst7|latch_counter[9]       ; osc_in     ; osc_in   ; None                        ; None                      ; 1.956 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|sample_clk_counter[3] ; pwm_demod:inst7|sample_clk_counter[9]  ; osc_in     ; osc_in   ; None                        ; None                      ; 1.955 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|sample_clk_counter[2] ; pwm_demod:inst7|sample_clk_counter[8]  ; osc_in     ; osc_in   ; None                        ; None                      ; 1.955 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[6]      ; pwm_demod:inst7|latch_counter[12]      ; osc_in     ; osc_in   ; None                        ; None                      ; 1.951 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|sample_clk_counter[4] ; pwm_demod:inst7|sample_clk_counter[10] ; osc_in     ; osc_in   ; None                        ; None                      ; 1.923 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|sample_clk_counter[1] ; pwm_demod:inst7|sample_clk_counter[7]  ; osc_in     ; osc_in   ; None                        ; None                      ; 1.916 ns                ;
+; N/A                                     ; Restricted to 405.02 MHz ( period = 2.469 ns )      ; pwm_demod:inst7|latch_counter[4]      ; pwm_demod:inst7|latch_counter[10]      ; osc_in     ; osc_in   ; None                        ; None                      ; 1.912 ns                ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu) ;                                       ;                                        ;            ;          ;                             ;                           ;                         ;
++-----------------------------------------+-----------------------------------------------------+---------------------------------------+----------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++-------------------------------------------------------------------------------------------+
+; tsu                                                                                       ;
++-------+--------------+------------+----------+---------------------------------+----------+
+; Slack ; Required tsu ; Actual tsu ; From     ; To                              ; To Clock ;
++-------+--------------+------------+----------+---------------------------------+----------+
+; N/A   ; None         ; 3.887 ns   ; data_in1 ; pwm_demod:inst7|sample_clk_edge ; osc_in   ;
++-------+--------------+------------+----------+---------------------------------+----------+
+
+
++------------------------------------------------------------------------------------------------+
+; tco                                                                                            ;
++-------+--------------+------------+-----------------------------------+-----------+------------+
+; Slack ; Required tco ; Actual tco ; From                              ; To        ; From Clock ;
++-------+--------------+------------+-----------------------------------+-----------+------------+
+; N/A   ; None         ; 10.542 ns  ; pwm_demod:inst7|latch_counter[1]  ; mtr_oe_1  ; osc_in     ;
+; N/A   ; None         ; 10.478 ns  ; pwm_demod:inst7|latch_counter[0]  ; mtr_oe_1  ; osc_in     ;
+; N/A   ; None         ; 10.346 ns  ; pwm_demod:inst7|latch_counter[3]  ; mtr_oe_1  ; osc_in     ;
+; N/A   ; None         ; 10.233 ns  ; pwm_demod:inst7|latch_counter[5]  ; mtr_oe_1  ; osc_in     ;
+; N/A   ; None         ; 10.124 ns  ; pwm_demod:inst7|latch_counter[2]  ; mtr_oe_1  ; osc_in     ;
+; N/A   ; None         ; 10.011 ns  ; pwm_demod:inst7|latch_counter[4]  ; mtr_oe_1  ; osc_in     ;
+; N/A   ; None         ; 9.892 ns   ; pwm_demod:inst7|latch_counter[8]  ; mtr_oe_1  ; osc_in     ;
+; N/A   ; None         ; 9.734 ns   ; pwm_demod:inst7|latch_counter[7]  ; mtr_oe_1  ; osc_in     ;
+; N/A   ; None         ; 9.631 ns   ; blanking_pulse:inst6|counter[8]   ; tp4       ; osc_in     ;
+; N/A   ; None         ; 9.604 ns   ; blanking_pulse:inst6|counter[9]   ; tp4       ; osc_in     ;
+; N/A   ; None         ; 9.595 ns   ; blanking_pulse:inst6|counter[1]   ; tp4       ; osc_in     ;
+; N/A   ; None         ; 9.572 ns   ; blanking_pulse:inst6|counter[0]   ; tp4       ; osc_in     ;
+; N/A   ; None         ; 9.482 ns   ; blanking_pulse:inst6|counter[10]  ; tp4       ; osc_in     ;
+; N/A   ; None         ; 9.447 ns   ; blanking_pulse:inst6|counter[2]   ; tp4       ; osc_in     ;
+; N/A   ; None         ; 9.321 ns   ; pwm_demod:inst7|latch_counter[9]  ; mtr_oe_1  ; osc_in     ;
+; N/A   ; None         ; 9.317 ns   ; blanking_pulse:inst6|counter[11]  ; tp4       ; osc_in     ;
+; N/A   ; None         ; 9.315 ns   ; blanking_pulse:inst6|counter[7]   ; tp4       ; osc_in     ;
+; N/A   ; None         ; 9.304 ns   ; pwm_demod:inst7|latch_counter[6]  ; mtr_oe_1  ; osc_in     ;
+; N/A   ; None         ; 9.294 ns   ; blanking_pulse:inst6|counter[3]   ; tp4       ; osc_in     ;
+; N/A   ; None         ; 9.276 ns   ; blanking_pulse:inst6|counter[6]   ; tp4       ; osc_in     ;
+; N/A   ; None         ; 9.132 ns   ; pwm_demod:inst7|latch_counter[10] ; mtr_oe_1  ; osc_in     ;
+; N/A   ; None         ; 9.129 ns   ; blanking_pulse:inst6|counter[5]   ; tp4       ; osc_in     ;
+; N/A   ; None         ; 9.075 ns   ; pwm_demod:inst7|latch_counter[11] ; mtr_oe_1  ; osc_in     ;
+; N/A   ; None         ; 9.074 ns   ; pwm_demod:inst7|sample_clk_enable ; mtr_clk_1 ; osc_in     ;
+; N/A   ; None         ; 8.976 ns   ; blanking_pulse:inst6|counter[4]   ; tp4       ; osc_in     ;
+; N/A   ; None         ; 8.832 ns   ; pwm_demod:inst7|latch_counter[12] ; mtr_oe_1  ; osc_in     ;
+; N/A   ; None         ; 8.677 ns   ; pwm_demod:inst7|latch_counter[12] ; mtr_le_1  ; osc_in     ;
+; N/A   ; None         ; 8.640 ns   ; pwm_demod:inst7|latch_counter[9]  ; mtr_le_1  ; osc_in     ;
+; N/A   ; None         ; 8.447 ns   ; pwm_demod:inst7|latch_counter[10] ; mtr_le_1  ; osc_in     ;
+; N/A   ; None         ; 8.290 ns   ; pwm_demod:inst7|latch_counter[11] ; mtr_le_1  ; osc_in     ;
+; N/A   ; None         ; 7.876 ns   ; blanking_pulse:inst6|counter[8]   ; dia_oe_1  ; osc_in     ;
+; N/A   ; None         ; 7.849 ns   ; blanking_pulse:inst6|counter[9]   ; dia_oe_1  ; osc_in     ;
+; N/A   ; None         ; 7.840 ns   ; blanking_pulse:inst6|counter[1]   ; dia_oe_1  ; osc_in     ;
+; N/A   ; None         ; 7.817 ns   ; blanking_pulse:inst6|counter[0]   ; dia_oe_1  ; osc_in     ;
+; N/A   ; None         ; 7.727 ns   ; blanking_pulse:inst6|counter[10]  ; dia_oe_1  ; osc_in     ;
+; N/A   ; None         ; 7.692 ns   ; blanking_pulse:inst6|counter[2]   ; dia_oe_1  ; osc_in     ;
+; N/A   ; None         ; 7.562 ns   ; blanking_pulse:inst6|counter[11]  ; dia_oe_1  ; osc_in     ;
+; N/A   ; None         ; 7.560 ns   ; blanking_pulse:inst6|counter[7]   ; dia_oe_1  ; osc_in     ;
+; N/A   ; None         ; 7.539 ns   ; blanking_pulse:inst6|counter[3]   ; dia_oe_1  ; osc_in     ;
+; N/A   ; None         ; 7.521 ns   ; blanking_pulse:inst6|counter[6]   ; dia_oe_1  ; osc_in     ;
+; N/A   ; None         ; 7.374 ns   ; blanking_pulse:inst6|counter[5]   ; dia_oe_1  ; osc_in     ;
+; N/A   ; None         ; 7.221 ns   ; blanking_pulse:inst6|counter[4]   ; dia_oe_1  ; osc_in     ;
++-------+--------------+------------+-----------------------------------+-----------+------------+
+
+
++-----------------------------------------------------------------------+
+; tpd                                                                   ;
++-------+-------------------+-----------------+----------+--------------+
+; Slack ; Required P2P Time ; Actual P2P Time ; From     ; To           ;
++-------+-------------------+-----------------+----------+--------------+
+; N/A   ; None              ; 10.272 ns       ; data_in1 ; mtr_datain_1 ;
+; N/A   ; None              ; 10.109 ns       ; strb     ; dia_le_1     ;
+; N/A   ; None              ; 10.054 ns       ; data     ; dia_datain_1 ;
+; N/A   ; None              ; 10.020 ns       ; clk      ; dia_clk_1    ;
+; N/A   ; None              ; 9.828 ns        ; clk      ; tp1          ;
+; N/A   ; None              ; 9.813 ns        ; PB1_1    ; portb4       ;
+; N/A   ; None              ; 9.778 ns        ; PB2_1    ; portb5       ;
+; N/A   ; None              ; 9.772 ns        ; data     ; tp2          ;
+; N/A   ; None              ; 9.772 ns        ; PB4_1    ; portb7       ;
+; N/A   ; None              ; 9.699 ns        ; PB3_1    ; portb6       ;
+; N/A   ; None              ; 9.261 ns        ; strb     ; tp3          ;
++-------+-------------------+-----------------+----------+--------------+
+
+
++-------------------------------------------------------------------------------------------------+
+; th                                                                                              ;
++---------------+-------------+-----------+----------+---------------------------------+----------+
+; Minimum Slack ; Required th ; Actual th ; From     ; To                              ; To Clock ;
++---------------+-------------+-----------+----------+---------------------------------+----------+
+; N/A           ; None        ; -3.639 ns ; data_in1 ; pwm_demod:inst7|sample_clk_edge ; osc_in   ;
++---------------+-------------+-----------+----------+---------------------------------+----------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Timing Analyzer
+    Info: Version 5.1 Build 176 10/26/2005 Service Pack 0.15 SJ Web Edition
+    Info: Processing started: Mon Nov 06 12:31:06 2006
+Info: Command: quartus_tan --read_settings_files=off --write_settings_files=off MLC8A -c MLC8A --timing_analysis_only
+Warning: Found pins functioning as undefined clocks and/or memory enables
+    Info: Assuming node "osc_in" is an undefined clock
+Warning: Found 1 node(s) in clock paths which may be acting as ripple and/or gated clocks -- node(s) analyzed as buffer(s) resulting in clock skew
+    Info: Detected ripple clock "pwm_demod:inst7|sample_clk_edge" as buffer
+Info: Clock "osc_in" has Internal fmax of 338.29 MHz between source register "blanking_pulse:inst6|counter[8]" and destination register "blanking_pulse:inst6|counter[4]" (period= 2.956 ns)
+    Info: + Longest register to register delay is 2.717 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCFF_X27_Y11_N21; Fanout = 3; REG Node = 'blanking_pulse:inst6|counter[8]'
+        Info: 2: + IC(0.399 ns) + CELL(0.455 ns) = 0.854 ns; Loc. = LCCOMB_X27_Y11_N2; Fanout = 1; COMB Node = 'rtl~164'
+        Info: 3: + IC(0.305 ns) + CELL(0.521 ns) = 1.680 ns; Loc. = LCCOMB_X27_Y11_N0; Fanout = 14; COMB Node = 'rtl~165'
+        Info: 4: + IC(0.279 ns) + CELL(0.758 ns) = 2.717 ns; Loc. = LCFF_X27_Y11_N13; Fanout = 3; REG Node = 'blanking_pulse:inst6|counter[4]'
+        Info: Total cell delay = 1.734 ns ( 63.82 % )
+        Info: Total interconnect delay = 0.983 ns ( 36.18 % )
+    Info: - Smallest clock skew is 0.000 ns
+        Info: + Shortest clock path from clock "osc_in" to destination register is 2.191 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.864 ns) = 0.864 ns; Loc. = PIN_99; Fanout = 38; CLK Node = 'osc_in'
+            Info: 2: + IC(0.725 ns) + CELL(0.602 ns) = 2.191 ns; Loc. = LCFF_X27_Y11_N13; Fanout = 3; REG Node = 'blanking_pulse:inst6|counter[4]'
+            Info: Total cell delay = 1.466 ns ( 66.91 % )
+            Info: Total interconnect delay = 0.725 ns ( 33.09 % )
+        Info: - Longest clock path from clock "osc_in" to source register is 2.191 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.864 ns) = 0.864 ns; Loc. = PIN_99; Fanout = 38; CLK Node = 'osc_in'
+            Info: 2: + IC(0.725 ns) + CELL(0.602 ns) = 2.191 ns; Loc. = LCFF_X27_Y11_N21; Fanout = 3; REG Node = 'blanking_pulse:inst6|counter[8]'
+            Info: Total cell delay = 1.466 ns ( 66.91 % )
+            Info: Total interconnect delay = 0.725 ns ( 33.09 % )
+    Info: + Micro clock to output delay of source is 0.277 ns
+    Info: + Micro setup delay of destination is -0.038 ns
+Info: tsu for register "pwm_demod:inst7|sample_clk_edge" (data pin = "data_in1", clock pin = "osc_in") is 3.887 ns
+    Info: + Longest pin to register delay is 6.480 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.854 ns) = 0.854 ns; Loc. = PIN_86; Fanout = 15; PIN Node = 'data_in1'
+        Info: 2: + IC(5.213 ns) + CELL(0.413 ns) = 6.480 ns; Loc. = LCFF_X27_Y9_N1; Fanout = 1; REG Node = 'pwm_demod:inst7|sample_clk_edge'
+        Info: Total cell delay = 1.267 ns ( 19.55 % )
+        Info: Total interconnect delay = 5.213 ns ( 80.45 % )
+    Info: + Micro setup delay of destination is -0.038 ns
+    Info: - Shortest clock path from clock "osc_in" to destination register is 2.555 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.864 ns) = 0.864 ns; Loc. = PIN_99; Fanout = 38; CLK Node = 'osc_in'
+        Info: 2: + IC(1.089 ns) + CELL(0.602 ns) = 2.555 ns; Loc. = LCFF_X27_Y9_N1; Fanout = 1; REG Node = 'pwm_demod:inst7|sample_clk_edge'
+        Info: Total cell delay = 1.466 ns ( 57.38 % )
+        Info: Total interconnect delay = 1.089 ns ( 42.62 % )
+Info: tco from clock "osc_in" to destination pin "mtr_oe_1" through register "pwm_demod:inst7|latch_counter[1]" is 10.542 ns
+    Info: + Longest clock path from clock "osc_in" to source register is 3.031 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.864 ns) = 0.864 ns; Loc. = PIN_99; Fanout = 38; CLK Node = 'osc_in'
+        Info: 2: + IC(1.565 ns) + CELL(0.602 ns) = 3.031 ns; Loc. = LCFF_X21_Y7_N3; Fanout = 4; REG Node = 'pwm_demod:inst7|latch_counter[1]'
+        Info: Total cell delay = 1.466 ns ( 48.37 % )
+        Info: Total interconnect delay = 1.565 ns ( 51.63 % )
+    Info: + Micro clock to output delay of source is 0.277 ns
+    Info: + Longest register to pin delay is 7.234 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCFF_X21_Y7_N3; Fanout = 4; REG Node = 'pwm_demod:inst7|latch_counter[1]'
+        Info: 2: + IC(0.853 ns) + CELL(0.491 ns) = 1.344 ns; Loc. = LCCOMB_X20_Y7_N0; Fanout = 1; COMB Node = 'pwm_demod:inst7|process0~359'
+        Info: 3: + IC(0.286 ns) + CELL(0.178 ns) = 1.808 ns; Loc. = LCCOMB_X20_Y7_N12; Fanout = 1; COMB Node = 'pwm_demod:inst7|process0~360'
+        Info: 4: + IC(0.309 ns) + CELL(0.545 ns) = 2.662 ns; Loc. = LCCOMB_X20_Y7_N2; Fanout = 1; COMB Node = 'pwm_demod:inst7|process0~361'
+        Info: 5: + IC(0.285 ns) + CELL(0.178 ns) = 3.125 ns; Loc. = LCCOMB_X20_Y7_N8; Fanout = 1; COMB Node = 'pwm_demod:inst7|process0~366'
+        Info: 6: + IC(1.103 ns) + CELL(3.006 ns) = 7.234 ns; Loc. = PIN_63; Fanout = 0; PIN Node = 'mtr_oe_1'
+        Info: Total cell delay = 4.398 ns ( 60.80 % )
+        Info: Total interconnect delay = 2.836 ns ( 39.20 % )
+Info: Longest tpd from source pin "data_in1" to destination pin "mtr_datain_1" is 10.272 ns
+    Info: 1: + IC(0.000 ns) + CELL(0.854 ns) = 0.854 ns; Loc. = PIN_86; Fanout = 15; PIN Node = 'data_in1'
+    Info: 2: + IC(6.412 ns) + CELL(3.006 ns) = 10.272 ns; Loc. = PIN_65; Fanout = 0; PIN Node = 'mtr_datain_1'
+    Info: Total cell delay = 3.860 ns ( 37.58 % )
+    Info: Total interconnect delay = 6.412 ns ( 62.42 % )
+Info: th for register "pwm_demod:inst7|sample_clk_edge" (data pin = "data_in1", clock pin = "osc_in") is -3.639 ns
+    Info: + Longest clock path from clock "osc_in" to destination register is 2.555 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.864 ns) = 0.864 ns; Loc. = PIN_99; Fanout = 38; CLK Node = 'osc_in'
+        Info: 2: + IC(1.089 ns) + CELL(0.602 ns) = 2.555 ns; Loc. = LCFF_X27_Y9_N1; Fanout = 1; REG Node = 'pwm_demod:inst7|sample_clk_edge'
+        Info: Total cell delay = 1.466 ns ( 57.38 % )
+        Info: Total interconnect delay = 1.089 ns ( 42.62 % )
+    Info: + Micro hold delay of destination is 0.286 ns
+    Info: - Shortest pin to register delay is 6.480 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.854 ns) = 0.854 ns; Loc. = PIN_86; Fanout = 15; PIN Node = 'data_in1'
+        Info: 2: + IC(5.213 ns) + CELL(0.413 ns) = 6.480 ns; Loc. = LCFF_X27_Y9_N1; Fanout = 1; REG Node = 'pwm_demod:inst7|sample_clk_edge'
+        Info: Total cell delay = 1.267 ns ( 19.55 % )
+        Info: Total interconnect delay = 5.213 ns ( 80.45 % )
+Info: Quartus II Timing Analyzer was successful. 0 errors, 2 warnings
+    Info: Processing ended: Mon Nov 06 12:31:08 2006
+    Info: Elapsed time: 00:00:02
+
+

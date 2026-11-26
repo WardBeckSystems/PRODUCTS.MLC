@@ -1,0 +1,9 @@
+; P-CAD 2002 Schematic Version 17.00.50 [H:\AMS8\pcb\led\AMS8E-led.sch]--Tue Jan 31 15:56:38 2006
+CompAdd "LED603" "L1" ""
+CompAdd "LED603" "L2" ""
+NetAdd "NET00012"
+NetNodeAdd "NET00012" "L2-A"
+NetNodeAdd "NET00012" "L1-A"
+; P-CAD 2002 Schematic Version 17.00.50 [H:\AMS8\pcb\led\AMS8E-led.sch]--Tue Jan 31 15:58:40 2006
+RefdesChange "L1" "LA"
+RefdesChange "L2" "LB"

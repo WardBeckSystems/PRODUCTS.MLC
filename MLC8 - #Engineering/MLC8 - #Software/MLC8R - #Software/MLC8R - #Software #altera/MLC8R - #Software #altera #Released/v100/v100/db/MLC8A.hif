@@ -1,0 +1,33 @@
+Version 5.1 Build 176 10/26/2005 Service Pack 0.15 SJ Web Edition
+10
+702
+OFF
+OFF
+OFF
+OFF
+OFF
+FV_OFF
+Level2
+0
+0
+VRSM_ON
+VHSM_ON
+0
+-- Start Partition --
+-- End Partition --
+# entity
+MLC8A
+# storage
+db|MLC8A.(0).cnf
+db|MLC8A.(0).cnf
+# case_insensitive
+# source_file
+MLC8A.bdf
+30dc6cbbb3c282fe69766c75b9ea748
+23
+# hierarchies {
+|
+}
+# end
+# complete
+

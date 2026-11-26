@@ -1,0 +1,45 @@
+P-CAD Pick and Place Locations                       MLC8-4iss1pnp.pcb
+
+======================================================================
+
+Report Origin = (4179.0, 1678.0)
+Units used = mil
+RefDes          PatternName     Type            Value           Layer           LocationX  LocationY  Rotation
+--------------- --------------- --------------- --------------- --------------- ---------- ---------- --------
+
+1               FIDUCIAL-PNL-RE FIDUCIAL-PNL-RE Value           Top                    0.0        0.0      0.0
+2               FIDUCIAL-PNL-RE FIDUCIAL-PNL-RE Value           Top                  476.0     1961.0      0.0
+3               FIDUCIAL-PNL-RE FIDUCIAL-PNL-RE Value           Top                 1125.0        0.0      0.0
+4               FIDUCIAL-PNL-RE FIDUCIAL-PNL-RE Value           Top                 1601.0     1961.0      0.0
+5               FIDUCIAL-PNL-RE FIDUCIAL-PNL-RE Value           Top                 2250.0        0.0      0.0
+6               FIDUCIAL-PNL-RE FIDUCIAL-PNL-RE Value           Top                 2726.0     1961.0      0.0
+7               FIDUCIAL-PNL-RE FIDUCIAL-PNL-RE Value           Top                 3375.0        0.0      0.0
+8               FIDUCIAL-PNL-RE FIDUCIAL-PNL-RE Value           Top                 3851.0     1961.0      0.0
+9               FIDUCIAL-PNL-RE FIDUCIAL-PNL-RE Value           Top                 4500.0        0.0      0.0
+10              FIDUCIAL-PNL-RE FIDUCIAL-PNL-RE Value           Top                 4976.0     1961.0      0.0
+11              FIDUCIAL-PNL-RE FIDUCIAL-PNL-RE Value           Top                 6101.0     1961.0      0.0
+12              FIDUCIAL-PNL-RE FIDUCIAL-PNL-RE Value           Top                 5625.0        0.0      0.0
+R1              1206            R1206           261R            Top                  172.0     1924.0      0.0
+R2              1206            R1206           261R            Top                  172.0     1824.0      0.0
+R3              1206            R1206           75R             Top                    0.0     1892.0    270.0
+R4              1206            R1206           261R            Top                  172.0     1679.0      0.0
+R5              1206            R1206           261R            Top                  172.0     1579.0      0.0
+R6              1206            R1206           75R             Top                    0.0     1647.0    270.0
+R7              1206            R1206           261R            Top                  172.0     1409.0      0.0
+R8              1206            R1206           261R            Top                  172.0     1299.0      0.0
+R9              1206            R1206           261R            Top                  172.0     1164.0      0.0
+R10             1206            R1206           261R            Top                  172.0     1059.0      0.0
+R11             1206            R1206           75R             Top                    0.0     1342.0    270.0
+R12             1206            R1206           75R             Top                    0.0     1097.0    270.0
+R13             1206            R1206           261R            Top                  172.0      879.0      0.0
+R14             1206            R1206           261R            Top                  172.0      779.0      0.0
+R15             1206            R1206           261R            Top                  172.0      659.0      0.0
+R16             1206            R1206           261R            Top                  172.0      544.0      0.0
+R17             1206            R1206           75R             Top                    0.0      847.0    270.0
+R18             1206            R1206           75R             Top                    0.0      592.0    270.0
+R19             1206            R1206           261R            Top                  172.0      349.0      0.0
+R20             1206            R1206           261R            Top                  172.0      134.0      0.0
+R21             1206            R1206           261R            Top                  172.0      244.0      0.0
+R22             1206            R1206           261R            Top                  172.0       24.0      0.0
+R23             1206            R1206           75R             Top                    0.0      312.0    270.0
+R24             1206            R1206           75R             Top                    0.0       67.0    270.0

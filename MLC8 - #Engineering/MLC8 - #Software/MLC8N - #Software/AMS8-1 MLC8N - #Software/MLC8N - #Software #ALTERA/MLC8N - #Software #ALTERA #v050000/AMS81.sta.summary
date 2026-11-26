@@ -1,0 +1,677 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'ARCH_98M304'
+Slack : 0.554
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Setup 'selout_98M304'
+Slack : 4.139
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Setup 'selout_98M304_2'
+Slack : 4.139
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Setup 'sclkm1'
+Slack : 6.887
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Setup 'sclkm2'
+Slack : 6.887
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Setup 'cs8416pllout_98M304'
+Slack : 8.722
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Setup 'dsppllout_98M304'
+Slack : 8.723
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Setup 'ARCH_SCLK_OUT'
+Slack : 8.738
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Setup 'ARCH_MCLK_INTERNAL'
+Slack : 31.244
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Setup 'clkdivout_dsp_12M288'
+Slack : 36.496
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Setup 'clkdivout_cs8416_12M288'
+Slack : 36.747
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Setup 'lrm'
+Slack : 322.989
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Setup 'lrm2'
+Slack : 322.989
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'selout_98M304'
+Slack : 0.290
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'selout_98M304_2'
+Slack : 0.290
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'ARCH_98M304'
+Slack : 0.298
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'lrm'
+Slack : 0.320
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'lrm2'
+Slack : 0.320
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'clkdivout_cs8416_12M288'
+Slack : 0.356
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'clkdivout_dsp_12M288'
+Slack : 0.356
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'cs8416pllout_98M304'
+Slack : 0.359
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'dsppllout_98M304'
+Slack : 0.359
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'ARCH_MCLK_INTERNAL'
+Slack : 0.370
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'sclkm1'
+Slack : 0.370
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'sclkm2'
+Slack : 0.370
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'ARCH_SCLK_OUT'
+Slack : 0.371
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Recovery 'clkdivout_dsp_12M288'
+Slack : 38.867
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Recovery 'clkdivout_cs8416_12M288'
+Slack : 39.118
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Recovery 'sclkm1'
+Slack : 160.326
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Recovery 'sclkm2'
+Slack : 160.326
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Recovery 'lrm'
+Slack : 324.286
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Recovery 'lrm2'
+Slack : 324.286
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Removal 'lrm'
+Slack : 0.483
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Removal 'lrm2'
+Slack : 0.483
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Removal 'clkdivout_cs8416_12M288'
+Slack : 41.056
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Removal 'clkdivout_dsp_12M288'
+Slack : 41.272
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Removal 'sclkm1'
+Slack : 164.363
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Removal 'sclkm2'
+Slack : 164.363
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'ARCH_REF_12M288'
+Slack : 0.500
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'ARCH_98M304'
+Slack : 4.769
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'selout_98M304_2'
+Slack : 4.771
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'selout_98M304'
+Slack : 4.780
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'dsppllout_98M304'
+Slack : 4.834
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'cs8416pllout_98M304'
+Slack : 4.837
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'clkdivout_cs8416_12M288'
+Slack : 40.364
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'clkdivout_dsp_12M288'
+Slack : 40.370
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'dspref_12M288'
+Slack : 40.429
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'cs8416ref_12M288'
+Slack : 40.431
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'ARCH_MCLK_INTERNAL'
+Slack : 40.441
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'src_mclkx'
+Slack : 70.919
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'sclkm1'
+Slack : 162.504
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'sclkm2'
+Slack : 162.504
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'ARCH_SCLK_OUT'
+Slack : 162.506
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'lrm'
+Slack : 10415.857
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'lrm2'
+Slack : 10415.857
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'ARCH_FSYNC_48K'
+Slack : 20829.330
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'ARCH_98M304'
+Slack : 1.021
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'selout_98M304_2'
+Slack : 4.309
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'selout_98M304'
+Slack : 4.334
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'sclkm1'
+Slack : 7.246
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'sclkm2'
+Slack : 7.246
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'cs8416pllout_98M304'
+Slack : 8.879
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'dsppllout_98M304'
+Slack : 8.880
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'ARCH_SCLK_OUT'
+Slack : 8.896
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'ARCH_MCLK_INTERNAL'
+Slack : 31.731
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'clkdivout_dsp_12M288'
+Slack : 36.924
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'clkdivout_cs8416_12M288'
+Slack : 37.139
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'lrm'
+Slack : 323.222
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'lrm2'
+Slack : 323.222
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'selout_98M304'
+Slack : 0.281
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'selout_98M304_2'
+Slack : 0.281
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'ARCH_98M304'
+Slack : 0.291
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'clkdivout_cs8416_12M288'
+Slack : 0.312
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'clkdivout_dsp_12M288'
+Slack : 0.312
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'cs8416pllout_98M304'
+Slack : 0.318
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'dsppllout_98M304'
+Slack : 0.318
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'lrm'
+Slack : 0.322
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'lrm2'
+Slack : 0.322
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'ARCH_MCLK_INTERNAL'
+Slack : 0.335
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'sclkm1'
+Slack : 0.336
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'sclkm2'
+Slack : 0.336
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'ARCH_SCLK_OUT'
+Slack : 0.338
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Recovery 'clkdivout_dsp_12M288'
+Slack : 39.030
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Recovery 'clkdivout_cs8416_12M288'
+Slack : 39.245
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Recovery 'sclkm1'
+Slack : 160.546
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Recovery 'sclkm2'
+Slack : 160.546
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Recovery 'lrm'
+Slack : 324.382
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Recovery 'lrm2'
+Slack : 324.382
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Removal 'lrm'
+Slack : 0.516
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Removal 'lrm2'
+Slack : 0.516
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Removal 'clkdivout_cs8416_12M288'
+Slack : 41.041
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Removal 'clkdivout_dsp_12M288'
+Slack : 41.225
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Removal 'sclkm1'
+Slack : 164.210
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Removal 'sclkm2'
+Slack : 164.210
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'ARCH_REF_12M288'
+Slack : 0.500
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'selout_98M304'
+Slack : 4.740
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'selout_98M304_2'
+Slack : 4.770
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'ARCH_98M304'
+Slack : 4.803
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'dsppllout_98M304'
+Slack : 4.828
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'cs8416pllout_98M304'
+Slack : 4.831
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'cs8416ref_12M288'
+Slack : 40.394
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'dspref_12M288'
+Slack : 40.396
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'ARCH_MCLK_INTERNAL'
+Slack : 40.436
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'clkdivout_dsp_12M288'
+Slack : 40.444
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'clkdivout_cs8416_12M288'
+Slack : 40.446
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'src_mclkx'
+Slack : 70.919
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'ARCH_SCLK_OUT'
+Slack : 162.521
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'sclkm1'
+Slack : 162.522
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'sclkm2'
+Slack : 162.522
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'lrm'
+Slack : 10415.853
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'lrm2'
+Slack : 10415.853
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'ARCH_FSYNC_48K'
+Slack : 20829.330
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'ARCH_98M304'
+Slack : 2.421
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'selout_98M304_2'
+Slack : 4.494
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'selout_98M304'
+Slack : 4.499
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'sclkm1'
+Slack : 8.210
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'sclkm2'
+Slack : 8.210
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'ARCH_SCLK_OUT'
+Slack : 9.245
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'cs8416pllout_98M304'
+Slack : 9.373
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'dsppllout_98M304'
+Slack : 9.375
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'ARCH_MCLK_INTERNAL'
+Slack : 33.039
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'clkdivout_dsp_12M288'
+Slack : 38.360
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'clkdivout_cs8416_12M288'
+Slack : 38.510
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'lrm'
+Slack : 324.089
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'lrm2'
+Slack : 324.089
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'lrm'
+Slack : 0.101
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'lrm2'
+Slack : 0.101
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'selout_98M304'
+Slack : 0.137
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'selout_98M304_2'
+Slack : 0.137
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'ARCH_98M304'
+Slack : 0.142
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'sclkm1'
+Slack : 0.158
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'sclkm2'
+Slack : 0.158
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'clkdivout_cs8416_12M288'
+Slack : 0.187
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'clkdivout_dsp_12M288'
+Slack : 0.187
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'ARCH_MCLK_INTERNAL'
+Slack : 0.191
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'ARCH_SCLK_OUT'
+Slack : 0.191
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'cs8416pllout_98M304'
+Slack : 0.192
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'dsppllout_98M304'
+Slack : 0.192
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Recovery 'clkdivout_dsp_12M288'
+Slack : 39.774
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Recovery 'clkdivout_cs8416_12M288'
+Slack : 39.924
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Recovery 'sclkm1'
+Slack : 161.402
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Recovery 'sclkm2'
+Slack : 161.402
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Recovery 'lrm'
+Slack : 324.739
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Recovery 'lrm2'
+Slack : 324.739
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Removal 'lrm'
+Slack : 0.172
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Removal 'lrm2'
+Slack : 0.172
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Removal 'clkdivout_cs8416_12M288'
+Slack : 40.746
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Removal 'clkdivout_dsp_12M288'
+Slack : 40.877
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Removal 'sclkm1'
+Slack : 163.604
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Removal 'sclkm2'
+Slack : 163.604
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'ARCH_REF_12M288'
+Slack : 0.500
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'selout_98M304_2'
+Slack : 4.768
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'selout_98M304'
+Slack : 4.771
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'ARCH_98M304'
+Slack : 4.834
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'dsppllout_98M304'
+Slack : 4.866
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'cs8416pllout_98M304'
+Slack : 4.867
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'dspref_12M288'
+Slack : 40.107
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'cs8416ref_12M288'
+Slack : 40.109
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'clkdivout_cs8416_12M288'
+Slack : 40.275
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'clkdivout_dsp_12M288'
+Slack : 40.288
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'ARCH_MCLK_INTERNAL'
+Slack : 40.439
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'src_mclkx'
+Slack : 70.919
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'ARCH_SCLK_OUT'
+Slack : 162.487
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'sclkm1'
+Slack : 162.489
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'sclkm2'
+Slack : 162.489
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'lrm'
+Slack : 10415.849
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'lrm2'
+Slack : 10415.849
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'ARCH_FSYNC_48K'
+Slack : 20829.330
+TNS   : 0.000
+
+------------------------------------------------------------

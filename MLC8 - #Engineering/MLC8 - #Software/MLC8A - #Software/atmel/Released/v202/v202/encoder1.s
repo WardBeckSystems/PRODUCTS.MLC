@@ -1,0 +1,633 @@
+	.module encoder1.c
+	.area data(ram, con, rel)
+_encoder_state1::
+	.blkb 1
+	.area idata
+	.byte 0
+	.area data(ram, con, rel)
+	.dbfile H:\mlc\Software\MLC8A\atmel\v202\encoder1.c
+	.dbsym e encoder_state1 _encoder_state1 c
+	.area text(rom, con, rel)
+	.dbfile H:\mlc\Software\MLC8A\atmel\v202\encoder1.c
+	.dbfunc e READ_ENCODER1 _READ_ENCODER1 fc
+;              i -> R16
+	.even
+_READ_ENCODER1::
+	.dbline -1
+	.dbline 27
+; #include <iom128v.h>	//The ATMEGA128 header file supplied by ICC AVR
+; #include <macros.h>		//The Asm-to-C header file for common functions such as NOP, WDR etc.
+; #include <eeprom.h>		//The EEPROM read and write functions
+; 
+; #define SWITCH1_DEBOUNCE   		255
+; #define SWITCH2_DEBOUNCE   	  	255
+; #define ENCODER_COUNTER	   	    20
+; #define FINE_THRESHOLD	   	    10
+; #define ENCODER_MAX		   	    254
+; 
+; #define UP				   	    1
+; #define DOWN			   	    2
+; 
+; unsigned int switch1;	  	  		// these hold the status of the encoder switches
+; unsigned char encoder1_data;	// these hold the status of all encoder I/O
+; unsigned char shaft_encoder1;  // these hold the status of the encoder shaft
+; signed char encoder_action1; // these hold the appropriate action as a result of the shaft encoder
+; unsigned char encoder_state1 = 0; // these hold the state machine status of the shaft encoder
+; unsigned char release1, switch1_counter;
+; 
+; #define NO							0
+; #define YES							1
+; 
+; /*****************************************************************/
+; 
+; unsigned char READ_ENCODER1(void)
+; {
+	.dbline 32
+; 	 unsigned char i;
+; 	 
+; 	 /* Read Portc pins */
+; 
+; 	 i = PINA;
+	in R16,0x19
+	.dbline 34
+; 	 
+; 	 return i;
+	.dbline -2
+L1:
+	.dbline 0 ; func end
+	ret
+	.dbsym r i 16 c
+	.dbend
+	.dbfunc e DEBOUNCE_ENCODER1 _DEBOUNCE_ENCODER1 fV
+	.even
+_DEBOUNCE_ENCODER1::
+	.dbline -1
+	.dbline 38
+; }	 
+; /**************************************************************/
+; void DEBOUNCE_ENCODER1(void)
+; {
+	.dbline 39
+;  if (release1 == 1){
+	lds R24,_release1
+	cpi R24,1
+	brne L3
+	.dbline 39
+	.dbline 40
+;  	if (switch1_counter < SWITCH1_DEBOUNCE)
+	lds R24,_switch1_counter
+	cpi R24,255
+	brsh L5
+	.dbline 41
+; 	   ++switch1_counter;
+	subi R24,255    ; addi 1
+	sts _switch1_counter,R24
+	xjmp L6
+L5:
+	.dbline 42
+; 	else{
+	.dbline 43
+; 		switch1_counter = 0;
+	clr R2
+	sts _switch1_counter,R2
+	.dbline 44
+; 		release1 = 0;
+	sts _release1,R2
+	.dbline 45
+; 		switch1 = 0;
+	clr R3
+	sts _switch1+1,R3
+	sts _switch1,R2
+	.dbline 46
+; 		}
+L6:
+	.dbline 47
+L3:
+	.dbline -2
+L2:
+	.dbline 0 ; func end
+	ret
+	.dbend
+	.dbfunc e READ_SHAFT_ENCODER1 _READ_SHAFT_ENCODER1 fc
+;              i -> R16
+	.even
+_READ_SHAFT_ENCODER1::
+	.dbline -1
+	.dbline 51
+; 	}
+; }
+; /****************************************************************/
+; unsigned char READ_SHAFT_ENCODER1(void)
+; {
+	.dbline 56
+; 	 unsigned char i;
+; 	 
+; 	 /* Read Portf pins */
+; 
+; 	 i = PINF;
+	in R16,0x0
+	.dbline 58
+; 	 
+; 	 return i;
+	.dbline -2
+L7:
+	.dbline 0 ; func end
+	ret
+	.dbsym r i 16 c
+	.dbend
+	.dbfunc e TRANSLATE_SHAFT_ENCODER1 _TRANSLATE_SHAFT_ENCODER1 fV
+;       encoder1 -> R16
+	.even
+_TRANSLATE_SHAFT_ENCODER1::
+	xcall push_gset1
+	.dbline -1
+	.dbline 62
+; }	
+; /**************************************************************/
+; void TRANSLATE_SHAFT_ENCODER1(unsigned char encoder1)
+; {
+	.dbline 63
+	mov R20,R16
+	clr R21
+	andi R20,3
+	andi R21,0
+	cpi R20,0
+	cpc R20,R21
+	breq L12
+X0:
+	cpi R20,1
+	ldi R30,0
+	cpc R21,R30
+	breq L14
+	cpi R20,2
+	ldi R30,0
+	cpc R21,R30
+	breq L13
+	xjmp L9
+X1:
+	.dbline 63
+; 	 switch (encoder1 & 0x03){
+L12:
+	.dbline 65
+; 	 	case 0:
+; 	 		 shaft_encoder1 = 0;	   // encoder1 switch is pressed
+	clr R2
+	sts _shaft_encoder1,R2
+	.dbline 66
+; 			 break;
+	xjmp L10
+L13:
+	.dbline 68
+; 	 	case 2:
+; 	 		 shaft_encoder1 = 1;
+	ldi R24,1
+	sts _shaft_encoder1,R24
+	.dbline 69
+; 			 break;
+	xjmp L10
+L14:
+	.dbline 71
+; 	 	case 1:
+; 	 		 shaft_encoder1 = 2;
+	ldi R24,2
+	sts _shaft_encoder1,R24
+	.dbline 72
+; 			 break;
+	xjmp L10
+L9:
+	.dbline 74
+	ldi R24,3
+	sts _shaft_encoder1,R24
+	.dbline 75
+L10:
+	.dbline -2
+L8:
+	xcall pop_gset1
+	.dbline 0 ; func end
+	ret
+	.dbsym r encoder1 16 c
+	.dbend
+	.dbfunc e PROCESS_SHAFT_ENCODER1 _PROCESS_SHAFT_ENCODER1 fV
+	.area func_lit(rom, con, rel)
+L50:
+	.word `L19
+	.word `L20
+	.word `L21
+	.word `L22
+	.word `L23
+	.word `L24
+	.word `L25
+	.word `L26
+	.word `L27
+	.word `L28
+	.word `L29
+	.word `L30
+	.word `L31
+	.word `L32
+	.word `L33
+	.word `L34
+	.word `L35
+	.word `L36
+	.word `L37
+	.word `L38
+	.word `L39
+	.word `L40
+	.word `L41
+	.word `L42
+	.word `L43
+	.word `L44
+	.word `L45
+	.word `L46
+	.word `L47
+	.word `L48
+	.word `L49
+	.area text(rom, con, rel)
+	.dbfile H:\mlc\Software\MLC8A\atmel\v202\encoder1.c
+;          shaft -> R20
+	.even
+_PROCESS_SHAFT_ENCODER1::
+	xcall push_gset1
+	mov R20,R16
+	.dbline -1
+	.dbline 79
+; 	 	default:
+; 	 		 shaft_encoder1 = 3;
+; 		}	
+; }
+; /***************************************************************/
+; void PROCESS_SHAFT_ENCODER1(unsigned char shaft)
+; {
+	.dbline 82
+	mov R2,R20
+	clr R3
+	lds R20,_encoder_state1
+	clr R21
+	add R20,R2
+	adc R21,R3
+	cpi R20,0
+	ldi R30,0
+	cpc R21,R30
+	brge X3
+	xjmp L16
+X3:
+	ldi R24,30
+	ldi R25,0
+	cp R24,R20
+	cpc R25,R21
+	brge X4
+	xjmp L16
+X4:
+	ldi R16,2
+	ldi R17,0
+	movw R18,R20
+	xcall empy16s
+	movw R30,R16
+	ldi R24,<L50
+	ldi R25,>L50
+	add R30,R24
+	adc R31,R25
+	lpm R0,Z+
+	lpm R1,Z
+	movw R30,R0
+	ijmp
+X2:
+	.dbline 82
+; 	// i is the state machine status 
+; 	 
+; 	 switch (encoder_state1+shaft){
+L19:
+	.dbline 84
+; 	 case 0:
+; 	 	  encoder_state1 = 0;
+	clr R2
+	sts _encoder_state1,R2
+	.dbline 85
+; 		  break;
+	xjmp L17
+L20:
+	.dbline 87
+; 	 case 1:
+; 	 	  encoder_state1 = 20;
+	ldi R24,20
+	sts _encoder_state1,R24
+	.dbline 88
+; 		  break;
+	xjmp L17
+L21:
+	.dbline 90
+; 	 case 2: 
+; 	 	  encoder_state1 = 8;
+	ldi R24,8
+	sts _encoder_state1,R24
+	.dbline 91
+; 		  encoder_action1 = 1;
+	ldi R24,1
+	sts _encoder_action1,R24
+	.dbline 93
+; 		  //SIEMENS8_lcd_display(line3);
+; 	   	  break;
+	xjmp L17
+L22:
+	.dbline 95
+; 	 case 3:
+; 	 	  encoder_state1 = 0;
+	clr R2
+	sts _encoder_state1,R2
+	.dbline 96
+; 		  break;
+	xjmp L17
+L23:
+	.dbline 100
+; 
+; 
+; 	 case 4:
+; 	 	  encoder_state1 = 0;
+	clr R2
+	sts _encoder_state1,R2
+	.dbline 101
+; 		  break;
+	xjmp L17
+L24:
+	.dbline 103
+; 	 case 5:
+; 	 	  encoder_state1 = 4;
+	ldi R24,4
+	sts _encoder_state1,R24
+	.dbline 104
+; 		  break;
+	xjmp L17
+L25:
+	.dbline 106
+; 	 case 6:
+; 	 	  encoder_state1 = 4;
+	ldi R24,4
+	sts _encoder_state1,R24
+	.dbline 107
+; 		  break;
+	xjmp L17
+L26:
+	.dbline 109
+; 	 case 7:
+; 	 	  encoder_state1 = 28;
+	ldi R24,28
+	sts _encoder_state1,R24
+	.dbline 110
+; 		  break;
+	xjmp L17
+L27:
+	.dbline 114
+; 
+; 
+; 	 case 8:
+; 	 	  encoder_state1 = 16;
+	ldi R24,16
+	sts _encoder_state1,R24
+	.dbline 115
+; 		  break;
+	xjmp L17
+L28:
+	.dbline 117
+; 	 case 9:
+; 	 	  encoder_state1 = 8;
+	ldi R24,8
+	sts _encoder_state1,R24
+	.dbline 118
+; 		  break;
+	xjmp L17
+L29:
+	.dbline 120
+; 	 case 10:
+; 	 	  encoder_state1 = 8;
+	ldi R24,8
+	sts _encoder_state1,R24
+	.dbline 121
+; 		  break;
+	xjmp L17
+L30:
+	.dbline 123
+; 	 case 11:
+; 	 	  encoder_state1 = 12;
+	ldi R24,12
+	sts _encoder_state1,R24
+	.dbline 124
+; 		  break;
+	xjmp L17
+L31:
+	.dbline 128
+; 
+; 
+; 	 case 12:
+; 	 	  encoder_state1 = 12;
+	ldi R24,12
+	sts _encoder_state1,R24
+	.dbline 129
+; 		  break;
+	xjmp L17
+L32:
+	.dbline 131
+; 	 case 13:
+; 	 	  encoder_state1 = 4;
+	ldi R24,4
+	sts _encoder_state1,R24
+	.dbline 132
+; 		  break;
+	xjmp L17
+L33:
+	.dbline 134
+; 	 case 14:
+; 	 	  encoder_state1 = 24;
+	ldi R24,24
+	sts _encoder_state1,R24
+	.dbline 135
+; 		  break;
+	xjmp L17
+L34:
+	.dbline 137
+; 	 case 15:
+; 	 	  encoder_state1 = 12;
+	ldi R24,12
+	sts _encoder_state1,R24
+	.dbline 138
+; 		  break;
+	xjmp L17
+L35:
+	.dbline 142
+; 
+; 
+; 	 case 16:
+; 	 	  encoder_state1 = 16;
+	ldi R24,16
+	sts _encoder_state1,R24
+	.dbline 143
+; 		  break;
+	xjmp L17
+L36:
+	.dbline 145
+; 	 case 17:
+; 	 	  encoder_state1 = 20;
+	ldi R24,20
+	sts _encoder_state1,R24
+	.dbline 146
+; 		  encoder_action1 = 2;
+	ldi R24,2
+	sts _encoder_action1,R24
+	.dbline 148
+; 		  //SIEMENS8_lcd_display(line1);
+; 	   	  break;
+	xjmp L17
+L37:
+	.dbline 150
+; 	 case 18:
+; 	 	  encoder_state1 = 8;
+	ldi R24,8
+	sts _encoder_state1,R24
+	.dbline 151
+; 		  break;
+	xjmp L17
+L38:
+	.dbline 153
+; 	 case 19:
+; 	 	  encoder_state1 = 16;
+	ldi R24,16
+	sts _encoder_state1,R24
+	.dbline 154
+; 		  break;
+	xjmp L17
+L39:
+	.dbline 158
+; 
+; 
+; 	 case 20:
+; 	 	  encoder_state1 = 0;
+	clr R2
+	sts _encoder_state1,R2
+	.dbline 159
+; 		  break;
+	xjmp L17
+L40:
+	.dbline 161
+; 	 case 21:
+; 	 	  encoder_state1 = 20;
+	ldi R24,20
+	sts _encoder_state1,R24
+	.dbline 162
+; 		  break;
+	xjmp L17
+L41:
+	.dbline 164
+; 	 case 22:
+; 	 	  encoder_state1 = 20;
+	ldi R24,20
+	sts _encoder_state1,R24
+	.dbline 165
+; 		  break;
+	xjmp L17
+L42:
+	.dbline 167
+; 	 case 23:
+; 	 	  encoder_state1 = 28;
+	ldi R24,28
+	sts _encoder_state1,R24
+	.dbline 168
+; 		  break;
+	xjmp L17
+L43:
+	.dbline 172
+; 
+; 
+; 	 case 24:
+; 	 	  encoder_state1 = 16;
+	ldi R24,16
+	sts _encoder_state1,R24
+	.dbline 173
+; 		  break;
+	xjmp L17
+L44:
+	.dbline 175
+; 	 case 25:
+; 	 	  encoder_state1 = 24;
+	ldi R24,24
+	sts _encoder_state1,R24
+	.dbline 176
+; 		  break;
+	xjmp L17
+L45:
+	.dbline 178
+; 	 case 26:
+; 	 	  encoder_state1 = 24;
+	ldi R24,24
+	sts _encoder_state1,R24
+	.dbline 179
+; 		  break;
+	xjmp L17
+L46:
+	.dbline 181
+; 	 case 27:
+; 	 	  encoder_state1 = 12;
+	ldi R24,12
+	sts _encoder_state1,R24
+	.dbline 182
+; 		  break;
+	xjmp L17
+L47:
+	.dbline 186
+; 
+; 
+; 	 case 28:
+; 	 	  encoder_state1 = 28;
+	ldi R24,28
+	sts _encoder_state1,R24
+	.dbline 187
+; 		  break;
+	xjmp L17
+L48:
+	.dbline 189
+; 	 case 29:
+; 	 	  encoder_state1 = 4;
+	ldi R24,4
+	sts _encoder_state1,R24
+	.dbline 190
+; 		  break;
+	xjmp L17
+L49:
+	.dbline 192
+; 	 case 30:
+; 	 	  encoder_state1 = 24;
+	ldi R24,24
+	sts _encoder_state1,R24
+	.dbline 193
+; 		  break;
+	xjmp L17
+L16:
+	.dbline 195
+	ldi R24,28
+	sts _encoder_state1,R24
+	.dbline 196
+L17:
+	.dbline -2
+L15:
+	xcall pop_gset1
+	.dbline 0 ; func end
+	ret
+	.dbsym r shaft 20 c
+	.dbend
+	.area bss(ram, con, rel)
+	.dbfile H:\mlc\Software\MLC8A\atmel\v202\encoder1.c
+_switch1_counter::
+	.blkb 1
+	.dbsym e switch1_counter _switch1_counter c
+_release1::
+	.blkb 1
+	.dbsym e release1 _release1 c
+_encoder_action1::
+	.blkb 1
+	.dbsym e encoder_action1 _encoder_action1 C
+_shaft_encoder1::
+	.blkb 1
+	.dbsym e shaft_encoder1 _shaft_encoder1 c
+_encoder1_data::
+	.blkb 1
+	.dbsym e encoder1_data _encoder1_data c
+_switch1::
+	.blkb 2
+	.dbsym e switch1 _switch1 i

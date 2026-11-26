@@ -1,0 +1,81 @@
+Version 5.1 Build 176 10/26/2005 Service Pack 0.15 SJ Web Edition
+10
+702
+OFF
+OFF
+OFF
+OFF
+OFF
+FV_OFF
+Level2
+0
+0
+VRSM_ON
+VHSM_ON
+0
+-- Start Partition --
+-- End Partition --
+# entity
+MLC8A
+# storage
+db|MLC8A.(0).cnf
+db|MLC8A.(0).cnf
+# case_insensitive
+# source_file
+MLC8A.bdf
+6b24e651cf5377674588a751d777c52d
+23
+# hierarchies {
+|
+}
+# end
+# entity
+pwm_demod
+# storage
+db|MLC8A.(1).cnf
+db|MLC8A.(1).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_insensitive
+# source_file
+pwm_demod.vhd
+851bf455dc6df3c6796c770df463eea
+4
+# internal_option {
+ADD_PASS_THROUGH_LOGIC_TO_INFERRED_RAMS
+ON
+AUTO_RESOURCE_SHARING
+OFF
+}
+# hierarchies {
+pwm_demod:inst7
+}
+# end
+# entity
+blanking_pulse
+# storage
+db|MLC8A.(2).cnf
+db|MLC8A.(2).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_insensitive
+# source_file
+blanking_pulse.vhd
+1d2b728111fbcfd62f2f8871b01c2051
+4
+# internal_option {
+ADD_PASS_THROUGH_LOGIC_TO_INFERRED_RAMS
+ON
+AUTO_RESOURCE_SHARING
+OFF
+}
+# hierarchies {
+blanking_pulse:inst6
+}
+# end
+# complete
+

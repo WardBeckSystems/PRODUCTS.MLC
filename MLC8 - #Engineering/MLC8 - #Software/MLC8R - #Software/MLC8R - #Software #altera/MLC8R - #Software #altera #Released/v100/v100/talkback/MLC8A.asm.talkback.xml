@@ -1,0 +1,184 @@
+
+<!--
+This XML file (created on Thu Aug 10 10:08:36 2006) contains limited information
+from the compilation of logic designs using Quartus II software (BUT NOT THE
+LOGIC DESIGN FILES) that will be transmitted to Altera Corporation through
+operation of the "TalkBack" feature.  To enable/disable this feature, run
+qtb_install.exe located in your quartus/bin folder.  For more information, go
+to license.txt.
+-->
+<talkback>
+<ver>5.1</ver>
+<schema>quartus_version_5.1_build_213.xsd</schema><license>
+	<host_id>&quot;00051b006432 0007e9daa6</host_id>
+	<nic_id>00051b006432</nic_id>
+	<cdrive_id>3c719862</cdrive_id>
+</license>
+<tool>
+	<name>Quartus II</name>
+	<version>5.1</version>
+	<build>Build 213</build>
+	<service_pack_label>1</service_pack_label>
+	<binary_type>32</binary_type>
+	<module>quartus_asm.exe</module>
+	<edition>Full Version</edition>
+	<compilation_end_time>Thu Aug 10 10:08:36 2006</compilation_end_time>
+</tool>
+<machine>
+	<os>Windows XP</os>
+	<cpu>
+		<proc_count>2</proc_count>
+		<cpu_freq units="MHz">3049</cpu_freq>
+	</cpu>
+	<ram units="MB">511</ram>
+</machine>
+<top_file>H:/mlc/Software/MLC8A/altera/MLC8A</top_file>
+<compilation_summary>
+	<flow_status>Successful - Thu Aug 10 10:08:35 2006</flow_status>
+	<quartus_ii_version>5.1 Build 213 01/19/2006 SP 1 SJ Full Version</quartus_ii_version>
+	<revision_name>MLC8A</revision_name>
+	<top_level_entity_name>MLC8A</top_level_entity_name>
+	<family>Cyclone II</family>
+	<device>EP2C5T144C7</device>
+	<timing_models>Preliminary</timing_models>
+	<met_timing_requirements>N/A</met_timing_requirements>
+	<total_logic_elements>0 / 4,608 ( 0 % )</total_logic_elements>
+	<total_registers>0</total_registers>
+	<total_pins>21 / 89 ( 24 % )</total_pins>
+	<total_virtual_pins>0</total_virtual_pins>
+	<total_memory_bits>0 / 119,808 ( 0 % )</total_memory_bits>
+	<embedded_multiplier_9_bit_elements>0 / 26 ( 0 % )</embedded_multiplier_9_bit_elements>
+	<total_plls>0 / 2 ( 0 % )</total_plls>
+</compilation_summary>
+<compile_id>7A3A3A6F</compile_id>
+<mep_data>
+	<command_line>quartus_asm --read_settings_files=off --write_settings_files=off MLC8A -c MLC8A</command_line>
+</mep_data>
+<software_data>
+	<smart_recompile>off</smart_recompile>
+</software_data>
+<messages>
+	<info>Info: Quartus II Assembler was successful. 0 errors, 0 warnings</info>
+	<info>Info: Elapsed time: 00:00:02</info>
+	<info>Info: Processing ended: Thu Aug 10 10:08:35 2006</info>
+	<info>Info: Writing out detailed assembly data for power analysis</info>
+	<info>Info: Command: quartus_asm --read_settings_files=off --write_settings_files=off MLC8A -c MLC8A</info>
+</messages>
+<assembler_settings>
+	<row>
+		<option>Configuration device</option>
+		<setting>Epcs1</setting>
+		<default_value>Auto</default_value>
+	</row>
+	<row>
+		<option>Use smart compilation</option>
+		<setting>Off</setting>
+		<default_value>Off</default_value>
+	</row>
+	<row>
+		<option>Generate Serial Vector Format File (.svf) for Target Device</option>
+		<setting>Off</setting>
+		<default_value>Off</default_value>
+	</row>
+	<row>
+		<option>Generate a JEDEC STAPL Format File (.jam) for Target Device</option>
+		<setting>Off</setting>
+		<default_value>Off</default_value>
+	</row>
+	<row>
+		<option>Generate an uncompressed Jam STAPL Byte Code 2.0 File (.jbc) for Target Device</option>
+		<setting>Off</setting>
+		<default_value>Off</default_value>
+	</row>
+	<row>
+		<option>Generate a compressed Jam STAPL Byte Code 2.0 File (.jbc) for Target Device</option>
+		<setting>On</setting>
+		<default_value>On</default_value>
+	</row>
+	<row>
+		<option>Generate compressed bitstreams</option>
+		<setting>On</setting>
+		<default_value>On</default_value>
+	</row>
+	<row>
+		<option>Compression mode</option>
+		<setting>Off</setting>
+		<default_value>Off</default_value>
+	</row>
+	<row>
+		<option>Clock source for configuration device</option>
+		<setting>Internal</setting>
+		<default_value>Internal</default_value>
+	</row>
+	<row>
+		<option>Clock frequency of the configuration device</option>
+		<setting units="MHz">10</setting>
+		<default_value units="MHz">10</default_value>
+	</row>
+	<row>
+		<option>Divide clock frequency by</option>
+		<setting>1</setting>
+		<default_value>1</default_value>
+	</row>
+	<row>
+		<option>JTAG user code for target device</option>
+		<setting>Ffffffff</setting>
+		<default_value>Ffffffff</default_value>
+	</row>
+	<row>
+		<option>JTAG user code for configuration device</option>
+		<setting>Ffffffff</setting>
+		<default_value>Ffffffff</default_value>
+	</row>
+	<row>
+		<option>Configuration device auto user code</option>
+		<setting>Off</setting>
+		<default_value>Off</default_value>
+	</row>
+	<row>
+		<option>Generate Tabular Text File (.ttf) For Target Device</option>
+		<setting>Off</setting>
+		<default_value>Off</default_value>
+	</row>
+	<row>
+		<option>Generate Raw Binary File (.rbf) For Target Device</option>
+		<setting>Off</setting>
+		<default_value>Off</default_value>
+	</row>
+	<row>
+		<option>Generate Hexadecimal (Intel-Format) Output File (.hexout) for Target Device</option>
+		<setting>Off</setting>
+		<default_value>Off</default_value>
+	</row>
+	<row>
+		<option>Hexadecimal Output File start address</option>
+		<setting>0</setting>
+		<default_value>0</default_value>
+	</row>
+	<row>
+		<option>Hexadecimal Output File count direction</option>
+		<setting>Up</setting>
+		<default_value>Up</default_value>
+	</row>
+	<row>
+		<option>Release clears before tri-states</option>
+		<setting>Off</setting>
+		<default_value>Off</default_value>
+	</row>
+	<row>
+		<option>Auto-restart configuration after error</option>
+		<setting>On</setting>
+		<default_value>On</default_value>
+	</row>
+	<row>
+		<option>Always Enable Input Buffers</option>
+		<setting>Off</setting>
+		<default_value>Off</default_value>
+	</row>
+	<row>
+		<option>Maintain Compatibility with All Cyclone II M4K Versions</option>
+		<setting>On</setting>
+		<default_value>On</default_value>
+	</row>
+</assembler_settings>
+</talkback>

@@ -1,0 +1,54 @@
+module i2sx4_i8s
+(	
+	input wire			mclk,
+	input wire 			sclk,
+	input wire        mclk_oneshot_in,
+	input wire			sclk_oneshot_in,
+	input wire			i2s1_in,
+	input wire			i2s2_in,
+	input wire			i2s3_in,
+	input wire			i2s4_in,
+
+	output reg			data1_out
+);
+
+	reg [63:0]	i2s1_inreg;
+	reg [63:0]	i2s2_inreg;
+	reg [63:0]	i2s3_inreg;
+	reg [63:0]	i2s4_inreg;
+	reg [255:0] i2s_buffer;
+	
+	reg [255:0] data1_buffer;
+
+	always @(negedge sclk)
+	begin
+		i2s1_inreg[63:1] 	<= i2s1_inreg[62:0];
+		i2s1_inreg[0] 		<= i2s1_in;
+		i2s2_inreg[63:1] 	<= i2s2_inreg[62:0];
+		i2s2_inreg[0] 		<= i2s2_in;
+		i2s3_inreg[63:1] 	<= i2s3_inreg[62:0];
+		i2s3_inreg[0] 		<= i2s3_in;
+		i2s4_inreg[63:1] 	<= i2s4_inreg[62:0];
+		i2s4_inreg[0] 		<= i2s4_in;
+	end
+	
+	always @(negedge sclk)
+	begin
+		if (sclk_oneshot_in)
+		begin
+			i2s_buffer[255:192]	<= i2s1_inreg[63:0];		
+			i2s_buffer[191:128] 	<= i2s2_inreg[63:0];		
+			i2s_buffer[127:64] 	<= i2s3_inreg[63:0];		
+			i2s_buffer[63:0] 		<= i2s4_inreg[63:0];		
+		end
+	end
+	
+	always @(negedge mclk)
+		if (mclk_oneshot_in)
+			data1_buffer[255:0] <= i2s_buffer[255:0];
+		else
+			data1_buffer[255:1] <= data1_buffer[254:0];
+	
+	assign data1_out = data1_buffer[255];
+	
+endmodule

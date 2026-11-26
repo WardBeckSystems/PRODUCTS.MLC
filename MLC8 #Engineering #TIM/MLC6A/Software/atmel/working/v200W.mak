@@ -1,0 +1,41 @@
+CC = iccavr
+CFLAGS =  -IC:\icc\include\ -e -DATMEGA -DATMega128  -l -v -g -Wa-IC:\icc\include -Mavr_enhanced 
+ASFLAGS = $(CFLAGS)  -Wa-g
+LFLAGS =  -LC:\icc\lib\ -g -ucrtatmega.o -bfunc_lit:0x8c.0x20000 -dram_end:0x10ff -bdata:0x100.0x10ff -dhwstk_size:30 -beeprom:1.4096 -fihx_coff -bbootloader:0x1F800.0x20000 -S2
+FILES = v200w.o common.o encoder1.o encoder2.o encoder3.o encoder4.o encoder5.o encoder6.o encoder7.o encoder8.o encoder9.o 
+
+v200W:	$(FILES)
+	$(CC) -o v200W $(LFLAGS) @v200W.lk   -lstudio -lcatmega
+v200w.o: C:/icc/include/iom128v.h C:/icc/include/macros.h C:/icc/include/eeprom.h
+v200w.o:	H:\mlc\MLC6A\Software\atmel\working\v200w.c
+	$(CC) -c $(CFLAGS) H:\mlc\MLC6A\Software\atmel\working\v200w.c
+common.o: C:/icc/include/iom128v.h C:/icc/include/macros.h C:/icc/include/eeprom.h
+common.o:	H:\mlc\MLC6A\Software\atmel\working\common.c
+	$(CC) -c $(CFLAGS) H:\mlc\MLC6A\Software\atmel\working\common.c
+encoder1.o: C:/icc/include/iom128v.h C:/icc/include/macros.h C:/icc/include/eeprom.h
+encoder1.o:	H:\mlc\MLC6A\Software\atmel\working\encoder1.c
+	$(CC) -c $(CFLAGS) H:\mlc\MLC6A\Software\atmel\working\encoder1.c
+encoder2.o: C:/icc/include/iom128v.h C:/icc/include/macros.h C:/icc/include/eeprom.h
+encoder2.o:	H:\mlc\MLC6A\Software\atmel\working\encoder2.c
+	$(CC) -c $(CFLAGS) H:\mlc\MLC6A\Software\atmel\working\encoder2.c
+encoder3.o: C:/icc/include/iom128v.h C:/icc/include/macros.h C:/icc/include/eeprom.h
+encoder3.o:	H:\mlc\MLC6A\Software\atmel\working\encoder3.c
+	$(CC) -c $(CFLAGS) H:\mlc\MLC6A\Software\atmel\working\encoder3.c
+encoder4.o: C:/icc/include/iom128v.h C:/icc/include/macros.h C:/icc/include/eeprom.h
+encoder4.o:	H:\mlc\MLC6A\Software\atmel\working\encoder4.c
+	$(CC) -c $(CFLAGS) H:\mlc\MLC6A\Software\atmel\working\encoder4.c
+encoder5.o: C:/icc/include/iom128v.h C:/icc/include/macros.h C:/icc/include/eeprom.h
+encoder5.o:	H:\mlc\MLC6A\Software\atmel\working\encoder5.c
+	$(CC) -c $(CFLAGS) H:\mlc\MLC6A\Software\atmel\working\encoder5.c
+encoder6.o: C:/icc/include/iom128v.h C:/icc/include/macros.h C:/icc/include/eeprom.h
+encoder6.o:	H:\mlc\MLC6A\Software\atmel\working\encoder6.c
+	$(CC) -c $(CFLAGS) H:\mlc\MLC6A\Software\atmel\working\encoder6.c
+encoder7.o: C:/icc/include/iom128v.h C:/icc/include/macros.h C:/icc/include/eeprom.h
+encoder7.o:	H:\mlc\MLC6A\Software\atmel\working\encoder7.c
+	$(CC) -c $(CFLAGS) H:\mlc\MLC6A\Software\atmel\working\encoder7.c
+encoder8.o: C:/icc/include/iom128v.h C:/icc/include/macros.h C:/icc/include/eeprom.h
+encoder8.o:	H:\mlc\MLC6A\Software\atmel\working\encoder8.c
+	$(CC) -c $(CFLAGS) H:\mlc\MLC6A\Software\atmel\working\encoder8.c
+encoder9.o: C:/icc/include/iom128v.h C:/icc/include/macros.h C:/icc/include/eeprom.h
+encoder9.o:	H:\mlc\MLC6A\Software\atmel\working\encoder9.c
+	$(CC) -c $(CFLAGS) H:\mlc\MLC6A\Software\atmel\working\encoder9.c

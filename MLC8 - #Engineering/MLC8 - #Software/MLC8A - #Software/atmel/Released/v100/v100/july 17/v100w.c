@@ -1,0 +1,3440 @@
+//Ams8-5 V2.00 Standard for AMS8-1 Main Board Revision
+//Feb 27, 2006
+//128K of Program Flash
+//4k of EEPROM and SRAM
+
+#include <iom128v.h>	//The ATMEGA128 header file supplied by ICC AVR
+#include <macros.h>		//The Asm-to-C header file for common functions such as NOP, WDR etc.
+#include <eeprom.h>		//The EEPROM read and write functions
+
+/*******************************************************************/
+/*	These are declarations of Constants 			   			   */
+/*******************************************************************/
+/* number of characters per line in display 8 CHARACTERS PLUS NULL*/
+
+#define N 	 				 9	   
+#define UART_RECEIVE_BUFFER	 255
+#define UART_RECEIVE_BUFFER_SIZE UART_RECEIVE_BUFFER+1
+#define RX_BUFFER			 47
+#define RX_BUFFER_SIZE		 RX_BUFFER+1
+#define MODE1				 1
+#define MODE2				 2
+#define MODE3				 3
+#define MODE4				 4
+#define MODE5				 5
+#define MODE_MAX			 MODE4
+
+#define REVISION1			 NO2
+#define REVISION2			 NO0
+#define REVISION3			 NO1
+#define REVISION4			 NO0
+
+
+/* offsets used for displays */
+
+#define Volume_Offset 		 2
+#define Volume_Number_Offset 3
+#define Dim_Offset 		 	 3
+#define Dim_Number_Offset 	 4
+#define Cal_Offset			 5
+#define Cal_Number_Offset	 6
+#define Dialnorm_Offset		 4
+#define Audio_Offset 		 0
+#define Com_Offset			 0
+#define Type_Offset		 	 0
+#define Video_Offset	 	 0
+#define Error_Offset	 	 0
+#define NoLock_Offset	 	 0
+#define Preset_Offset		 7
+#define Gain_Offset			 2
+#define Speaker_Offset		 5
+#define Mode_Offset			 6
+#define Output_Offset		 5
+#define dB_Offset			 6
+#define Off_Offset			 2
+#define VoiceOver_Offset	 7
+#define PresetLR_Offset		 0
+#define Monitor_Offset		 4
+#define Assign_Offset		 1
+
+/* parameters for encoders and backlight and uart */
+
+#define Volume_Max		   	     76
+#define Volume_Min 		   		 0
+#define VOLUME_START_UP			 30
+#define VOL_HUND_START			 0
+#define VOL_TENS_START			 3
+#define VOL_ONES_START			 0
+
+#define VOL_HUND_MAX			 1
+#define VOL_TENS_MAX			 10
+#define VOL_ONES_MAX			 10
+
+#define DIM_MAX		   	     	 51
+#define DIM_MIN 		   		 21
+#define DIM_START_UP			 41
+#define DIM_HUND_START			 0
+#define DIM_TENS_START			 4
+#define DIM_ONES_START			 1
+
+#define CAL_MAX		   	     	 51
+#define CAL_MIN 		   		 39
+#define CAL_START_UP			 41
+#define CAL_HUND_START			 0
+#define CAL_TENS_START			 4
+#define CAL_ONES_START			 1
+
+#define AUDIO_SOURCE_MAX   		AES110
+#define AUDIO_SOURCE_MIN   		AES75
+#define REFERENCE_Max      		AES110
+#define REFERENCE_Min      		INTERNAL
+#define backlight_on	   		5
+#define backlight_off	   		5
+//#define PRESET_DEBOUNCE   	  	9000
+#define PRESET_DEBOUNCE			4500
+#define PUSHBUTTON_DEBOUNCE     255
+#define ENCODER_MAX		   	    254
+
+#define Communication_Counter   6000
+//#define Transmit_Counter	  	200
+//#define Transmit_Counter	  	100
+//#define Transmit_Counter	  	50
+//#define Transmit_Counter	  	25
+#define Transmit_Counter	  	2
+
+#define Audio_Level_Offset 	 	0
+#define Audio_Level_Step   	 	2.55
+#define UP				   	    1
+#define DOWN			   	    2
+#define NO_ACTIVITY_THRESHOLD   5000
+#define CHANGE_COMMUNICATION_THRESHOLD   1000
+#define LARGE_INCREMENT			3
+#define CHANNELS				8
+#define GAIN_MAX_TRIM			76
+//#define GAIN_MIN_TRIM			46
+#define GAIN_MIN_TRIM			0
+#define GAIN_OFFSET				61
+#define GAIN_HUND_START			0
+#define GAIN_TENS_START			6
+#define GAIN_ONES_START			1
+#define KEY						0xAA
+#define KEY_ADDRESS				255
+#define KEY_ADDRESS_MODE		230
+#define KEY_ASSIGN_ADDRESS		200
+
+#define SETUP_SEQUENCE_COUNTER	0x42
+
+#define MODE_ADDRESS			KEY_ADDRESS_MODE-1
+#define OUTPUT_ADDRESS			KEY_ADDRESS_MODE-2
+#define DIM_ADDRESS				KEY_ADDRESS_MODE-3
+#define SPEAKER_ADDRESS			KEY_ADDRESS_MODE-4
+#define MONITOR_ADDRESS			KEY_ADDRESS_MODE-5
+#define REFERENCE_ADDRESS		KEY_ADDRESS_MODE-6
+#define CALIBRATION_ADDRESS		KEY_ADDRESS_MODE-7
+#define DIALNORM_ADDRESS		KEY_ADDRESS_MODE-8
+#define SOURCE_ADDRESS			KEY_ADDRESS_MODE-9
+#define ANALOG_ENABLED_ADDRESS	KEY_ADDRESS_MODE-10
+#define AES75_ENABLED_ADDRESS	KEY_ADDRESS_MODE-11
+#define AES110_ENABLED_ADDRESS	KEY_ADDRESS_MODE-12
+#define SDI12_ENABLED_ADDRESS	KEY_ADDRESS_MODE-13
+#define SDI34_ENABLED_ADDRESS	KEY_ADDRESS_MODE-14
+#define INPUTS_ENABLED_ADDRESS	KEY_ADDRESS_MODE-15
+
+#define ASSIGN1_ADDRESS			KEY_ASSIGN_ADDRESS-1
+#define ASSIGN2_ADDRESS			KEY_ASSIGN_ADDRESS-2
+#define ASSIGN3_ADDRESS			KEY_ASSIGN_ADDRESS-3
+#define ASSIGN4_ADDRESS			KEY_ASSIGN_ADDRESS-4
+
+/* parameters for optrex characters */
+
+#define chA	  	  		 			0x41
+#define chB	  	  		 			0x42
+#define chC	  	  		 			0x43
+#define chD	  	  		 			0x44
+#define chE  	  		 			0x45
+#define chF	  	  		 			0x46
+#define chG	  	  		 			0x47
+#define chH	  	  		 			0x48
+#define chI	  	  		 			0x49
+#define chJ	  	  		 			0x4A
+#define chK	  	  		 			0x4B
+#define chL	  	  		 			0x4C
+#define chM	  	  		 			0x4D
+#define chN	  	  		 			0x4E
+#define chO	  	  		 			0x4F
+#define chP  	  		 			0x50
+#define chQ	  	  		 			0x51
+#define chR	  	  		 			0x52
+#define chS	  	  		 			0x53
+#define chT	  	  		 			0x54
+#define chU	  	  		 			0x55
+#define chV	  	  		 			0x56
+#define chW	  	  		 			0x57
+#define chX	  	  		 			0x58
+#define chY	  	  		 			0x59
+#define chZ	  	  		 			0x5A
+
+#define cha	  	  		 			0x61
+#define chb	  	  		 			0x62
+#define chc	  	  		 			0x63
+#define chd	  	  		 			0x64
+#define che	  	  		 			0x65
+#define chf	  	  		 			0x66
+#define chg	  	  		 			0x67
+#define chh	  	  		 			0x68
+#define chi	  	  		 			0x69
+#define chj	  	  		 			0x6A
+#define chk	  	  		 			0x6B
+#define chl	  	  		 			0x6C
+#define chm	  	  		 			0x6D
+#define chn	  	  		 			0x6E
+#define cho	  	  		 			0x6F
+#define chp	  	  		 			0x70
+#define chq	  	  		 			0x71
+#define chr	  	  		 			0x72
+#define chs	  	  		 			0x73
+#define cht	  	  		 			0x74
+#define chu	  	  		 			0x75
+#define chv	  	  		 			0x76
+#define chw	  	  		 			0x77
+#define chx	  	  		 			0x78
+#define chy	  	  		 			0x79
+#define chz	  	  		 			0x7A
+
+#define NO0							0x30
+#define NO1							0x31
+#define NO2							0x32
+#define NO3							0x33
+#define NO4							0x34
+#define NO5							0x35
+#define NO6							0x36
+#define NO7							0x37
+#define NO8							0x38
+#define NO9							0x39
+
+#define SPACE						0x20
+#define COLON						0x58
+#define PLUS						0x2B
+#define DOT							0x2E
+#define F_SLASH						0x2F
+#define DASH						0x2D
+#define NULL						0x00
+#define OPEN_BRACKET				0x28
+#define CLOSED_BRACKET				0x29
+#define POUND						0x23
+#define EQUAL						0x3D
+#define DOLLAR						0x24
+#define ACK							0x06
+#define PERCENT						0x25
+#define QUESTION					0x3F
+
+#define VOLUME_BAR					0x7F
+#define VOLUME_BAR1					0x81
+#define VOLUME_BAR2					0x82
+#define VOLUME_BAR3					0x83
+#define VOLUME_BAR4					0x84
+#define VOLUME_BAR5					0x85
+#define OMEGA						0x12
+
+#define NO							0
+#define YES							1
+#define LEFT						0
+#define RIGHT						1
+#define LEFT_AND_RIGHT				2
+#define LEFT_PLUS_RIGHT				3
+#define LEFT_AND_RIGHT_OFF			255
+#define NOT_APPLICABLE				255
+#define ADD							1
+#define DELETE						0
+#define ON							1
+#define OFF							0
+#define SPEAKER						1
+#define LEFT_RIGHT_OUTPUT			0
+
+#define FIXED						1
+#define VARIABLE					0
+
+#define AES75						1
+#define AES110						2
+#define ANALOG						3
+#define SDI12						4
+#define SDI34						5
+#define ASSIGNS						0
+#define INTERNAL					0
+
+#define SET1_ANALOG					10
+#define SET1_AES75					11
+#define SET1_AES110					12
+#define SET1_SDI12					13
+#define SET1_SDI34					14
+#define SET2_ANALOG					15
+#define SET2_AES75					16
+#define SET2_AES110					17
+#define SET2_SDI12					18
+#define SET2_SDI34					19
+#define SET3_ANALOG					20
+#define SET3_AES75					21
+#define SET3_AES110					22
+#define SET3_SDI12					23
+#define SET3_SDI34					24
+
+#define SET1						1
+#define SET2						2
+#define SET3						3
+
+#define	NO_LOCK						0
+#define PCM							1
+#define DOLBYDIGITAL				2
+#define DOLBYE						3
+
+#define CONFIGURATION				0
+#define DIALNORM					1
+#define FRAMERATE					2
+#define DATARATE					3
+#define BITDEPTH					4
+#define SAMPLERATE					5
+#define DOLBYBITSTREAM				6
+#define DOLBYSURROUND				7
+#define CENTERMIX					8
+#define SURROUNDMIX					9
+#define RFMODULATION				10
+#define MIXLEVEL					11
+#define ROOMTYPE					12
+#define ORIGINALBITSTREAM			13
+#define COPYRIGHT					14
+#define STEREODOWNMIX				15
+#define LTRTSURROUND				16
+#define LTRTCENTER					17
+#define LOROCENTER					18
+#define LOROSURROUND				19
+#define DOLBYSURROUNDEX				20
+#define DOLBYHEADPHONE				21
+#define ADCONVERTER					22
+#define DYNAMICRANGE				23
+#define COMPRESSION					24
+#define DCHIGHPASS					25
+#define BANDWIDTHLOWPASS			26
+#define LFELOWPASS					27
+#define SURROUND3DBATTN				28
+#define SURROUND90PHASE				29
+#define BEGINGAIN					30
+#define ENDGAIN						31
+
+#define PROGRAM1					1
+#define PROGRAM2					2
+#define PROGRAM3					3
+#define PROGRAM4					4
+#define PROGRAM5					5
+#define PROGRAM6					6
+#define PROGRAM7					7
+#define PROGRAM8					8
+
+#define GENERAL_COM					0
+//#define VOLUME_COM					1
+#define FAVOURITE_COM				2
+#define LEFT_MIX_COM				3
+#define RIGHT_MIX_COM				4
+#define SETUP_COM					5
+
+#define INFORMATION_SCREEN			0
+#define SOURCE_SCREEN				1
+#define PRESET_SCREEN				3
+#define VOLUME_SCREEN				10
+#define LEFT_MIX_SCREEN				11
+#define RIGHT_MIX_SCREEN			12
+#define VOICE_OVER_SCREEN			13
+
+#define SYSTEM_SETUP_SCREEN			100
+#define SETUP_SCREEN				101
+#define INPUT_SCREEN				102
+#define ASSIGN_SETUP_SCREEN			103
+#define VERSION_SCREEN				104
+#define EXIT_SCREEN					105
+
+#define VERSION_DISPLAY_SCREEN		120
+#define EXIT_VERSION_SCREEN			121
+
+#define EXIT_METADATA_SCREEN		149
+#define METADATA_ALL_SCREEN			150
+//#define MIX_LEVEL_SCREEN			151
+//#define DIAL_NORM_SCREEN			152
+//#define DATA_RATE_SCREEN			153
+//#define FRAME_RATE_SCREEN			154
+#define INFORMATION1_SCREEN			151
+#define INFORMATION2_SCREEN			152
+#define INFORMATION3_SCREEN			153
+
+#define EXIT_INPUT_SCREEN			170
+#define AES75_DISPLAY_SCREEN		171
+#define AES110_DISPLAY_SCREEN		172
+#define ANALOG_DISPLAY_SCREEN		173
+#define SDI12_DISPLAY_SCREEN		174
+#define SDI34_DISPLAY_SCREEN		175
+
+#define EXIT_SYSTEM_SCREEN			246
+#define MODE_SCREEN					247
+#define REFERENCE_SCREEN			248
+#define DIALNORM_SCREEN				249
+#define OUTPUT_SCREEN				250
+#define CALIBRATION_SCREEN			251
+#define SPEAKER_SCREEN				252
+#define MONITOR_SCREEN				253
+#define DIM_SCREEN					254
+#define FAVOURITE_SCREEN			255
+
+#define PRESETA						0
+#define PRESETB						1
+#define PRESETC						2
+#define PRESETD						3
+#define NO_PRESET					255
+
+#define PRESETD_MASK				0x01
+#define PRESETC_MASK				0x04
+#define PRESETB_MASK				0x10
+#define PRESETA_MASK				0x80
+#define INPUT12_MASK				0x40
+
+#define CHANNEL1					0
+#define CHANNEL2					1
+#define CHANNEL3					2
+#define CHANNEL4					3
+#define CHANNEL5					4
+#define CHANNEL6					5
+#define CHANNEL7					6
+#define CHANNEL8					7
+
+#define AES75_1						0
+#define AES75_2						1
+#define AES75_3						2
+#define AES75_4						3
+#define AES110_1					4
+#define AES110_2					5
+#define AES110_3					6
+#define AES110_4					7
+#define ANALOG_1					8
+#define ANALOG_2					9
+#define ANALOG_3					10
+#define ANALOG_4					11
+#define SDI_1						12
+#define SDI_2						13
+#define SDI_3						14
+#define SDI_4						15
+#define SDI_5						16
+#define SDI_6						17	 
+#define SDI_7						18
+#define SDI_8						19
+
+#define ASSIGN1_SCREEN				0
+#define ASSIGN2_SCREEN				1
+#define ASSIGN3_SCREEN				2
+#define ASSIGN4_SCREEN				3
+#define EXIT_ASSIGN_SCREEN			4
+
+#define SDI_SOURCE1					0x00
+#define SDI_SOURCE2					0x01
+#define SDI_SOURCE3					0x02
+#define SDI_SOURCE4					0x03
+#define SDI_SOURCE5					0x04
+#define SDI_SOURCE6					0x05
+#define SDI_SOURCE7					0x06
+#define SDI_SOURCE8					0x07
+#define SDI_BOARD_AVAILABLE			0x08
+
+#define SDI_CARRIER_MASK			0x02
+#define SDI_AUDIO_MASK				0x01
+
+#define HD							0
+#define SD							1
+
+#define BIT15				0x8000
+#define BIT14				0x4000
+#define BIT13				0x2000
+#define BIT12				0x1000
+#define BIT11				0x0800
+#define BIT10				0x0400
+#define BIT9				0x0200
+#define BIT8				0x0100
+
+#define BIT7				0x80
+#define BIT6				0x40
+#define BIT5				0x20
+#define BIT4				0x10
+#define BIT3				0x08
+#define BIT2				0x04
+#define BIT1				0x02
+#define BIT0				0x01
+
+#define GAIN1_COM			0
+#define GAIN2_COM			1
+#define GAIN3_COM			2
+#define GAIN4_COM			3
+#define GAIN5_COM			4
+#define GAIN6_COM			5
+#define GAIN7_COM			6
+#define GAIN8_COM			7
+#define VOLUME_COM			8
+
+#define PB_LED1_OFF			PORTE &= ~BIT4
+#define PB_LED1_ON			PORTE |= BIT4
+#define PB_LED2_OFF			PORTE &= ~BIT5
+#define PB_LED2_ON			PORTE |= BIT5
+#define PB_LED3_OFF			PORTE &= ~BIT6
+#define PB_LED3_ON			PORTE |= BIT6
+#define PB_LED4_OFF			PORTE &= ~BIT7
+#define PB_LED4_ON			PORTE |= BIT7
+
+#define PRESET_PB1			pb_temp & BIT4
+#define PRESET_PB2			pb_temp & BIT5
+//#define PRESET_PB3			pb_temp & BIT6
+//#define PRESET_PB4			pb_temp & BIT7
+#define MODE1_PB			mode_temp & BIT6
+#define MODE4_PB			mode_temp & BIT7
+
+#define PUSHBUTTON_MASK		0xF0
+#define PRESET_MASK			0x30
+#define MODE_MASK			0xC0
+
+//with respect to the ATMEGA128
+#define STROBE_READ_LOW     PORTC &= ~BIT6	 	  
+#define STROBE_READ_HIGH    PORTC |= BIT6		 
+#define STROBE_WRITE_LOW    PORTC &= ~BIT7	 	  
+#define STROBE_WRITE_HIGH   PORTC |= BIT7		 
+#define ALTERA_CLOCK_LOW    PORTC &= ~BIT5	 	  
+#define ALTERA_CLOCK_HIGH   PORTC |= BIT5		 
+//#define DATA_READ			PINB & BIT2
+#define DATA_READ			PINC & BIT1
+#define DATA_READ1			PINB & BIT3
+#define DATA_READ2			PINB & BIT4
+#define ALTERA_DATA_WRITE_LOW	 PORTB &= ~BIT1
+#define ALTERA_DATA_WRITE_HIGH   PORTB |= BIT1
+//#define ALTERA_DATA_WRITE_LOW  PORTC &= ~BIT0
+//#define ALTERA_DATA_WRITE_HIGH PORTC |= BIT0
+#define	altera_reset 	BIT4	//PD4
+
+#define COMMUNICATION_COUNTER	  1500
+#define RX_CONSTANT				  200
+
+/*******************************************************************/
+/*	These are declarations of the Subroutines 		 			   */
+/*******************************************************************/
+
+void initialization(void);
+void port_init(void);
+void DATA_initialization(void);
+
+// these are the subroutines pertaining to the UART
+
+void uart0_init(void);
+void UART0_setup(void);
+void UART0_transmit_counter(void);
+void UART0_transmit(unsigned char data);
+void UART0_translate(unsigned char *data_buffer);
+void UART0_com_check(void);
+unsigned char UART0_receive(void);
+void UART0_receive_buffer(unsigned char data);
+void UART0_RX_RESET(void);
+
+void UART0_flush(void);
+void UART0_disable(void);
+void UART0_enable(void);
+
+void uart1_init(void);
+void UART1_transmit(unsigned char data);
+void UART1_transmit_counter(void);
+unsigned char UART1_receive(void);
+void UART1_RX_RESET(void);
+void UART1_translate(unsigned char data);
+void UART1_com_check(void);
+
+// these are the subroutines pertaining to the ENCODERS
+
+void TRANSLATE_ENCODER1(unsigned char encoder1);
+void TRANSLATE_ENCODER2(unsigned char encoder2);
+void TRANSLATE_ENCODER3(unsigned char encoder1);
+void TRANSLATE_ENCODER4(unsigned char encoder1);
+void TRANSLATE_ENCODER5(unsigned char encoder1);
+void TRANSLATE_ENCODER6(unsigned char encoder1);
+void TRANSLATE_ENCODER7(unsigned char encoder1);
+void TRANSLATE_ENCODER8(unsigned char encoder1);
+void TRANSLATE_ENCODER9(unsigned char encoder1);
+
+void ALTERA_RESET(unsigned int delay);			//proto power up reset
+void ALTERA_write(void);   	   					//shift bits into altera
+void ALTERA_read(void);							//shift 120 bits out store in altera1-18
+unsigned char read_data(void);					//read byte from altera , used by altera read
+unsigned char read_data1(void);					//read byte from altera , used by altera read
+unsigned char read_data2(void);					//read byte from altera , used by altera read
+void write_data(unsigned char data_out);
+
+unsigned char MASTER_VOLUME(unsigned char encoder_data_action);
+unsigned char GAIN_CONTROL_1(unsigned char encoder_data_action);
+unsigned char GAIN_CONTROL_2(unsigned char encoder_data_action);
+unsigned char GAIN_CONTROL_3(unsigned char encoder_data_action);
+unsigned char GAIN_CONTROL_4(unsigned char encoder_data_action);
+unsigned char GAIN_CONTROL_5(unsigned char encoder_data_action);
+unsigned char GAIN_CONTROL_6(unsigned char encoder_data_action);
+unsigned char GAIN_CONTROL_7(unsigned char encoder_data_action);
+unsigned char GAIN_CONTROL_8(unsigned char encoder_data_action);
+
+void LEDS_OFF(void);
+void SAVE_PRESET1(void);
+void SAVE_PRESET2(void);
+void SAVE_PRESET3(void);
+void SAVE_PRESET4(void);
+void RECALL_PRESET1(void);
+void RECALL_PRESET2(void);
+void RECALL_PRESET3(void);
+void RECALL_PRESET4(void);
+
+unsigned char READ_SWITCHES(unsigned char data);
+unsigned char INVERT_DATA(unsigned char data);
+void TRANSLATE_PUSHBUTTONS(void);
+void DEBOUNCE_PUSHBUTTONS(void);
+void TRANSLATE_SWITCHES(unsigned char data);
+void PROCESS_PUSHBUTTONS(void);
+
+/*******************************************************************/
+/*	These are declarations of Variables		   	   				   */
+/*******************************************************************/
+
+unsigned int com_counter0, transmit_counter0 = 0;
+unsigned int com_counter1, transmit_counter1 = 0;
+unsigned char start_timer = NO;
+
+unsigned char data_available1 = YES, uart_tx_data1, uart_byte1 = 1;
+unsigned char uart_received1, sdi_carrier_lock = 0, sdi_audio_lock = 0;
+unsigned char sdi_data_in, sdi_check = 0, sdi_check_counter = 0;
+unsigned char sdi_data_out1 = 0xF0, sdi_data_out2 = SDI_SOURCE1;
+
+unsigned char data_available0 = NO, uart_byte0 = GENERAL_COM, uart_byte0_next = GENERAL_COM, uart_received_dollar = YES;
+unsigned char information_refresh = NO;
+unsigned char uart_rx_buffer0[UART_RECEIVE_BUFFER_SIZE];
+unsigned char uart_rx_index0 = UART_RECEIVE_BUFFER, uart_tx_index0 = 0, uart_received0 = 0;
+unsigned char uart_tx_data0, uart_rx_data0, rx_index_temp0 = 0;
+unsigned char tx_send_data0 = 0, rx_index0 = 0;
+unsigned char uart_sort_data0 = 0, uart_new_data_sorted0 = 0;
+unsigned char uart_received_POUND0 = NO, uart_received_DOLLAR0 = NO;
+unsigned char translate_index0 = 0, POUND_index = 0, DOLLAR_index = 0;
+unsigned char rx_buffer[RX_BUFFER_SIZE];
+
+unsigned char ALTERA1, ALTERA2, ALTERA3, ALTERA4, ALTERA5, ALTERA6;
+unsigned char ALTERA7, ALTERA8, ALTERA9, ALTERA10, ALTERA11, ALTERA12;
+unsigned char ALTERA13, ALTERA14, ALTERA15, ALTERA16, ALTERA17, ALTERA18;
+
+unsigned char gain1 = 61, gain2 = 61, gain3 = 61;
+unsigned char gain4 = 61, gain5 = 61, gain6 = 61;
+unsigned char gain7 = 61, gain8 = 61;
+
+unsigned char pgain1 = 61, pgain2 = 61, pgain3 = 61;
+unsigned char pgain4 = 61, pgain5 = 61, pgain6 = 61;
+unsigned char pgain7 = 61, pgain8 = 61, pvolume = 30;
+
+unsigned char new_gain1_data = NO;
+unsigned char new_gain2_data = NO;
+unsigned char new_gain3_data = NO;
+unsigned char new_gain4_data = NO;
+unsigned char new_gain5_data = NO;
+unsigned char new_gain6_data = NO;
+unsigned char new_gain7_data = NO;
+unsigned char new_gain8_data = NO;
+unsigned char new_volume_data = NO;
+unsigned char new_preset_data = NO;
+unsigned char new_mode_data = NO;
+
+unsigned char gain1_take = NO;
+unsigned char gain2_take = NO;
+unsigned char gain3_take = NO;
+unsigned char gain4_take = NO;
+unsigned char gain5_take = NO;
+unsigned char gain6_take = NO;
+unsigned char gain7_take = NO;
+unsigned char gain8_take = NO;
+unsigned char volume_take = NO;
+unsigned char preset_take = NO;
+unsigned char mode_take = NO;
+
+unsigned char response0 = NO;
+unsigned char pb_temp, switch_preset, read_information = NO, send_information = NO;
+unsigned char preset1, mode_select1;
+
+unsigned char gain1_hundreds = GAIN_HUND_START, gain1_tens = GAIN_TENS_START, gain1_ones = GAIN_ONES_START;
+unsigned char gain2_hundreds = GAIN_HUND_START, gain2_tens = GAIN_TENS_START, gain2_ones = GAIN_ONES_START;
+unsigned char gain3_hundreds = GAIN_HUND_START, gain3_tens = GAIN_TENS_START, gain3_ones = GAIN_ONES_START;
+unsigned char gain4_hundreds = GAIN_HUND_START, gain4_tens = GAIN_TENS_START, gain4_ones = GAIN_ONES_START;
+unsigned char gain5_hundreds = GAIN_HUND_START, gain5_tens = GAIN_TENS_START, gain5_ones = GAIN_ONES_START;
+unsigned char gain6_hundreds = GAIN_HUND_START, gain6_tens = GAIN_TENS_START, gain6_ones = GAIN_ONES_START;
+unsigned char gain7_hundreds = GAIN_HUND_START, gain7_tens = GAIN_TENS_START, gain7_ones = GAIN_ONES_START;
+unsigned char gain8_hundreds = GAIN_HUND_START, gain8_tens = GAIN_TENS_START, gain8_ones = GAIN_ONES_START;
+
+unsigned char gain1_hundreds1 = GAIN_HUND_START, gain1_tens1 = GAIN_TENS_START, gain1_ones1 = GAIN_ONES_START;
+unsigned char gain2_hundreds1 = GAIN_HUND_START, gain2_tens1 = GAIN_TENS_START, gain2_ones1 = GAIN_ONES_START;
+unsigned char gain3_hundreds1 = GAIN_HUND_START, gain3_tens1 = GAIN_TENS_START, gain3_ones1 = GAIN_ONES_START;
+unsigned char gain4_hundreds1 = GAIN_HUND_START, gain4_tens1 = GAIN_TENS_START, gain4_ones1 = GAIN_ONES_START;
+unsigned char gain5_hundreds1 = GAIN_HUND_START, gain5_tens1 = GAIN_TENS_START, gain5_ones1 = GAIN_ONES_START;
+unsigned char gain6_hundreds1 = GAIN_HUND_START, gain6_tens1 = GAIN_TENS_START, gain6_ones1 = GAIN_ONES_START;
+unsigned char gain7_hundreds1 = GAIN_HUND_START, gain7_tens1 = GAIN_TENS_START, gain7_ones1 = GAIN_ONES_START;
+unsigned char gain8_hundreds1 = GAIN_HUND_START, gain8_tens1 = GAIN_TENS_START, gain8_ones1 = GAIN_ONES_START;
+
+unsigned char communication_mode = INFORMATION_SCREEN, communication_refresh;
+unsigned int communication_monitor_counter;
+
+unsigned char preset = NO0, preset0 = NO0;
+
+unsigned char level=15, audio=0, volume=VOLUME_START_UP, refresh, mute_level = VOLUME_START_UP;
+unsigned char volume_hundreds = VOL_HUND_START, volume_tens = VOL_TENS_START, volume_ones = VOL_ONES_START;
+unsigned char volume_hundreds1 = VOL_HUND_START, volume_tens1 = VOL_TENS_START, volume_ones1 = VOL_ONES_START;
+
+unsigned char master_mute = NO;
+unsigned char ch1_mute = NO;
+unsigned char ch2_mute = NO;
+unsigned char ch3_mute = NO;
+unsigned char ch4_mute = NO;
+unsigned char ch5_mute = NO;
+unsigned char ch6_mute = NO;
+unsigned char ch7_mute = NO;
+unsigned char ch8_mute = NO;
+
+unsigned char pgain1_monitor = NO;
+unsigned char pgain2_monitor = NO;
+unsigned char pgain3_monitor = NO;
+unsigned char pgain4_monitor = NO;
+unsigned char pgain5_monitor = NO;
+unsigned char pgain6_monitor = NO;
+unsigned char pgain7_monitor = NO;
+unsigned char pgain8_monitor = NO;
+unsigned char pvolume_monitor = NO;
+
+unsigned char pmode_select = NO;
+unsigned char mode_select = MODE1;
+unsigned char mode_temp = 0;
+
+unsigned char receptions = 0;
+unsigned char pushbuttons;
+unsigned char pb_release, pb_counter;
+unsigned int preset_counter;
+unsigned char pushbuttons, pb=NO, input_refresh=YES;
+unsigned char preset_press = NO;
+
+
+// from common.c
+
+extern void wait_ms(int time);
+extern void wait_us(int time);
+extern void watchdog_init(void);
+extern void EEPROM_initialization(void);
+extern void SAVE_DATA(unsigned char address1, unsigned char data1);
+
+// from encoder1.c
+
+extern unsigned int switch1;	  	  		// these hold the status of the encoder switches
+extern unsigned char encoder1_data;	// these hold the status of all encoder I/O
+extern unsigned char shaft_encoder1;  // these hold the status of the encoder shaft
+extern signed char encoder_action1; // these hold the appropriate action as a result of the shaft encoder
+extern unsigned char encoder_state1; // these hold the state machine status of the shaft encoder
+extern unsigned char release1, switch1_counter;
+
+extern unsigned char READ_ENCODER1(void);
+extern unsigned char READ_SHAFT_ENCODER1(void);
+extern void PROCESS_SHAFT_ENCODER1(unsigned char shaft);
+extern void TRANSLATE_SHAFT_ENCODER1(unsigned char encoder1);
+extern void SWITCH_ENCODER1(void);
+extern void SHAFT_ENCODER1(void);
+extern void DEBOUNCE_ENCODER1(void);
+
+// from encoder2.c
+
+extern unsigned int switch2;	  	  		// these hold the status of the encoder switches
+extern unsigned char encoder2_data;	// these hold the status of all encoder I/O
+extern unsigned char shaft_encoder2;  // these hold the status of the encoder shaft
+extern signed char encoder_action2; // these hold the appropriate action as a result of the shaft encoder
+extern unsigned char encoder_state2; // these hold the state machine status of the shaft encoder
+extern unsigned char release2, switch2_counter;
+
+extern unsigned char READ_ENCODER2(void);
+extern unsigned char READ_SHAFT_ENCODER2(void);
+extern void PROCESS_SHAFT_ENCODER2(unsigned char shaft);
+extern void TRANSLATE_SHAFT_ENCODER2(unsigned char encoder2);
+extern void SWITCH_ENCODER2(void);
+extern void SHAFT_ENCODER2(void);
+extern void DEBOUNCE_ENCODER2(void);
+
+// from encoder3.c
+
+extern unsigned int switch3;	  	  		// these hold the status of the encoder switches
+extern unsigned char encoder3_data;	// these hold the status of all encoder I/O
+extern unsigned char shaft_encoder3;  // these hold the status of the encoder shaft
+extern signed char encoder_action3; // these hold the appropriate action as a result of the shaft encoder
+extern unsigned char encoder_state3; // these hold the state machine status of the shaft encoder
+extern unsigned char release3, switch3_counter;
+
+extern unsigned char READ_ENCODER3(void);
+extern unsigned char READ_SHAFT_ENCODER3(void);
+extern void PROCESS_SHAFT_ENCODER3(unsigned char shaft);
+extern void TRANSLATE_SHAFT_ENCODER3(unsigned char encoder3);
+extern void SWITCH_ENCODER3(void);
+extern void SHAFT_ENCODER3(void);
+extern void DEBOUNCE_ENCODER3(void);
+
+// from encoder4.c
+
+extern unsigned int switch4;	  	  		// these hold the status of the encoder switches
+extern unsigned char encoder4_data;	// these hold the status of all encoder I/O
+extern unsigned char shaft_encoder4;  // these hold the status of the encoder shaft
+extern signed char encoder_action4; // these hold the appropriate action as a result of the shaft encoder
+extern unsigned char encoder_state4; // these hold the state machine status of the shaft encoder
+extern unsigned char release4, switch4_counter;
+
+extern unsigned char READ_ENCODER4(void);
+extern unsigned char READ_SHAFT_ENCODER4(void);
+extern void PROCESS_SHAFT_ENCODER4(unsigned char shaft);
+extern void TRANSLATE_SHAFT_ENCODER4(unsigned char encoder4);
+extern void SWITCH_ENCODER4(void);
+extern void SHAFT_ENCODER4(void);
+extern void DEBOUNCE_ENCODER4(void);
+
+// from encoder5.c
+
+extern unsigned int switch5;	  	  		// these hold the status of the encoder switches
+extern unsigned char encoder5_data;	// these hold the status of all encoder I/O
+extern unsigned char shaft_encoder5;  // these hold the status of the encoder shaft
+extern signed char encoder_action5; // these hold the appropriate action as a result of the shaft encoder
+extern unsigned char encoder_state5; // these hold the state machine status of the shaft encoder
+extern unsigned char release5, switch5_counter;
+
+extern unsigned char READ_ENCODER5(void);
+extern unsigned char READ_SHAFT_ENCODER5(void);
+extern void PROCESS_SHAFT_ENCODER5(unsigned char shaft);
+extern void TRANSLATE_SHAFT_ENCODER5(unsigned char encoder5);
+extern void SWITCH_ENCODER5(void);
+extern void SHAFT_ENCODER5(void);
+extern void DEBOUNCE_ENCODER5(void);
+
+// from encoder6.c
+
+extern unsigned int switch6;	  	  		// these hold the status of the encoder switches
+extern unsigned char encoder6_data;	// these hold the status of all encoder I/O
+extern unsigned char shaft_encoder6;  // these hold the status of the encoder shaft
+extern signed char encoder_action6; // these hold the appropriate action as a result of the shaft encoder
+extern unsigned char encoder_state6; // these hold the state machine status of the shaft encoder
+extern unsigned char release6, switch6_counter;
+
+extern unsigned char READ_ENCODER6(void);
+extern unsigned char READ_SHAFT_ENCODER6(void);
+extern void PROCESS_SHAFT_ENCODER6(unsigned char shaft);
+extern void TRANSLATE_SHAFT_ENCODER6(unsigned char encoder6);
+extern void SWITCH_ENCODER6(void);
+extern void SHAFT_ENCODER6(void);
+extern void DEBOUNCE_ENCODER6(void);
+
+// from encoder7.c
+
+extern unsigned int switch7;	  	  		// these hold the status of the encoder switches
+extern unsigned char encoder7_data;	// these hold the status of all encoder I/O
+extern unsigned char shaft_encoder7;  // these hold the status of the encoder shaft
+extern signed char encoder_action7; // these hold the appropriate action as a result of the shaft encoder
+extern unsigned char encoder_state7; // these hold the state machine status of the shaft encoder
+extern unsigned char release7, switch7_counter;
+
+extern unsigned char READ_ENCODER7(void);
+extern unsigned char READ_SHAFT_ENCODER7(void);
+extern void PROCESS_SHAFT_ENCODER7(unsigned char shaft);
+extern void TRANSLATE_SHAFT_ENCODER7(unsigned char encoder7);
+extern void SWITCH_ENCODER7(void);
+extern void SHAFT_ENCODER7(void);
+extern void DEBOUNCE_ENCODER7(void);
+
+// from encoder8.c
+
+extern unsigned int switch8;	  	  		// these hold the status of the encoder switches
+extern unsigned char encoder8_data;	// these hold the status of all encoder I/O
+extern unsigned char shaft_encoder8;  // these hold the status of the encoder shaft
+extern signed char encoder_action8; // these hold the appropriate action as a result of the shaft encoder
+extern unsigned char encoder_state8; // these hold the state machine status of the shaft encoder
+extern unsigned char release8, switch8_counter;
+
+extern unsigned char READ_ENCODER8(void);
+extern unsigned char READ_SHAFT_ENCODER8(void);
+extern void PROCESS_SHAFT_ENCODER8(unsigned char shaft);
+extern void TRANSLATE_SHAFT_ENCODER8(unsigned char encoder8);
+extern void SWITCH_ENCODER8(void);
+extern void SHAFT_ENCODER8(void);
+extern void DEBOUNCE_ENCODER8(void);
+
+// from encoder9.c
+
+extern unsigned int switch9;	  	  		// these hold the status of the encoder switches
+extern unsigned char encoder9_data;	// these hold the status of all encoder I/O
+extern unsigned char shaft_encoder9;  // these hold the status of the encoder shaft
+extern signed char encoder_action9; // these hold the appropriate action as a result of the shaft encoder
+extern unsigned char encoder_state9; // these hold the state machine status of the shaft encoder
+extern unsigned char release9, switch9_counter;
+
+extern unsigned char READ_ENCODER9(void);
+extern unsigned char READ_SHAFT_ENCODER9(void);
+extern void PROCESS_SHAFT_ENCODER9(unsigned char shaft);
+extern void TRANSLATE_SHAFT_ENCODER9(unsigned char encoder9);
+extern void SWITCH_ENCODER9(void);
+extern void SHAFT_ENCODER9(void);
+extern void DEBOUNCE_ENCODER9(void);
+
+/****************************************************************
+    INITIALIAZATION
+/****************************************************************/
+void initialization(void)
+{
+	 //call this routine to initialise all peripherals
+	 //stop errant interrupts until set up
+ 	 
+	 CLI(); 	   			  //disable all interrupts
+ 	 XDIV  = 0x00; 			  //xtal divider
+ 	 XMCRA = 0x00; 			  //external memory
+ 	 port_init();
+ 	 watchdog_init();
+ 	 uart0_init();
+ 	 uart1_init();
+
+ 	 MCUCR = 0x00;
+	 MCUCSR = 0x00;	 		  //JTAG enabled
+	 EICRA = 0x00; 	 		  //extended ext ints
+ 	 EICRB = 0x00; 	 		  //extended ext ints
+ 	 EIMSK = 0x00;
+ 	 TIMSK = 0x00; 			  //timer interrupt sources
+ 	 ETIMSK = 0x00; 		  //extended timer interrupt sources
+ 	 SEI();   				  //re-enable interrupts
+
+ 	 //all peripherals are now initialised
+	 
+	 EEPROM_initialization();
+
+	 // now the SIEMENS is initialized
+	 
+}
+
+/****************************************************************/
+void port_init(void)
+{
+ PORTA = 0x00;
+ DDRA  = 0x00;
+ 
+ PORTB = 0xFF;
+ DDRB  = 0x0F;
+ 
+ PORTC = 0x00; //m103 output only
+ DDRC  = 0x00;
+ 
+ PORTD = 0x00;
+ DDRD  = 0x1C;
+ 
+ PORTE = 0xFF;
+ DDRE  = 0xFF;
+  
+ PORTF = 0xF3;
+ DDRF  = 0x0C;
+ 
+ PORTG = 0x00;
+ DDRG  = 0x00;
+}
+/***************************************************************/
+//UART0 initialisation
+// desired baud rate: 38400
+// actual: baud rate:38400 (0.0%)
+// char size: 8 bit
+// parity: Disabled
+
+void uart0_init(void)
+{
+ UCSR0B = 0x00; //disable while setting baud rate
+ UCSR0A = 0x00;
+ UCSR0C = 0x06;
+// UBRR0L = 0x1F; //set baud rate lo
+ UBRR0L = 0x07; //set baud rate lo
+ UBRR0H = 0x00; //set baud rate hi
+ //UCSR0B = 0x18;
+ UCSR0B = 0x98;
+
+ PORTF |= 0x08; //set U15 to be TX
+ PORTF &= ~0x04; //set U16 to be RX
+ 
+}
+
+#pragma interrupt_handler uart0_rx_isr:19
+void uart0_rx_isr(void)
+{
+  uart_rx_data0 = UDR0;
+ 
+  uart_new_data_sorted0++;
+  if (uart_rx_index0 == UART_RECEIVE_BUFFER){
+ 	   uart_rx_index0 = 0;
+	   uart_rx_buffer0[uart_rx_index0] = uart_rx_data0;
+	   }
+ 	else{
+ 	   uart_rx_index0++;
+	   uart_rx_buffer0[uart_rx_index0] = uart_rx_data0;
+	   }
+
+}
+
+void UART0_disable(void)
+{
+ UCSR0B &= ~0x80;
+}
+
+void UART0_enable(void)
+{
+ UCSR0B |= 0x80;
+}
+/**************************************************************/
+//UART1 initialisation
+// desired baud rate:9600
+// actual baud rate:9600 (0.0%)
+// char size: 8 bit
+// parity: Disabled
+
+void uart1_init(void)
+{
+ UCSR1B = 0x00; //disable while setting baud rate
+ UCSR1A = 0x00;
+ UCSR1C = 0x06;
+ UBRR1L = 0x1F; //set baud rate lo
+ UBRR1H = 0x00; //set baud rate hi
+ UCSR1B = 0x18;
+ 
+ //PORTF |= 0x20; //set U22 to be TX
+ //PORTF &= ~0x10; //set U23 to be RX
+ 
+}
+/**** THIS IS THE END OF THE INITIALIZATION SUBROUTINES *********/
+/****************************************************************/
+/*				This is the section for the SHAFT Encoder 1		*/
+/****************************************************************/
+void SWITCH_ENCODER1(void)
+{
+ encoder1_data = READ_ENCODER1();		 //read the encoder pins
+ TRANSLATE_ENCODER1(encoder1_data);		 //this routine translates the encoder data
+ DEBOUNCE_ENCODER1();					 //this routine debounces the encoder button 1
+}
+/**************************************************************/
+void TRANSLATE_ENCODER1(unsigned char encoder1)
+{
+	 if ((encoder1 & BIT0) == 0){
+	 	if (release1 == 0 && switch1 == 0){
+		   switch1 = 1;	   // encoder1 switch is pressed
+		   if (ch1_mute == YES){
+		   	  ch1_mute = NO;
+			  //gain1_take = YES;
+			  gain1_take = 2;
+			  }
+		   else if (ch1_mute == NO){
+		   	  ch1_mute = YES;
+			  //gain1_take = YES;
+			  gain1_take = 2;
+			  }
+			}
+		  }
+		
+		else{
+		// encoder1 switch is not pressed
+			if (switch1 == 1){
+		   	   release1 = 1;
+//			   preset_counter = 0;
+			   }
+		}
+}
+/****************************************************************/
+void SHAFT_ENCODER1(void)
+{
+ encoder1_data = READ_SHAFT_ENCODER1();		 //read the encoder pins
+ TRANSLATE_SHAFT_ENCODER1(encoder1_data); //this routine translates the encoder data
+ PROCESS_SHAFT_ENCODER1(shaft_encoder1); //this routine processes the shaft encoder data
+}
+/***************************************************************/
+/*	This is the section for the SHAFT Encoder 2	       		   */
+/***************************************************************/
+void SWITCH_ENCODER2(void)
+{
+ encoder2_data = READ_ENCODER2();		 //read the encoder pins
+ TRANSLATE_ENCODER2(encoder2_data);		 //this routine translates the encoder data
+ DEBOUNCE_ENCODER2();					 //this routine debounces the encoder button 2
+}
+/**************************************************************/
+void TRANSLATE_ENCODER2(unsigned char encoder2)
+{
+	 if ((encoder2 & BIT1) == 0){
+	  	if (release2 == 0 && switch2 == 0){
+		   switch2 = 1;	   // encoder2 switch is pressed
+		   if (ch2_mute == YES){
+		   	  ch2_mute = NO;
+			  //gain2_take = YES;
+			  gain2_take = 2;
+			  }
+		   else if (ch2_mute == NO){
+		   	  ch2_mute = YES;
+			  //gain2_take = YES;
+			  gain2_take = 2;
+			  }
+		   }
+	     }
+	else{
+		// encoder2 switch is not pressed
+		if (switch2 == 1)
+		   release2 = 1;
+	}
+}	
+/*************************************************************/
+/****************************************************************/
+void SHAFT_ENCODER2(void)
+{
+ encoder2_data = READ_SHAFT_ENCODER2();		 //read the encoder pins
+ TRANSLATE_SHAFT_ENCODER2(encoder2_data); //this routine translates the encoder data
+ PROCESS_SHAFT_ENCODER2(shaft_encoder2); //this routine processes the shaft encoder data
+}
+/****************************************************************/
+/*				This is the section for the SHAFT Encoder 3		*/
+/****************************************************************/
+void SWITCH_ENCODER3(void)
+{
+ encoder3_data = READ_ENCODER3();		 //read the encoder pins
+ TRANSLATE_ENCODER3(encoder3_data);		 //this routine translates the encoder data
+ DEBOUNCE_ENCODER3();					 //this routine debounces the encoder button 1
+}
+/**************************************************************/
+void TRANSLATE_ENCODER3(unsigned char encoder3)
+{
+	 if ((encoder3 & BIT2) == 0){
+	 	if (release3 == 0 && switch3 == 0){
+		   switch3 = 1;	   // encoder1 switch is pressed
+		   if (ch3_mute == YES){
+		   	  ch3_mute = NO;
+			  //gain3_take = YES;
+			  gain3_take = 2;
+			  }
+		   else if (ch3_mute == NO){
+		   	  ch3_mute = YES;
+			  //gain3_take = YES;
+			  gain3_take = 2;
+			  }
+			}
+		  }
+		
+		else{
+		// encoder1 switch is not pressed
+			if (switch3 == 1){
+		   	   release3 = 1;
+//			   preset_counter = 0;
+			   }
+		}
+}
+/****************************************************************/
+void SHAFT_ENCODER3(void)
+{
+ encoder3_data = READ_SHAFT_ENCODER3();		 //read the encoder pins
+ TRANSLATE_SHAFT_ENCODER3(encoder3_data); //this routine translates the encoder data
+ PROCESS_SHAFT_ENCODER3(shaft_encoder3); //this routine processes the shaft encoder data
+}
+/****************************************************************/
+/*				This is the section for the SHAFT Encoder 4		*/
+/****************************************************************/
+void SWITCH_ENCODER4(void)
+{
+ encoder4_data = READ_ENCODER4();		 //read the encoder pins
+ TRANSLATE_ENCODER4(encoder4_data);		 //this routine translates the encoder data
+ DEBOUNCE_ENCODER4();					 //this routine debounces the encoder button 1
+}
+/**************************************************************/
+void TRANSLATE_ENCODER4(unsigned char encoder4)
+{
+	 if ((encoder4 & BIT3) == 0){
+	 	if (release4 == 0 && switch4 == 0){
+		   switch4 = 1;	   // encoder1 switch is pressed
+		   if (ch4_mute == YES){
+		   	  ch4_mute = NO;
+			  //gain4_take = YES;
+			  gain4_take = 2;
+			  }
+		   else if (ch4_mute == NO){
+		   	  ch4_mute = YES;
+			  //gain4_take = YES;
+			  gain4_take = 2;
+			  }
+			}
+		  }
+		
+		else{
+		// encoder1 switch is not pressed
+			if (switch4 == 1){
+		   	   release4 = 1;
+//			   preset_counter = 0;
+			   }
+		}
+}
+/****************************************************************/
+void SHAFT_ENCODER4(void)
+{
+ encoder4_data = READ_SHAFT_ENCODER4();		 //read the encoder pins
+ TRANSLATE_SHAFT_ENCODER4(encoder4_data); //this routine translates the encoder data
+ PROCESS_SHAFT_ENCODER4(shaft_encoder4); //this routine processes the shaft encoder data
+}
+
+/****************************************************************/
+/*				This is the section for the SHAFT Encoder 5		*/
+/****************************************************************/
+void SWITCH_ENCODER5(void)
+{
+ encoder5_data = READ_ENCODER5();		 //read the encoder pins
+ TRANSLATE_ENCODER5(encoder5_data);		 //this routine translates the encoder data
+ DEBOUNCE_ENCODER5();					 //this routine debounces the encoder button 1
+}
+/**************************************************************/
+void TRANSLATE_ENCODER5(unsigned char encoder5)
+{
+	 if ((encoder5 & BIT4) == 0){
+	 	if (release5 == 0 && switch5 == 0){
+		   switch5 = 1;	   // encoder1 switch is pressed
+		   if (ch5_mute == YES){
+		   	  ch5_mute = NO;
+			  //gain5_take = YES;
+			  gain5_take = 2;
+			  }
+		   else if (ch5_mute == NO){
+		   	  ch5_mute = YES;
+			  //gain5_take = YES;
+			  gain5_take = 2;
+			  }
+			}
+		  }
+		
+		else{
+		// encoder1 switch is not pressed
+			if (switch5 == 1){
+		   	   release5 = 1;
+//			   preset_counter = 0;
+			   }
+		}
+}
+/****************************************************************/
+void SHAFT_ENCODER5(void)
+{
+ encoder5_data = READ_SHAFT_ENCODER5();		 //read the encoder pins
+ TRANSLATE_SHAFT_ENCODER5(encoder5_data); //this routine translates the encoder data
+ PROCESS_SHAFT_ENCODER5(shaft_encoder5); //this routine processes the shaft encoder data
+}
+
+/****************************************************************/
+/*				This is the section for the SHAFT Encoder 6		*/
+/****************************************************************/
+void SWITCH_ENCODER6(void)
+{
+ encoder6_data = READ_ENCODER6();		 //read the encoder pins
+ TRANSLATE_ENCODER6(encoder6_data);		 //this routine translates the encoder data
+ DEBOUNCE_ENCODER6();					 //this routine debounces the encoder button 1
+}
+/**************************************************************/
+void TRANSLATE_ENCODER6(unsigned char encoder6)
+{
+	 if ((encoder6 & BIT5) == 0){
+	 	if (release6 == 0 && switch6 == 0){
+		   switch6 = 1;	   // encoder1 switch is pressed
+		   if (ch6_mute == YES){
+		   	  ch6_mute = NO;
+			  //gain6_take = YES;
+			  gain6_take = 2;
+			  }
+		   else if (ch6_mute == NO){
+		   	  ch6_mute = YES;
+			  //gain6_take = YES;
+			  gain6_take = 2;
+			  }
+			}
+		  }
+		
+		else{
+		// encoder1 switch is not pressed
+			if (switch6 == 1){
+		   	   release6 = 1;
+//			   preset_counter = 0;
+			   }
+		}
+}
+/****************************************************************/
+void SHAFT_ENCODER6(void)
+{
+ encoder6_data = READ_SHAFT_ENCODER6();		 //read the encoder pins
+ TRANSLATE_SHAFT_ENCODER6(encoder6_data); //this routine translates the encoder data
+ PROCESS_SHAFT_ENCODER6(shaft_encoder6); //this routine processes the shaft encoder data
+}
+
+/****************************************************************/
+/*				This is the section for the SHAFT Encoder 7		*/
+/****************************************************************/
+void SWITCH_ENCODER7(void)
+{
+ encoder7_data = READ_ENCODER7();		 //read the encoder pins
+ TRANSLATE_ENCODER7(encoder7_data);		 //this routine translates the encoder data
+ DEBOUNCE_ENCODER7();					 //this routine debounces the encoder button 1
+}
+/**************************************************************/
+void TRANSLATE_ENCODER7(unsigned char encoder7)
+{
+	 if ((encoder7 & BIT6) == 0){
+	 	if (release7 == 0 && switch7 == 0){
+		   switch7 = 1;	   // encoder1 switch is pressed
+		   if (ch7_mute == YES){
+		   	  ch7_mute = NO;
+			  //gain7_take = YES;
+			  gain7_take = 2;
+			  }
+		   else if (ch7_mute == NO){
+		   	  ch7_mute = YES;
+			  //gain7_take = YES;
+			  gain7_take = 2;
+			  }
+			}
+		  }
+		
+		else{
+		// encoder1 switch is not pressed
+			if (switch7 == 1){
+		   	   release7 = 1;
+//			   preset_counter = 0;
+			   }
+		}
+}
+/****************************************************************/
+void SHAFT_ENCODER7(void)
+{
+ encoder7_data = READ_SHAFT_ENCODER7();		 //read the encoder pins
+ TRANSLATE_SHAFT_ENCODER7(encoder7_data); //this routine translates the encoder data
+ PROCESS_SHAFT_ENCODER7(shaft_encoder7); //this routine processes the shaft encoder data
+}
+/****************************************************************/
+/*				This is the section for the SHAFT Encoder 8		*/
+/****************************************************************/
+void SWITCH_ENCODER8(void)
+{
+ encoder8_data = READ_ENCODER8();		 //read the encoder pins
+ TRANSLATE_ENCODER8(encoder8_data);		 //this routine translates the encoder data
+ DEBOUNCE_ENCODER8();					 //this routine debounces the encoder button 1
+}
+/**************************************************************/
+void TRANSLATE_ENCODER8(unsigned char encoder8)
+{
+	 if ((encoder8 & BIT7) == 0){
+	 	if (release8 == 0 && switch8 == 0){
+		   switch8 = 1;	   // encoder1 switch is pressed
+		   if (ch8_mute == YES){
+		   	  ch8_mute = NO;
+			 //gain8_take = YES;
+			 gain8_take = 2;
+			  }
+		   else if (ch8_mute == NO){
+		   	  ch8_mute = YES;
+			  //gain8_take = YES;
+			  gain8_take = 2;
+			  }
+			}
+		  }
+		
+		else{
+		// encoder1 switch is not pressed
+			if (switch8 == 1){
+		   	   release8 = 1;
+//			   preset_counter = 0;
+			   }
+		}
+}
+/****************************************************************/
+void SHAFT_ENCODER8(void)
+{
+ encoder8_data = READ_SHAFT_ENCODER8();		 //read the encoder pins
+ TRANSLATE_SHAFT_ENCODER8(encoder8_data); //this routine translates the encoder data
+ PROCESS_SHAFT_ENCODER8(shaft_encoder8); //this routine processes the shaft encoder data
+}
+/****************************************************************/
+/*				This is the section for the SHAFT Encoder 9		*/
+/****************************************************************/
+void SWITCH_ENCODER9(void)
+{
+ encoder9_data = READ_ENCODER9();		 //read the encoder pins
+ TRANSLATE_ENCODER9(encoder9_data);		 //this routine translates the encoder data
+ DEBOUNCE_ENCODER9();					 //this routine debounces the encoder button 1
+}
+/**************************************************************/
+void TRANSLATE_ENCODER9(unsigned char encoder9)
+{
+	 if ((encoder9 & BIT2) == 0){
+	 	if (release9 == 0 && switch9 == 0){
+		   switch9 = 1;	   // encoder1 switch is pressed
+		   if (master_mute == YES){
+		   	  master_mute = NO;
+			  //volume_take = YES;
+			  volume_take = 2;
+			  }
+		   else if (master_mute == NO){
+		   	  master_mute = YES;
+			  //volume_take = YES;
+			  volume_take = 2;
+			  }
+			}
+		  }
+		
+		else{
+		// encoder1 switch is not pressed
+			if (switch9 == 1){
+		   	   release9 = 1;
+//			   preset_counter = 0;
+			   }
+		}
+}
+/****************************************************************/
+void SHAFT_ENCODER9(void)
+{
+ encoder9_data = READ_SHAFT_ENCODER9();		 //read the encoder pins
+ TRANSLATE_SHAFT_ENCODER9(encoder9_data); //this routine translates the encoder data
+ PROCESS_SHAFT_ENCODER9(shaft_encoder9); //this routine processes the shaft encoder data
+}
+/****************************************************************/
+unsigned char MASTER_VOLUME(unsigned char encoder_action_data)
+{
+ if (encoder_action_data == UP){
+	master_mute = NO;
+	if (volume == Volume_Max)
+	   volume = Volume_Max;
+	else{
+		volume++;
+		//volume_take = YES;
+		volume_take = 2;
+		}
+	}
+ else if (encoder_action_data == DOWN){
+ 	master_mute = NO;
+	if (volume == Volume_Min)
+	   volume = Volume_Min;
+	else{
+		volume--;
+		//volume_take = YES;
+		volume_take = 2;
+		}
+    }
+ 
+ 	volume_hundreds = volume/100;
+ 	volume_tens = ((volume/10) - (volume_hundreds*10));
+ 	volume_ones = volume - ((volume/10)*10);
+    
+ return 0;
+}
+/*************************************************************/
+unsigned char GAIN_CONTROL_1(unsigned char encoder_action_data)
+{
+  if (encoder_action_data == UP){
+  	ch1_mute = NO;
+	if (gain1 == GAIN_MAX_TRIM)
+	   gain1 = GAIN_MAX_TRIM;
+	else{
+		gain1++;
+		//gain1_take = YES;
+		gain1_take = 2;
+		}
+	}
+   else if (encoder_action_data == DOWN){
+ 	 ch1_mute = NO;
+	 if (gain1 == GAIN_MIN_TRIM)
+	   gain1 = GAIN_MIN_TRIM;
+	 else{
+		gain1--;
+		//gain1_take = YES;
+		gain1_take = 2;
+		}
+    }
+	
+	gain1_hundreds = gain1/100;
+ 	gain1_tens = ((gain1/10) - (gain1_hundreds*10));
+ 	gain1_ones = gain1 - ((gain1/10)*10);
+
+	return 0;
+}
+/*************************************************************/
+unsigned char GAIN_CONTROL_2(unsigned char encoder_action_data)
+{
+  if (encoder_action_data == UP){
+  	ch2_mute = NO;
+	if (gain2 == GAIN_MAX_TRIM)
+	   gain2 = GAIN_MAX_TRIM;
+	else{
+		gain2++;
+		//gain2_take = YES;
+		gain2_take = 2;
+		}
+	}
+   else if (encoder_action_data == DOWN){
+ 	 ch2_mute = NO;
+	 if (gain2 == GAIN_MIN_TRIM)
+	   gain2 = GAIN_MIN_TRIM;
+	 else{
+		gain2--;
+		//gain2_take = YES;
+		gain2_take = 2;
+		}
+    }
+	
+	gain2_hundreds = gain2/100;
+ 	gain2_tens = ((gain2/10) - (gain2_hundreds*10));
+ 	gain2_ones = gain2 - ((gain2/10)*10);
+
+	return 0;
+}
+/*************************************************************/
+unsigned char GAIN_CONTROL_3(unsigned char encoder_action_data)
+{
+  if (encoder_action_data == UP){
+  	ch3_mute = NO;	
+	if (gain3 == GAIN_MAX_TRIM)
+	   gain3 = GAIN_MAX_TRIM;
+	else{
+		gain3++;
+		//gain3_take = YES;
+		gain3_take = 2;
+		}
+	}
+   else if (encoder_action_data == DOWN){
+ 	 ch3_mute = NO;
+	 if (gain3 == GAIN_MIN_TRIM)
+	   gain3 = GAIN_MIN_TRIM;
+	 else{
+		gain3--;
+		//gain3_take = YES;
+		gain3_take = 2;
+		}
+    }
+	
+	gain3_hundreds = gain3/100;
+ 	gain3_tens = ((gain3/10) - (gain3_hundreds*10));
+ 	gain3_ones = gain3 - ((gain3/10)*10);
+
+	return 0;
+}
+/*************************************************************/
+unsigned char GAIN_CONTROL_4(unsigned char encoder_action_data)
+{
+  if (encoder_action_data == UP){
+  	ch4_mute = NO;
+	if (gain4 == GAIN_MAX_TRIM)
+	   gain4 = GAIN_MAX_TRIM;
+	else{
+		gain4++;
+		//gain4_take = YES;
+		gain4_take = 2;
+		}
+	}
+   else if (encoder_action_data == DOWN){
+ 	 ch4_mute = NO;
+	 if (gain4 == GAIN_MIN_TRIM)
+	   gain4 = GAIN_MIN_TRIM;
+	 else{
+		gain4--;
+		//gain4_take = YES;
+		gain4_take = 2;
+		}
+    }
+	
+	gain4_hundreds = gain4/100;
+ 	gain4_tens = ((gain4/10) - (gain4_hundreds*10));
+ 	gain4_ones = gain4 - ((gain4/10)*10);
+
+	return 0;
+}
+/*************************************************************/
+unsigned char GAIN_CONTROL_5(unsigned char encoder_action_data)
+{
+  if (encoder_action_data == UP){
+  	ch5_mute = NO;
+	if (gain5 == GAIN_MAX_TRIM)
+	   gain5 = GAIN_MAX_TRIM;
+	else{
+		gain5++;
+		//gain5_take = YES;
+		gain5_take = 2;
+		}
+	}
+   else if (encoder_action_data == DOWN){
+ 	 ch5_mute = NO;
+	 if (gain5 == GAIN_MIN_TRIM)
+	   gain5 = GAIN_MIN_TRIM;
+	 else{
+		gain5--;
+		//gain5_take = YES;
+		gain5_take = 2;
+		}
+    }
+	
+	gain5_hundreds = gain5/100;
+ 	gain5_tens = ((gain5/10) - (gain5_hundreds*10));
+ 	gain5_ones = gain5 - ((gain5/10)*10);
+
+	return 0;
+}
+/*************************************************************/
+unsigned char GAIN_CONTROL_6(unsigned char encoder_action_data)
+{
+  if (encoder_action_data == UP){
+  	ch6_mute = NO;
+	if (gain6 == GAIN_MAX_TRIM)
+	   gain6 = GAIN_MAX_TRIM;
+	else{
+		gain6++;
+		//gain6_take = YES;
+		gain6_take = 2;
+		}
+	}
+   else if (encoder_action_data == DOWN){
+ 	 ch6_mute = NO;	 
+	 if (gain6 == GAIN_MIN_TRIM)
+	   gain6 = GAIN_MIN_TRIM;
+	 else{
+		gain6--;
+		//gain6_take = YES;
+		gain6_take = 2;
+		}
+    }
+	
+	gain6_hundreds = gain6/100;
+ 	gain6_tens = ((gain6/10) - (gain6_hundreds*10));
+ 	gain6_ones = gain6 - ((gain6/10)*10);
+
+	return 0;
+}
+/*************************************************************/
+unsigned char GAIN_CONTROL_7(unsigned char encoder_action_data)
+{
+  if (encoder_action_data == UP){
+  	ch7_mute = NO;
+	if (gain7 == GAIN_MAX_TRIM)
+	   gain7 = GAIN_MAX_TRIM;
+	else{
+		gain7++;
+		//gain7_take = YES;
+		gain7_take = 2;
+		}
+	}
+   else if (encoder_action_data == DOWN){
+ 	 ch7_mute = NO;
+	 if (gain7 == GAIN_MIN_TRIM)
+	   gain7 = GAIN_MIN_TRIM;
+	 else{
+		gain7--;
+		//gain7_take = YES;
+		gain7_take = 2;
+		}
+    }
+	
+	gain7_hundreds = gain7/100;
+ 	gain7_tens = ((gain7/10) - (gain7_hundreds*10));
+ 	gain7_ones = gain7 - ((gain7/10)*10);
+
+	return 0;
+}
+/*************************************************************/
+unsigned char GAIN_CONTROL_8(unsigned char encoder_action_data)
+{
+  if (encoder_action_data == UP){
+  	ch8_mute = NO;
+	if (gain8 == GAIN_MAX_TRIM)
+	   gain8 = GAIN_MAX_TRIM;
+	else{
+		gain8++;
+		//gain8_take = YES;
+		gain8_take = 2;
+		}
+	}
+   else if (encoder_action_data == DOWN){
+ 	 ch8_mute = NO;
+	 if (gain8 == GAIN_MIN_TRIM)
+	   gain8 = GAIN_MIN_TRIM;
+	 else{
+		gain8--;
+		//gain8_take = YES;
+		gain8_take = 2;
+		}
+    }
+	
+	gain8_hundreds = gain8/100;
+ 	gain8_tens = ((gain8/10) - (gain8_hundreds*10));
+ 	gain8_ones = gain8 - ((gain8/10)*10);
+
+	return 0;
+}
+
+/*************************************************************/
+/*  END OF ENCODER FUNCTIONS
+/*************************************************************/
+void DATA_initialization(void)
+{
+// UART0_disable();
+ 
+// SAVE_PRESET1();
+// SAVE_PRESET2();
+// SAVE_PRESET3();
+// SAVE_PRESET4();
+ LEDS_OFF();
+ if (mode_select == MODE1){
+	   PB_LED4_OFF;
+	   PB_LED3_ON;
+	   }
+ else{
+	   PB_LED4_ON;
+	   PB_LED3_OFF;
+	   mode_select = MODE4;
+	   }
+ 
+// UART0_enable();
+ 
+}
+/*************************************************************/
+void LEDS_OFF(void)
+{
+ PB_LED1_OFF;
+ PB_LED2_OFF;
+ PB_LED3_OFF;
+ PB_LED4_OFF;
+}
+/*************************************************************************/
+void ALTERA_RESET(unsigned int delay)
+{
+ 
+ PORTD |= altera_reset;	   	 // altera in reset
+ 
+ while (delay != 0){
+  WDR();
+  delay--;
+  }
+ 
+  PORTD &= ~altera_reset;	// altera out of reset
+  //PORTC |= 0x1F; 			//SET SD RESETS
+}
+/*****************************************************************/
+// call this routine to write to the audio reciever
+void ALTERA_write(void)
+{
+
+// write_data(dolby_upper);
+// write_data(dolby_lower);
+// write_data(reset_data_upper);
+// write_data(reset_data_lower);
+// write_data(AUDIO_INFORMATION);
+// write_data(group_data);
+ 
+ STROBE_WRITE_LOW;
+ STROBE_WRITE_HIGH;
+ STROBE_WRITE_LOW;
+}
+/*****************************************************************/
+// call this routine to write data  
+void write_data(unsigned char data_out)
+{
+ unsigned char i;
+ 
+ ALTERA_CLOCK_LOW;		  	  	  // have clock low
+ 
+ for (i=0;i<8;i++) 	  			  //BIT COUNTER = 8
+ {
+  if ((data_out & 0x80) == 0)
+  	 ALTERA_DATA_WRITE_LOW;		   	      // send 0 for data
+  else
+  	 ALTERA_DATA_WRITE_HIGH;			  // send 1 for data
+  
+  data_out = data_out << 1;	 	  // left shift 1 place
+
+  ALTERA_CLOCK_HIGH;
+  ALTERA_CLOCK_LOW;
+ }
+}
+/******************************************************************/
+ // call this routine to reads the ALTERA data
+ // 18 BYTES of data
+ // ALTERA 1-6 are for the first group of audio
+ 
+ // ALTERA 1-4 are audio sample counts
+ // ALTERA 5 
+ // ALTERA 6 is alignment check
+ 
+ // ALTERA 7-12 are for the second group of audio
+ 
+ // ALTERA 7-10 are audio sample counts
+ // ALTERA 11 
+ // ALTERA 12 is alignment check
+ 
+ // ALTERA 13-18 aux
+ 
+ // ALTERA 13 is the DIP SWITCH settings
+ // ALTERA 14-16 
+ // ALTERA 17 
+ // ALTERA 18 is alignment check
+ 
+ 
+void ALTERA_read(void)
+{
+ STROBE_READ_LOW;
+ STROBE_READ_HIGH;
+ STROBE_READ_LOW;
+ 
+ ALTERA1 = read_data();
+ ALTERA2 = read_data();
+ ALTERA3 = read_data();
+ ALTERA4 = read_data();
+ ALTERA5 = read_data();
+ ALTERA6 = read_data();
+ 
+ STROBE_READ_LOW;
+ STROBE_READ_HIGH;
+ STROBE_READ_LOW;
+ 
+ ALTERA7 = read_data1();
+ ALTERA8 = read_data1();
+ ALTERA9 = read_data1();
+ ALTERA10 = read_data1();
+ ALTERA11 = read_data1();
+ ALTERA12 = read_data1();
+ 
+ STROBE_READ_LOW;
+ STROBE_READ_HIGH;
+ STROBE_READ_LOW;
+ 
+ ALTERA13 = read_data2();
+ ALTERA14 = read_data2();
+ ALTERA15 = read_data2();
+ ALTERA16 = read_data2();
+ ALTERA17 = read_data2();
+ ALTERA18 = read_data2();
+ 
+}
+/*****************************************************************/
+// call this routine to read data  
+unsigned char read_data(void)
+{
+ unsigned char i,data_in;
+
+ ALTERA_CLOCK_LOW;		  	 // have clock low
+ data_in = 0;			  	 // reset the data register
+ 
+ for (i=0;i<8;i++) 			 // BIT_COUNTER = 8 
+ {
+  ALTERA_CLOCK_HIGH; 		// CLOCK HIGH
+  ALTERA_CLOCK_LOW;	 		// CLOCK LOW
+  
+  data_in = data_in << 1;	 // left shift 1 place
+  
+  if ((DATA_READ) == 0) 
+  	 data_in &= ~0x01;	  	 // read 0 for data
+  else
+  	 data_in |= 0x01;	  	 // read 1 for data
+ }
+ return data_in;
+}
+/*****************************************************************/
+// call this routine to read data  
+unsigned char read_data1(void)
+{
+ unsigned char i,data_in;
+
+ ALTERA_CLOCK_LOW;		  	 // have clock low
+ data_in = 0;			  	 // reset the data register
+ 
+ for (i=0;i<8;i++) 			 // BIT_COUNTER = 8 
+ {
+  ALTERA_CLOCK_HIGH; 		// CLOCK HIGH
+  ALTERA_CLOCK_LOW;	 		// CLOCK LOW
+  
+  data_in = data_in << 1;	 // left shift 1 place
+  
+  if ((DATA_READ1) == 0) 
+  	 data_in &= ~0x01;	  	 // read 0 for data
+  else
+  	 data_in |= 0x01;	  	 // read 1 for data
+ }
+ return data_in;
+}
+/*****************************************************************/
+// call this routine to read data  
+unsigned char read_data2(void)
+{
+ unsigned char i,data_in;
+
+ ALTERA_CLOCK_LOW;		  	 // have clock low
+ data_in = 0;			  	 // reset the data register
+ 
+ for (i=0;i<8;i++) 			 // BIT_COUNTER = 8 
+ {
+  ALTERA_CLOCK_HIGH; 		// CLOCK HIGH
+  ALTERA_CLOCK_LOW;	 		// CLOCK LOW
+  
+  data_in = data_in << 1;	 // left shift 1 place
+  
+  if ((DATA_READ2) == 0) 
+  	 data_in &= ~0x01;	  	 // read 0 for data
+  else
+  	 data_in |= 0x01;	  	 // read 1 for data
+ }
+ return data_in;
+}
+
+/******** THIS IS THE END OF THE ALTERA SUBROUTINES ***************/
+/*************************************************************/
+/* 			This section is for the UART					 */
+/*************************************************************/
+void UART0_setup(void)
+{
+if ((data_available0 == YES) && (uart_tx_data0 == 0)){
+ if ((new_gain1_data == YES) && (new_gain2_data == YES) && (new_gain3_data == YES) && (new_gain4_data == YES) && (new_gain5_data == YES) && (new_gain6_data == YES) && (new_gain7_data == YES) && (new_gain8_data == YES) && (new_volume_data == YES) && (new_preset_data == YES) && (new_mode_data == YES))
+ 	receptions++;
+// else
+//    receptions = 0;
+	
+ if (preset_press == YES){
+     preset_press = NO;
+	 receptions = 0;
+	 
+	 new_gain1_data = YES;
+	 new_gain2_data = YES;
+	 new_gain3_data = YES;
+	 new_gain4_data = YES;
+	 new_gain5_data = YES;
+	 new_gain6_data = YES;
+	 new_gain7_data = YES;
+	 new_gain8_data = YES;
+	 new_volume_data = YES;
+	 new_preset_data = YES;
+	 new_mode_data = YES;
+	 
+	 gain1_take = 2;
+	 gain2_take = 2;
+	 gain3_take = 2;
+	 gain4_take = 2;
+	 gain5_take = 2;
+	 gain6_take = 2;
+	 gain7_take = 2;
+	 gain8_take = 2;
+	 volume_take = 2;
+	 preset_take = 2;
+	 mode_take = 2;
+	 
+	 //preset = preset_temp;
+	 
+	 }
+	 
+ else if (receptions == RX_CONSTANT){	// if receptions with a new informations is CONSTANT refresh main board
+ 	 receptions = 0;
+	 
+	 new_gain1_data = YES;
+	 new_gain2_data = YES;
+	 new_gain3_data = YES;
+	 new_gain4_data = YES;
+	 new_gain5_data = YES;
+	 new_gain6_data = YES;
+	 new_gain7_data = YES;
+	 new_gain8_data = YES;
+	 new_volume_data = YES;
+	 new_mode_data = YES;
+	 new_preset_data = YES;
+	 	 
+	 gain1_take = 2;
+	 gain2_take = 2;
+	 gain3_take = 2;
+	 gain4_take = 2;
+	 gain5_take = 2;
+	 gain6_take = 2;
+	 gain7_take = 2;
+	 gain8_take = 2;
+	 volume_take = 2;
+	 mode_take = 2;
+	 preset_take = 2;
+	 
+	 }
+ }
+}
+/***************************************************************/
+void UART0_transmit_counter(void)
+{
+ if (data_available0 == YES){
+		   		if (uart_tx_data0 == 0){
+				   gain1_hundreds1 = gain1_hundreds;
+				   gain1_tens1 = gain1_tens;
+				   gain1_ones1 = gain1_ones;
+				   gain2_hundreds1 = gain2_hundreds;
+				   gain2_tens1 = gain2_tens;
+				   gain2_ones1 = gain2_ones;
+				   gain3_hundreds1 = gain3_hundreds;
+				   gain3_tens1 = gain3_tens;
+				   gain3_ones1 = gain3_ones;
+			   	   gain4_hundreds1 = gain4_hundreds;
+				   gain4_tens1 = gain4_tens;
+				   gain4_ones1 = gain4_ones;
+				   gain5_hundreds1 = gain5_hundreds;
+				   gain5_tens1 = gain5_tens;
+				   gain5_ones1 = gain5_ones;
+				   gain6_hundreds1 = gain6_hundreds;
+				   gain6_tens1 = gain6_tens;
+				   gain6_ones1 = gain6_ones;
+ 				   gain7_hundreds1 = gain7_hundreds;
+				   gain7_tens1 = gain7_tens;
+				   gain7_ones1 = gain7_ones;
+				   gain8_hundreds1 = gain8_hundreds;
+				   gain8_tens1 = gain8_tens;
+				   gain8_ones1 = gain8_ones;
+				   volume_hundreds1 = volume_hundreds;
+				   volume_tens1 = volume_tens;
+				   volume_ones1 = volume_ones;
+				   preset1 = preset;
+				   mode_select1 = mode_select;
+				  
+				   
+				   UART0_transmit(POUND);
+				   }
+				else if (uart_tx_data0 == 1){
+			   	   UART0_transmit(chA);
+				  }
+			   else if (uart_tx_data0 == 2){
+			      if (new_gain1_data == NO){
+				  	 UART0_transmit(NO);
+					 gain1_take = NO;
+					 }
+				  else{
+				  	  if (gain1_take != NO){
+					  	 UART0_transmit(YES);
+					  	 gain1_take--;
+						 }
+					  else{
+					  	  UART0_transmit(NO);
+						  new_gain1_data = NO;
+						  }
+					  }
+				   }
+			   else if (uart_tx_data0 == 3){
+			   	  if (ch1_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(gain1_tens1);
+				  }
+			   else if (uart_tx_data0 == 4){
+			   	  if (ch1_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(gain1_ones1);
+				  }
+    			else if (uart_tx_data0 == 5){
+			   	  UART0_transmit(chB);
+				  }
+			  else if (uart_tx_data0 == 6){
+			      if (new_gain2_data == NO){
+				  	 UART0_transmit(NO);
+					 gain2_take = NO;
+					 }
+				  else{
+				  	  if (gain2_take != NO){
+					  	 UART0_transmit(YES);
+					  	 gain2_take--;
+						 }
+					  else{
+					  	  UART0_transmit(NO);
+						  new_gain2_data = NO;
+						  }
+					  }
+				   }
+				   
+			   else if (uart_tx_data0 == 7){
+			   	  if (ch2_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(gain2_tens1);
+				  }
+			   else if (uart_tx_data0 == 8){
+			   	  if (ch2_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(gain2_ones1);
+				  }
+				else if (uart_tx_data0 == 9){
+			   	  UART0_transmit(chC);
+				  }
+			   else if (uart_tx_data0 == 10){
+			      if (new_gain3_data == NO){
+				  	 UART0_transmit(NO);
+					 gain3_take = NO;
+					 }
+				  else{
+				  	  if (gain3_take != NO){
+					  	 UART0_transmit(YES);
+					  	 gain3_take--;
+						 }
+					  else{
+					  	  UART0_transmit(NO);
+						  new_gain3_data = NO;
+						  }
+					  }
+				   }
+			   else if (uart_tx_data0 == 11){
+			   	  if (ch3_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(gain3_tens1);
+				  }
+			   else if (uart_tx_data0 == 12){
+			   	  if (ch3_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(gain3_ones1);
+				  }
+				else if (uart_tx_data0 == 13){
+				  UART0_transmit(chD);
+				  }
+			   else if (uart_tx_data0 == 14){
+			      if (new_gain4_data == NO){
+				  	 UART0_transmit(NO);
+					 gain4_take = NO;
+					 }
+				  else{
+				  	  if (gain4_take != NO){
+					  	 UART0_transmit(YES);
+					  	 gain4_take--;
+						 }
+					  else{
+					  	  UART0_transmit(NO);
+						  new_gain4_data = NO;
+						  }
+					  }
+				   }
+			   else if (uart_tx_data0 == 15){
+			   	  if (ch4_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(gain4_tens1);
+				  }
+			   else if (uart_tx_data0 == 16){
+			   	  if (ch4_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(gain4_ones1);
+				  }
+				else if (uart_tx_data0 == 17){
+			   	  UART0_transmit(chE);
+				  }
+			   else if (uart_tx_data0 == 18){
+			      if (new_gain5_data == NO){
+				  	 UART0_transmit(NO);
+					 gain5_take = NO;
+					 }
+				  else{
+				  	  if (gain5_take != 0){
+					  	 UART0_transmit(YES);
+					  	 gain5_take--;
+						 }
+					  else{
+					  	  UART0_transmit(NO);
+						  new_gain5_data = NO;
+						  }
+					  }
+				   }
+			   else if (uart_tx_data0 == 19){
+			   	  if (ch5_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(gain5_tens1);
+				  }
+			   else if (uart_tx_data0 == 20){
+			   	  if (ch5_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(gain5_ones1);
+				  }
+				else if (uart_tx_data0 == 21){
+				  UART0_transmit(chG);
+				  }
+			   else if (uart_tx_data0 == 22){
+			      if (new_gain6_data == NO){
+				  	 UART0_transmit(NO);
+					 gain6_take = NO;
+					 }
+				  else{
+				  	  if (gain6_take != NO){
+					  	 UART0_transmit(YES);
+					  	 gain6_take--;
+						 }
+					  else{
+					  	  UART0_transmit(NO);
+						  new_gain6_data = NO;
+						  }
+					  }
+				   }
+			   else if (uart_tx_data0 == 23){
+			   	  if (ch6_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(gain6_tens1);
+				  }
+			   else if (uart_tx_data0 == 24){
+			   	  if (ch6_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(gain6_ones1);
+				  }
+				else if (uart_tx_data0 == 25){
+			   	  UART0_transmit(chH);
+				  }
+			   else if (uart_tx_data0 == 26){
+			      if (new_gain7_data == NO){
+				  	 UART0_transmit(NO);
+					 gain7_take = NO;
+					 }
+				  else{
+				  	  if (gain7_take != NO){
+					  	 UART0_transmit(YES);
+					  	 gain7_take--;
+						 }
+					  else{
+					  	  UART0_transmit(NO);
+						  new_gain7_data = NO;
+						  }
+					  }
+				   }
+			   else if (uart_tx_data0 == 27){
+			   	  if (ch7_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(gain7_tens1);
+				  }
+			   else if (uart_tx_data0 == 28){
+			   	  if (ch7_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(gain7_ones1);
+				  }
+				else if (uart_tx_data0 == 29){
+			   	  UART0_transmit(chI);
+				  }
+			  else if (uart_tx_data0 == 30){
+			      if (new_gain8_data == NO){
+				  	 UART0_transmit(NO);
+					 gain8_take = NO;
+					 }
+				  else{
+				  	  if (gain8_take != NO){
+					  	 UART0_transmit(YES);
+					  	 gain8_take--;
+						 }
+					  else{
+					  	  UART0_transmit(NO);
+						  new_gain8_data = NO;
+						  }
+					  }
+				   }
+			   else if (uart_tx_data0 == 31){
+			   	  if (ch8_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(gain8_tens1);
+				  }
+			   else if (uart_tx_data0 == 32){
+			   	  if (ch8_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(gain8_ones1);
+				  }
+				else if (uart_tx_data0 == 33){
+			   	  UART0_transmit(chV);
+				  }
+			   else if (uart_tx_data0 == 34){
+			      if (new_volume_data == NO){
+				  	 UART0_transmit(NO);
+					 volume_take = NO;
+					 }
+				  else{
+				  	  if (volume_take != NO){
+					  	 UART0_transmit(YES);
+					  	 volume_take--;
+						 }
+					  else{
+					  	  UART0_transmit(NO);
+						  new_volume_data = NO;
+						  } 
+					  }
+				   }
+			   else if (uart_tx_data0 == 35){
+			   	  if (master_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(volume_tens1);
+				  }
+			   else if (uart_tx_data0 == 36){
+			   	  if (master_mute == YES)
+				  	 UART0_transmit(chF);
+				  else
+				  	  UART0_transmit(volume_ones1);
+				  }
+			   else if (uart_tx_data0 == 37){
+			   	  UART0_transmit(chP);
+				  }
+			   else if (uart_tx_data0 == 38){
+			   	  if (new_preset_data == NO){
+				  	 UART0_transmit(NO);
+					 preset_take = NO;
+					 }
+				  else{
+				  	  if (preset_take != NO){
+					  	 UART0_transmit(YES);
+					  	 preset_take--;
+						 }
+					  else{
+					  	  UART0_transmit(NO);
+						  new_preset_data = NO;
+						  } 
+					  }
+				   }
+			   else if (uart_tx_data0 == 39){
+			   	  UART0_transmit(preset1);
+				  }
+			   else if (uart_tx_data0 == 40){
+			   	  UART0_transmit(chM);
+				  }
+			   else if (uart_tx_data0 == 41){
+			   	  if (new_mode_data == NO){
+				  	 UART0_transmit(NO);
+					 mode_take = NO;
+					 }
+				  else{
+				  	  if (mode_take != NO){
+					  	 UART0_transmit(YES);
+					  	 mode_take--;
+						 }
+					  else{
+					  	  UART0_transmit(NO);
+						  new_mode_data = NO;
+						  } 
+					  }
+				   }
+			   else if (uart_tx_data0 == 42){
+			   	  UART0_transmit(mode_select1);
+				  }
+			   
+			   else if (uart_tx_data0 == 43){
+				   UART0_transmit(DOLLAR);
+				   }
+				
+			   else{
+			   		uart_tx_data0 = 0;
+					data_available0 = NO;
+					}
+			   
+			}
+}
+/****************************************************************/
+unsigned char UART0_receive(void)
+{
+ unsigned char i;
+ unsigned char dummy;
+ 
+	/* wait for data to be recieved */
+	if ((UCSR0A & 0x80) != 0){	//RXC0 is bit 7
+		/* get and return received data from buffer */
+		if ((UCSR0A & 0x1C) == 0){ //Checking for Parity, Framing and Buffer Errors
+		   i = UDR0;
+		   uart_received0++;
+		   }
+		else{
+			dummy = UDR0;
+			//SIEMENS8_lcd_display(error);
+			UART0_RX_RESET();			//restart UART0 receiver
+			}
+	}
+ return i;
+}
+/****************************************************************/
+void UART0_transmit(unsigned char data)
+{
+ if ((UCSR0A & 0x20) != 0){	  // UDRE0 is bit 5, buffer is empty?
+	UDR0 = data;
+	uart_tx_data0++;
+	//com_counter0 = 0;
+	}
+}
+/****************************************************************/
+void UART0_RX_RESET(void)
+{
+ UCSR0B &= ~0x10;			//disable RXEN
+ wait_ms(500);
+ UCSR0B |= 0x10;			//enable RXEN
+}		
+/*************************************************************/
+void UART0_receive_buffer(unsigned char data)
+{
+ if (uart_received0 != 0){
+ 	uart_received0--;
+	uart_new_data_sorted0++;
+ 	if (uart_rx_index0 == UART_RECEIVE_BUFFER){
+ 	   uart_rx_index0 = 0;
+	   uart_rx_buffer0[uart_rx_index0] = data;
+	   }
+ 	else{
+ 	   uart_rx_index0++;
+	   uart_rx_buffer0[uart_rx_index0] = data;
+	   }
+	}
+}
+
+/*************************************************************/
+void UART0_translate(unsigned char *data_buffer)
+{
+  unsigned char index2=0;
+  unsigned char i = 0;
+  unsigned char data_temp;
+    
+ if (data_available0 != YES){
+  if ((uart_new_data_sorted0 != 0) && (uart_sort_data0 == NO)){
+ 	uart_new_data_sorted0--;
+	if ((uart_received_POUND0 == NO) && (*(data_buffer + translate_index0) == POUND)){
+		uart_received_POUND0 = YES;
+		rx_index_temp0 = 0;
+
+		start_timer = YES;
+		
+		if (translate_index0 == UART_RECEIVE_BUFFER)
+		   translate_index0 = 0;
+		else
+		   translate_index0++;
+	   }
+
+	else if ((uart_received_DOLLAR0 == NO) && (uart_received_POUND0 == YES)){
+	   if (*(data_buffer + translate_index0) == DOLLAR){
+			uart_received_DOLLAR0 = YES;
+			uart_sort_data0 = YES;		 					   // dollar has been received sort data
+			if (translate_index0 == UART_RECEIVE_BUFFER)
+			   translate_index0 = 0;
+			else
+			   translate_index0++;
+			}
+		else{
+			rx_buffer[rx_index_temp0] = *(data_buffer + translate_index0);
+			
+			if (rx_index_temp0 < RX_BUFFER)
+			   rx_index_temp0++;
+			else
+			   rx_index_temp0 = 0;
+			   
+			if (translate_index0 == UART_RECEIVE_BUFFER)
+			   translate_index0 = 0;
+			else
+			   translate_index0++;
+			}
+    	}
+	
+	else{
+		 if (translate_index0 == UART_RECEIVE_BUFFER)
+	   	 	translate_index0 = 0;
+		else
+	   		translate_index0++;
+		}
+	
+	}
+    
+  
+  else{
+  
+  	 // if dollar and pound has been received then begin to process data
+  	 if ((uart_received_POUND0 == YES) && (uart_received_DOLLAR0 == YES)){
+	 
+	 	data_available0 = YES;
+		start_timer = NO;
+		com_counter0 = 0;
+		
+	/************************************************************/
+        if ((rx_buffer[0] == chA) && (index2 == 0) && (rx_index_temp0 == 2)){
+			 if (rx_buffer[1] == QUESTION){
+			 	new_gain1_data = YES;
+				new_gain2_data = YES;
+				new_gain3_data = YES;
+				new_gain4_data = YES;
+				new_gain5_data = YES;
+				new_gain6_data = YES;
+				new_gain7_data = YES;
+				new_gain8_data = YES;
+				new_volume_data = YES;
+				new_mode_data = YES;
+				new_preset_data = YES;
+				
+				index2 = 4;
+				}
+			 
+			 uart_received_POUND0 = NO;
+		 	 uart_received_DOLLAR0 = NO;
+		 	 uart_sort_data0 = NO;
+			 index2 = 4;
+			 while (i < RX_BUFFER){
+			    rx_buffer[i] = 0;
+				i++;
+				}
+			}
+				
+	  // audio channel 1 data 
+        if ((rx_buffer[0] == chA) && (index2 == 0) && (rx_index_temp0 == 42)){
+			 if (rx_buffer[1] == QUESTION){
+			 	new_gain1_data = YES;
+				index2 = 4;
+				}
+				
+			 else if (rx_buffer[1] == YES){
+			 	  index2 = 4;
+				  new_gain1_data = NO;
+				  if ((rx_buffer[2] < VOL_ONES_MAX) && (rx_buffer[3] < VOL_ONES_MAX)){
+			 	  	 gain1 = rx_buffer[2]*10 + rx_buffer[3];
+					 ch1_mute = NO;
+					 }
+			      else if ((rx_buffer[2] == chF) && (rx_buffer[3] == chF)){
+				  	 ch1_mute = YES;
+					 }
+	              }
+				  	   
+				}
+				
+		// audio channel 2 data 
+        if ((rx_buffer[4] == chB) && (index2 == 4)){
+			 if (rx_buffer[5] == QUESTION){
+			 	new_gain2_data = YES;
+				index2 = 8;
+				}
+				
+			 else if (rx_buffer[5] == YES){
+			 	  index2 = 8;
+				  new_gain2_data = NO;
+			 	  if ((rx_buffer[6] < VOL_ONES_MAX) && (rx_buffer[7] < VOL_ONES_MAX)){
+			 	  	 gain2 = rx_buffer[6]*10 + rx_buffer[7];
+					 ch2_mute = NO;
+					 }
+			      else if ((rx_buffer[6] == chF) && (rx_buffer[7] == chF)){
+				  	 ch2_mute = YES;
+					 }
+	              }
+				  
+				}
+		
+		// audio channel 3 data 
+        if ((rx_buffer[8] == chC) && (index2 == 8)){
+			 if (rx_buffer[9] == QUESTION){
+			 	new_gain3_data = YES;
+				index2 = 12;
+				}
+				
+			 else if (rx_buffer[9] == YES){
+			 	  index2 = 12;
+				  new_gain3_data = NO;
+				  if ((rx_buffer[10] < VOL_ONES_MAX) && (rx_buffer[11] < VOL_ONES_MAX)){
+			 	  	 gain3 = rx_buffer[10]*10 + rx_buffer[11];
+					 ch3_mute = NO;
+					 }
+			      else if ((rx_buffer[10] == chF) && (rx_buffer[11] == chF)){
+				  	 ch3_mute = YES;
+					 }
+	              }
+				}
+					
+		// audio channel 4 data 
+        if ((rx_buffer[12] == chD) && (index2 == 12)){
+			 if (rx_buffer[13] == QUESTION){
+			 	new_gain4_data = YES;
+				index2 = 16;
+				}
+				
+			 else if (rx_buffer[13] == YES){
+			 	  index2 = 16;
+				  new_gain4_data = NO;
+				  if ((rx_buffer[14] < VOL_ONES_MAX) && (rx_buffer[15] < VOL_ONES_MAX)){
+			 	  	 gain4 = rx_buffer[14]*10 + rx_buffer[15];
+					 ch4_mute = NO;
+					 }
+			      else if ((rx_buffer[14] == chF) && (rx_buffer[15] == chF)){
+				  	 ch4_mute = YES;
+					 }
+	               }
+				   
+				}
+		
+		// audio channel 5 data 
+        if ((rx_buffer[16] == chE) && (index2 == 16)){
+			 if (rx_buffer[17] == QUESTION){
+			 	new_gain5_data = YES;
+				index2 = 20;
+				}
+				
+			 else if (rx_buffer[17] == YES){
+			 	  index2 = 20;
+				  new_gain5_data = NO;
+				  if ((rx_buffer[18] < VOL_ONES_MAX) && (rx_buffer[19] < VOL_ONES_MAX)){
+			 	  	 gain5 = rx_buffer[18]*10 + rx_buffer[19];
+					 ch5_mute = NO;
+					 }
+			      else if ((rx_buffer[18] == chF) && (rx_buffer[19] == chF)){
+				  	 ch5_mute = YES;
+					 }
+	              }
+				  
+				}
+			
+		// audio channel 6 data 
+        if ((rx_buffer[20] == chG) && (index2 == 20)){
+			 if (rx_buffer[21] == QUESTION){
+			 	new_gain6_data = YES;
+				index2 = 24;
+				}
+				
+			 else if (rx_buffer[21] == YES){
+			 	  index2 = 24;
+				  new_gain6_data = NO;
+				  if ((rx_buffer[22] < VOL_ONES_MAX) && (rx_buffer[23] < VOL_ONES_MAX)){
+			 	  	 gain6 = rx_buffer[22]*10 + rx_buffer[23];
+					 ch6_mute = NO;
+					 }
+			      else if ((rx_buffer[22] == chF) && (rx_buffer[23] == chF)){
+				  	 ch6_mute = YES;
+					 }
+	              }
+				  
+				}
+			
+		// audio channel 7 data 
+        if ((rx_buffer[24] == chH) && (index2 == 24)){
+			 if (rx_buffer[25] == QUESTION){
+			 	new_gain7_data = YES;
+				index2 = 28;
+				}
+				
+			 else if (rx_buffer[25] == YES){
+			 	  index2 = 28;
+				  new_gain7_data = NO;
+				  if ((rx_buffer[26] < VOL_ONES_MAX) && (rx_buffer[27] < VOL_ONES_MAX)){
+			 	  	 gain7 = rx_buffer[26]*10 + rx_buffer[27];
+					 ch7_mute = NO;
+					 }
+			      else if ((rx_buffer[26] == chF) && (rx_buffer[27] == chF)){
+				  	 ch7_mute = YES;
+					 }
+	              }
+				  
+				}
+			
+		// audio channel 8 data 
+        if ((rx_buffer[28] == chI) && (index2 == 28)){
+			 if (rx_buffer[29] == QUESTION){
+			 	new_gain8_data = YES;
+				index2 = 32;
+				}
+				
+			 else if (rx_buffer[29] == YES){
+			 	  index2 = 32;
+				  new_gain8_data = NO;
+				  if ((rx_buffer[30] < VOL_ONES_MAX) && (rx_buffer[31] < VOL_ONES_MAX)){
+			 	  	 gain8 = rx_buffer[30]*10 + rx_buffer[31];
+					 ch8_mute = NO;
+					 }
+			      else if ((rx_buffer[30] == chF) && (rx_buffer[31] == chF)){
+				  	 ch8_mute = YES;
+			 		 }
+	              }
+				  
+				}
+			
+		// master volume data 
+        if ((rx_buffer[32] == chV) && (index2 == 32)){
+			 if (rx_buffer[33] == QUESTION){
+			 	new_volume_data = YES;
+				index2 = 36;
+				}
+			 
+			 else if (rx_buffer[33] == YES){
+			 	  new_volume_data = NO;
+				  index2 = 36;
+			 	  if ((rx_buffer[34] < VOL_ONES_MAX) && (rx_buffer[35] < VOL_ONES_MAX)){
+			 	  	 volume = rx_buffer[34]*10 + rx_buffer[35];
+					 //volume_hundreds = rx_buffer[42];
+					 //volume_tens = rx_buffer[43];
+					 //volume_ones = rx_buffer[44];
+					 master_mute = NO;
+					 }
+			      else if ((rx_buffer[34] == chF) && (rx_buffer[35] == chF)){
+				  	 master_mute = YES;
+			 		 }
+				}
+				  
+			 }
+		
+		if ((rx_buffer[36] == chP) && (index2 == 36)){
+			 index2 = 39;
+			 if (rx_buffer[37] == YES){
+			   	preset0 = rx_buffer[38];
+				new_preset_data = NO;
+				if ((preset0 != preset) && (preset0 != NO0))
+				   read_information = YES;
+				}
+		     else
+			 	 new_preset_data = YES;
+			 }
+		
+		if ((rx_buffer[39] == chM) && (index2 == 39)){
+			 if (rx_buffer[40] == YES){
+			   	mode_select = rx_buffer[41];
+				new_mode_data = NO;
+				}
+		     else
+			 	 new_mode_data = YES;
+			 
+		   	 uart_received_POUND0 = NO;
+		 	 uart_received_DOLLAR0 = NO;
+		 	 uart_sort_data0 = NO;
+			 index2 = 0;
+			 while (i < RX_BUFFER){
+			    rx_buffer[i] = 0;
+				i++;
+				}
+			 }
+		   		
+	    else{
+		 uart_received_POUND0 = NO;
+		 uart_received_DOLLAR0 = NO;
+		 uart_sort_data0 = NO;
+         while (i < RX_BUFFER){
+			rx_buffer[i] = 0;
+			i++;
+			}
+		 }
+	   }
+	 else if (uart_received_POUND0 != YES){
+	   uart_received_POUND0 = NO;
+	   uart_received_DOLLAR0 = NO;
+	   uart_sort_data0 = NO;
+ 	   while (i < RX_BUFFER){
+ 	   		 rx_buffer[i] = 0;
+	   		 i++;
+	   		 }
+
+	   
+	   }
+  }
+ }
+}
+/*************************************************************/
+void SAVE_PRESET1(void)
+{
+ SAVE_DATA(0, mode_select); // mode
+ mode_take = 2;
+ SAVE_DATA(1, gain1);  // gain1
+ gain1_take = 2;
+ SAVE_DATA(2, gain2);  // gain2
+ gain2_take = 2;
+ SAVE_DATA(3, gain3);  // gain3
+ gain3_take = 2;
+ SAVE_DATA(4, gain4);  // gain4
+ gain4_take = 2;
+ SAVE_DATA(5, gain5);  // gain5
+ gain5_take = 2;
+ SAVE_DATA(6, gain6);  // gain6
+ gain6_take = 2;
+ SAVE_DATA(7, gain7);  // gain7
+ gain7_take = 2;
+ SAVE_DATA(8, gain8);  // gain8
+ gain8_take = 2;
+ SAVE_DATA(9, volume);  // volume
+ volume_take = 2;
+ SAVE_DATA(10, ch1_mute);  // gain1
+ SAVE_DATA(11, ch2_mute);  // gain2
+ SAVE_DATA(12, ch3_mute);  // gain3
+ SAVE_DATA(13, ch4_mute);  // gain4
+ SAVE_DATA(14, ch5_mute);  // gain5
+ SAVE_DATA(15, ch6_mute);  // gain6
+ SAVE_DATA(16, ch7_mute);  // gain7
+ SAVE_DATA(17, ch8_mute);  // gain8
+ SAVE_DATA(18, master_mute);  // volume
+ 
+ SAVE_DATA(19, 0xAA);
+ LEDS_OFF();
+ PB_LED1_ON;
+ 
+}
+/*************************************************************/
+void SAVE_PRESET2(void)
+{
+ SAVE_DATA(20, mode_select); // mode
+ mode_take = 2;
+ SAVE_DATA(21, gain1);  // gain1
+ gain1_take = 2;
+ SAVE_DATA(22, gain2);  // gain2
+ gain2_take = 2;
+ SAVE_DATA(23, gain3);  // gain3
+ gain3_take = 2;
+ SAVE_DATA(24, gain4);  // gain4
+ gain4_take = 2;
+ SAVE_DATA(25, gain5);  // gain5
+ gain5_take = 2;
+ SAVE_DATA(26, gain6);  // gain6
+ gain6_take = 2;
+ SAVE_DATA(27, gain7);  // gain7
+ gain7_take = 2;
+ SAVE_DATA(28, gain8);  // gain8
+ gain8_take = 2;
+ SAVE_DATA(29, volume);  // volume
+ volume_take = 2;
+ 
+ SAVE_DATA(30, ch1_mute);  // gain1
+ SAVE_DATA(31, ch2_mute);  // gain2
+ SAVE_DATA(32, ch3_mute);  // gain3
+ SAVE_DATA(33, ch4_mute);  // gain4
+ SAVE_DATA(34, ch5_mute);  // gain5
+ SAVE_DATA(35, ch6_mute);  // gain6
+ SAVE_DATA(36, ch7_mute);  // gain7
+ SAVE_DATA(37, ch8_mute);  // gain8
+ SAVE_DATA(38, master_mute);  // volume
+
+ SAVE_DATA(39, 0xAA);
+ LEDS_OFF();
+ PB_LED2_ON;
+ 
+}
+/*************************************************************/
+void SAVE_PRESET3(void)
+{
+ SAVE_DATA(41, gain1);  // gain1
+ gain1_take = 2;
+ SAVE_DATA(42, gain2);  // gain2
+ gain2_take = 2;
+ SAVE_DATA(43, gain3);  // gain3
+ gain3_take = 2;
+ SAVE_DATA(44, gain4);  // gain4
+ gain4_take = 2;
+ SAVE_DATA(45, gain5);  // gain5
+ gain5_take = 2;
+ SAVE_DATA(46, gain6);  // gain6
+ gain6_take = 2;
+ SAVE_DATA(47, gain7);  // gain7
+ gain7_take = 2;
+ SAVE_DATA(48, gain8);  // gain8
+ gain8_take = 2;
+ SAVE_DATA(49, volume);  // volume
+ volume_take = 2;
+ 
+ SAVE_DATA(50, ch1_mute);  // gain1
+ SAVE_DATA(51, ch2_mute);  // gain2
+ SAVE_DATA(52, ch3_mute);  // gain3
+ SAVE_DATA(53, ch4_mute);  // gain4
+ SAVE_DATA(54, ch5_mute);  // gain5
+ SAVE_DATA(55, ch6_mute);  // gain6
+ SAVE_DATA(56, ch7_mute);  // gain7
+ SAVE_DATA(57, ch8_mute);  // gain8
+ SAVE_DATA(58, master_mute);  // volume
+
+ SAVE_DATA(59, 0xAA);
+ LEDS_OFF();
+ PB_LED3_ON;
+ 
+}
+/*************************************************************/
+void SAVE_PRESET4(void)
+{
+ SAVE_DATA(61, gain1);  // gain1
+ gain1_take = 2;
+ SAVE_DATA(62, gain2);  // gain2
+ gain2_take = 2;
+ SAVE_DATA(63, gain3);  // gain3
+ gain3_take = 2;
+ SAVE_DATA(64, gain4);  // gain4
+ gain4_take = 2;
+ SAVE_DATA(65, gain5);  // gain5
+ gain5_take = 2;
+ SAVE_DATA(66, gain6);  // gain6
+ gain6_take = 2;
+ SAVE_DATA(67, gain7);  // gain7
+ gain7_take = 2;
+ SAVE_DATA(68, gain8);  // gain8
+ gain8_take = 2;
+ SAVE_DATA(69, volume);  // volume
+ volume_take = 2;
+ 
+ SAVE_DATA(70, ch1_mute);  // gain1
+ SAVE_DATA(71, ch2_mute);  // gain2
+ SAVE_DATA(72, ch3_mute);  // gain3
+ SAVE_DATA(73, ch4_mute);  // gain4
+ SAVE_DATA(74, ch5_mute);  // gain5
+ SAVE_DATA(75, ch6_mute);  // gain6
+ SAVE_DATA(76, ch7_mute);  // gain7
+ SAVE_DATA(77, ch8_mute);  // gain8
+ SAVE_DATA(78, master_mute);  // volume
+
+ SAVE_DATA(79, 0xAA);
+ LEDS_OFF();
+ PB_LED4_ON;
+}
+/***************************************************************/
+void RECALL_PRESET1(void)
+{
+unsigned char data = 0;
+
+data = EEPROMread(19);		// check if valid data has been stored in EEPROM
+ 
+ if (data == KEY){
+ 	mode_select = EEPROMread(0);
+	WDR();
+	gain1 = EEPROMread(1);
+	WDR();
+	gain2 = EEPROMread(2);
+	WDR();
+	gain3 = EEPROMread(3);
+	WDR();
+	gain4 = EEPROMread(4);
+	WDR();
+	gain5 = EEPROMread(5);
+	WDR();
+	gain6 = EEPROMread(6);
+	WDR();
+	gain7 = EEPROMread(7);
+	WDR();
+	gain8 = EEPROMread(8);
+	WDR();
+	volume = EEPROMread(9);
+	WDR();
+	
+	ch1_mute = EEPROMread(10);
+	WDR();
+	ch2_mute = EEPROMread(11);
+	WDR();
+	ch3_mute = EEPROMread(12);
+	WDR();
+	ch4_mute = EEPROMread(13);
+	WDR();
+	ch5_mute = EEPROMread(14);
+	WDR();
+	ch6_mute = EEPROMread(15);
+	WDR();
+	ch7_mute = EEPROMread(16);
+	WDR();
+	ch8_mute = EEPROMread(17);
+	WDR();
+	master_mute = EEPROMread(18);
+	WDR();
+	
+	LEDS_OFF();
+	PB_LED1_ON;
+	}
+}
+/***************************************************************/
+void RECALL_PRESET2(void)
+{
+unsigned char data = 0;
+
+data = EEPROMread(39);		// check if valid data has been stored in EEPROM
+ 
+ if (data == KEY){
+ 	mode_select = EEPROMread(20);
+	WDR();
+	gain1 = EEPROMread(21);
+	WDR();
+	gain2 = EEPROMread(22);
+	WDR();
+	gain3 = EEPROMread(23);
+	WDR();
+	gain4 = EEPROMread(24);
+	WDR();
+	gain5 = EEPROMread(25);
+	WDR();
+	gain6 = EEPROMread(26);
+	WDR();
+	gain7 = EEPROMread(27);
+	WDR();
+	gain8 = EEPROMread(28);
+	WDR();
+	volume = EEPROMread(29);
+	WDR();
+	
+	ch1_mute = EEPROMread(30);
+	WDR();
+	ch2_mute = EEPROMread(31);
+	WDR();
+	ch3_mute = EEPROMread(32);
+	WDR();
+	ch4_mute = EEPROMread(33);
+	WDR();
+	ch5_mute = EEPROMread(34);
+	WDR();
+	ch6_mute = EEPROMread(35);
+	WDR();
+	ch7_mute = EEPROMread(36);
+	WDR();
+	ch8_mute = EEPROMread(37);
+	WDR();
+	master_mute = EEPROMread(38);
+	WDR();
+	
+	LEDS_OFF();
+	PB_LED2_ON;
+	}
+}
+/***************************************************************/
+void RECALL_PRESET3(void)
+{
+unsigned char data = 0;
+
+data = EEPROMread(59);		// check if valid data has been stored in EEPROM
+ 
+ if (data == KEY){
+ 	WDR();
+	gain1 = EEPROMread(41);
+	WDR();
+	gain2 = EEPROMread(42);
+	WDR();
+	gain3 = EEPROMread(43);
+	WDR();
+	gain4 = EEPROMread(44);
+	WDR();
+	gain5 = EEPROMread(45);
+	WDR();
+	gain6 = EEPROMread(46);
+	WDR();
+	gain7 = EEPROMread(47);
+	WDR();
+	gain8 = EEPROMread(48);
+	WDR();
+	volume = EEPROMread(49);
+	WDR();
+	
+	ch1_mute = EEPROMread(50);
+	WDR();
+	ch2_mute = EEPROMread(51);
+	WDR();
+	ch3_mute = EEPROMread(52);
+	WDR();
+	ch4_mute = EEPROMread(53);
+	WDR();
+	ch5_mute = EEPROMread(54);
+	WDR();
+	ch6_mute = EEPROMread(55);
+	WDR();
+	ch7_mute = EEPROMread(56);
+	WDR();
+	ch8_mute = EEPROMread(57);
+	WDR();
+	master_mute = EEPROMread(58);
+	WDR();
+	
+	LEDS_OFF();
+	PB_LED3_ON;
+	}
+}
+/***************************************************************/
+void RECALL_PRESET4(void)
+{
+unsigned char data = 0;
+
+data = EEPROMread(79);		// check if valid data has been stored in EEPROM
+ 
+ if (data == KEY){
+ 	WDR();
+	gain1 = EEPROMread(61);
+	WDR();
+	gain2 = EEPROMread(62);
+	WDR();
+	gain3 = EEPROMread(63);
+	WDR();
+	gain4 = EEPROMread(64);
+	WDR();
+	gain5 = EEPROMread(65);
+	WDR();
+	gain6 = EEPROMread(66);
+	WDR();
+	gain7 = EEPROMread(67);
+	WDR();
+	gain8 = EEPROMread(68);
+	WDR();
+	volume = EEPROMread(69);
+	WDR();
+	
+	ch1_mute = EEPROMread(70);
+	WDR();
+	ch2_mute = EEPROMread(71);
+	WDR();
+	ch3_mute = EEPROMread(72);
+	WDR();
+	ch4_mute = EEPROMread(73);
+	WDR();
+	ch5_mute = EEPROMread(74);
+	WDR();
+	ch6_mute = EEPROMread(75);
+	WDR();
+	ch7_mute = EEPROMread(76);
+	WDR();
+	ch8_mute = EEPROMread(77);
+	WDR();
+	master_mute = EEPROMread(78);
+	WDR();
+	
+	LEDS_OFF();
+	PB_LED4_ON;
+	}
+}
+/*************************************************************/
+void LED_CHECK(void)
+{
+ if ((gain1 != pgain1) || (gain2 != pgain2) || (gain3 != pgain3) || (gain4 != pgain4) || (gain5 != pgain5) || (gain6 != pgain6) || (gain7 != pgain7) || (gain8 != pgain8) || (volume != pvolume) || (ch1_mute != pgain1_monitor) || (ch2_mute != pgain2_monitor) || (ch3_mute != pgain3_monitor) || (ch4_mute != pgain4_monitor) || (ch5_mute != pgain5_monitor) || (ch6_mute != pgain6_monitor) || (ch7_mute != pgain7_monitor) || (ch8_mute != pgain8_monitor) || (master_mute != pvolume_monitor) || (mode_select != pmode_select)){
+ 	LEDS_OFF();
+	if (preset != NO0){
+	   preset = NO0;
+	   preset_take = 2;
+	   }
+	}
+
+ if (mode_select == MODE1){
+	   PB_LED4_OFF;
+	   PB_LED3_ON;
+	   }
+ else{
+	   PB_LED4_ON;
+	   PB_LED3_OFF;
+	   }
+
+}
+/***************************************************************/
+void UART0_com_check(void)
+{
+ if (start_timer){ 
+ 	if (com_counter0 != COMMUNICATION_COUNTER)
+	   com_counter0++;
+	else{
+	   com_counter0 = 0;	   //start the com counter
+	   start_timer = NO;
+	   
+	   uart_rx_data0 = DOLLAR;
+	   uart_new_data_sorted0++;
+  	   if (uart_rx_index0 == UART_RECEIVE_BUFFER){
+ 	   	  uart_rx_index0 = 0;
+	   	  uart_rx_buffer0[uart_rx_index0] = uart_rx_data0;
+	   	  }
+ 	   else{
+ 	   		uart_rx_index0++;
+	   		uart_rx_buffer0[uart_rx_index0] = uart_rx_data0;
+	   		}
+	   }
+	}
+ else
+ 	 com_counter0 = 0;
+	 
+} 
+/*************************************************************
+   PRESET PUSHBUTTONS ROUTINES
+*************************************************************/
+void PROCESS_PUSHBUTTONS(void)
+{
+ pushbuttons = READ_SWITCHES(PINB);
+ TRANSLATE_SWITCHES(pushbuttons);
+ DEBOUNCE_PUSHBUTTONS();
+}
+/*************************************************************/
+unsigned char READ_SWITCHES(unsigned char data)
+{
+ unsigned char i;
+ 
+ i = INVERT_DATA(data);				   //invert data
+ 
+ return i;
+} 
+/**************************************************************/
+void TRANSLATE_SWITCHES(unsigned char data)
+{
+	//if (pb_release == NO && pb == NO){	   // if pb has been released and pb acknowledged than allow for new push
+  if ((data & PUSHBUTTON_MASK) != 0){
+	if ((pb_release == NO) && (pb == NO)){
+		   pb = YES;	   	  // pb is pressed
+		   pb_temp = (data & PRESET_MASK);
+		   mode_temp = (data & MODE_MASK);
+		   input_refresh = YES;
+		   switch_preset = YES;	 			  // RECALL switch is pressed
+		   }
+	
+	// press and hold the select button to change preset settings
+	else if ((data & PRESET_MASK) == pb_temp){
+		 if (preset_counter < PRESET_DEBOUNCE)
+	   	 	preset_counter++;
+		 else{
+			if (switch_preset == YES){
+			   switch_preset = NO;
+			   read_information = YES;
+			   send_information = NO;
+			   }
+	        }
+	     }
+	 }
+	 
+		
+   else{
+	 if (pb == YES){
+		pb_release = YES;
+		preset_counter = 0;
+		if ((switch_preset == YES) && (read_information == NO)){
+		   switch_preset = NO;
+		   send_information = YES;
+		   }
+		}
+	}
+}	
+/**************************************************************/
+void DEBOUNCE_PUSHBUTTONS(void)
+{
+ if (pb_release == YES){
+ 	if (pb_counter < PUSHBUTTON_DEBOUNCE)
+	   ++pb_counter;
+	else{
+		pb_counter = 0;
+		pb_release = NO;
+		pb = NO;
+		}
+	}
+}
+/**************************************************************/
+void TRANSLATE_PUSHBUTTONS(void)
+{
+ if (input_refresh == YES){
+ 	input_refresh = NO;
+	//mode_temp = (INVERT_DATA(mode_temp)) & MODE_MASK;
+	if ((MODE4_PB) != 0){
+	   mode_select = MODE4;
+	   PB_LED4_ON;
+	   PB_LED3_OFF;
+	   mode_take = 2;
+	   }
+	else if ((MODE1_PB) != 0){
+	   mode_select = MODE1;
+	   PB_LED4_OFF;
+	   PB_LED3_ON;
+	   mode_take = 2;
+	   }
+	
+	mode_temp = 0;
+	}
+
+ else if (send_information == YES){
+ 	send_information = NO;
+	receptions = RX_CONSTANT;
+	
+	UART0_disable();
+	
+	if ((PRESET_PB1) != 0){
+	   RECALL_PRESET1();
+	   preset = NO1;
+	   //preset_temp = NO1;
+	   }
+	else if ((PRESET_PB2) != 0){
+	   RECALL_PRESET2();
+	   preset = NO2;
+	   //preset_temp = NO2;
+	   }
+/*	else if ((PRESET_PB3) != 0){
+	   RECALL_PRESET3();
+	   preset = NO3;
+	   //preset_temp = NO3;
+	   }
+	else if ((PRESET_PB4) != 0){
+	   RECALL_PRESET4();
+	   preset = NO4;
+	   //preset_temp = NO4;
+	   }
+	
+*/	
+	encoder_action1 = GAIN_CONTROL_1(encoder_action1);
+	encoder_action2 = GAIN_CONTROL_2(encoder_action2);
+	encoder_action3 = GAIN_CONTROL_3(encoder_action3);
+	encoder_action4 = GAIN_CONTROL_4(encoder_action4);
+	encoder_action5 = GAIN_CONTROL_5(encoder_action5);
+	encoder_action6 = GAIN_CONTROL_6(encoder_action6);
+	encoder_action7 = GAIN_CONTROL_7(encoder_action7);
+	encoder_action8 = GAIN_CONTROL_8(encoder_action8);
+	encoder_action9 = MASTER_VOLUME(encoder_action9);
+	
+	preset_press = YES;
+	//preset_take = 2;
+	
+	UART0_enable();
+	
+	pgain1 = gain1;
+	pgain2 = gain2;
+	pgain3 = gain3;
+	pgain4 = gain4;
+	pgain5 = gain5;
+	pgain6 = gain6;
+	pgain7 = gain7;
+	pgain8 = gain8;
+	pvolume = volume;
+	
+	pgain1_monitor = ch1_mute;
+	pgain2_monitor = ch2_mute;
+	pgain3_monitor = ch3_mute;
+	pgain4_monitor = ch4_mute;
+	pgain5_monitor = ch5_mute;
+	pgain6_monitor = ch6_mute;
+	pgain7_monitor = ch7_mute;
+	pgain8_monitor = ch8_mute;
+	pvolume_monitor = master_mute;
+	
+	pmode_select = mode_select;
+	
+	pb_temp = 0;
+	
+	}
+  else if (read_information == YES){
+  	read_information = NO;
+	receptions = 0;
+	
+    UART0_disable();
+				
+	if ((PRESET_PB1) != 0){
+	   SAVE_PRESET1();
+	   preset = NO1;
+	   }
+	else if ((PRESET_PB2) != 0){
+	   SAVE_PRESET2();
+	   preset = NO2;
+	   }
+/*	else if ((PRESET_PB3) != 0){
+	   SAVE_PRESET3();
+	   preset = NO3;
+	   }
+	else if ((PRESET_PB4) != 0){
+	   SAVE_PRESET4();
+	   preset = NO4;
+	   }
+*/	
+	else if (preset0 == NO1){
+	   SAVE_PRESET1();
+	   preset = NO1;
+	   }
+	else if (preset0 == NO2){
+	   SAVE_PRESET2();
+	   preset = NO2;
+	   }
+/*	else if (preset0 == NO3){
+	   SAVE_PRESET3();
+	   preset = NO3;
+	   }
+	else if (preset0 == NO4){
+	   SAVE_PRESET4();
+	   preset = NO4;
+	   }
+*/	        
+
+    preset_press = YES;
+	
+	UART0_enable();
+			
+	pgain1 = gain1;
+	pgain2 = gain2;
+	pgain3 = gain3;
+	pgain4 = gain4;
+	pgain5 = gain5;
+	pgain6 = gain6;
+	pgain7 = gain7;
+	pgain8 = gain8;
+	pvolume = volume;
+	
+	pgain1_monitor = ch1_mute;
+	pgain2_monitor = ch2_mute;
+	pgain3_monitor = ch3_mute;
+	pgain4_monitor = ch4_mute;
+	pgain5_monitor = ch5_mute;
+	pgain6_monitor = ch6_mute;
+	pgain7_monitor = ch7_mute;
+	pgain8_monitor = ch8_mute;
+	pvolume_monitor = master_mute;
+	
+	pmode_select = mode_select;
+	
+	pb_temp = 0;
+	
+	}
+}
+/**************************************************************/
+unsigned char INVERT_DATA(unsigned char data)
+{
+ unsigned char i;
+ 
+ i = data ^ 0xFF;				   //invert data
+
+ return i;
+}  
+
+/*************************************************************/
+/********************* THE MAIN PROGRAM **********************/
+/*************************************************************/
+void main()
+{
+	 initialization();
+	 ALTERA_RESET(1000);
+ 	 	 
+	 //RECALL_MODE_FROM_EEPROM();
+	 //RECALL_ASSIGN_FROM_EEPROM();
+
+	 DATA_initialization();
+	 //RECALL_MIX_FROM_EEPROM();
+
+	 while(1)
+	 		{		  //this is the program
+
+		  	WDR();				   			 		//this prevents a timeout
+			
+			// FRONT PANEL SHAFT ENCODERS PUSHBUTTONS
+				
+			SWITCH_ENCODER1();	  			 		// translates the shaft encoder switch #1
+			SWITCH_ENCODER2();				 		// translates the shaft encoder switch #2
+			SWITCH_ENCODER3();	  			 		// translates the shaft encoder switch #3
+			SWITCH_ENCODER4();				 		// translates the shaft encoder switch #4
+			SWITCH_ENCODER5();	  			 		// translates the shaft encoder switch #5
+			SWITCH_ENCODER6();				 		// translates the shaft encoder switch #6
+			SWITCH_ENCODER7();	  			 		// translates the shaft encoder switch #7
+			SWITCH_ENCODER8();				 		// translates the shaft encoder switch #8
+			SWITCH_ENCODER9();				 		// translates the shaft encoder switch #9
+			
+			WDR();
+			
+			// FRONT PANEL SHAFT ENCODERS
+			
+			SHAFT_ENCODER1();				 		// translates the shaft encoder #1
+			SHAFT_ENCODER2();				 		// translates the shaft encoder #2
+			SHAFT_ENCODER3();				 		// translates the shaft encoder #3
+			SHAFT_ENCODER4();				 		// translates the shaft encoder #4
+			SHAFT_ENCODER5();				 		// translates the shaft encoder #5
+			SHAFT_ENCODER6();				 		// translates the shaft encoder #6
+			SHAFT_ENCODER7();				 		// translates the shaft encoder #7
+			SHAFT_ENCODER8();				 		// translates the shaft encoder #8
+			SHAFT_ENCODER9();				 		// translates the shaft encoder #9
+			
+			WDR();				   			 		//this prevents a timeout
+			
+			// FRONT PANEL PUSH BUTTONS
+			
+			PROCESS_PUSHBUTTONS();			 		// translates the front panel pushbuttons
+			TRANSLATE_PUSHBUTTONS();				//this routine translates the pushbutton information
+			
+			WDR();
+			
+			// UART0 COMMUNICATIONS
+			
+			UART0_setup();		   					//this routine updates what is to be transmitted to MOTHERBOARD
+			UART0_transmit_counter();				//this routine co-ordinates transmitting data
+			UART0_translate(uart_rx_buffer0);		// translate data from main board and return that data is valid and allow for tranmission to occur
+			UART0_com_check();
+
+			WDR();
+			
+			// VOLUME CHANGES
+			
+			encoder_action1 = GAIN_CONTROL_1(encoder_action1);
+			encoder_action2 = GAIN_CONTROL_2(encoder_action2);
+			encoder_action3 = GAIN_CONTROL_3(encoder_action3);
+			encoder_action4 = GAIN_CONTROL_4(encoder_action4);
+			encoder_action5 = GAIN_CONTROL_5(encoder_action5);
+			encoder_action6 = GAIN_CONTROL_6(encoder_action6);
+			encoder_action7 = GAIN_CONTROL_7(encoder_action7);
+			encoder_action8 = GAIN_CONTROL_8(encoder_action8);
+			encoder_action9 = MASTER_VOLUME(encoder_action9);
+			
+			LED_CHECK();
+			}
+}	

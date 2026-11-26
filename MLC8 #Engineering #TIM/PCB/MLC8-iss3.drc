@@ -1,0 +1,159 @@
+H:\MLC\PCB\MLC8-iss3.drc:
+
+
+Design Clearances (in mils):
+-------------------------------
+Silk Screen Clearance:  12.0mil
+Hole-Hole Clearance:    13.0mil
+Board Edge Clearance:   Not Defined
+
+
+Layer Clearances (in mils):
+-------------------------------
+
+Layer Name          Pad-Pad  Pad-Line Line-Line   Pad-Via  Via-Line   Via-Via
+
+Top                     7.0       7.0       7.0       7.0       7.0       8.0
+GND                     7.0       7.0       7.0       7.0       7.0       8.0
+PWR                     7.0       7.0       7.0       7.0       7.0       8.0
+Bottom                  7.0       7.0       7.0       7.0       7.0       8.0
+
+
+Net Class Clearances (in mils):
+-------------------------------
+Net Class Name      Pad-Pad  Pad-Line Line-Line   Pad-Via  Via-Line   Via-Via
+
+
+
+Net Clearances (In mils):
+-------------------------
+Net Name            Pad-Pad  Pad-Line Line-Line   Pad-Via  Via-Line   Via-Via
+
+
+Net Class To Net Class Clearances (in mils):
+--------------------------------------------
+Net Class Names     Pad-Pad  Pad-Line Line-Line   Pad-Via  Via-Line   Via-Via
+
+
+
+Area Checked:
+-------------
+
+DRC Extents:            Entire Workspace
+
+
+DRC Report Options:
+-------------------
+
+Net List Compare:       On
+Clearance Violations:   On
+Text Violations:        Off
+Net List Violations:    On
+Unrouted Nets:          On
+Unconnected Pins:       Off
+Net Length Violations:  Off
+Silk Violations:        Off
+Copper Pour Violations: On
+Plane Violations:       On
+Component Violations:   Off
+Drill Violations:       On
+Test Point Violations:  Off
+
+DRC Errors:
+-----------
+
+
+NETLIST COMPARE:
+
+Netlist filename: H:\MLC\PCB\MLC8-iss3.net
+Warning: line 1192
+   * Component P101 value mismatch between board (PAN500) and netlist file ()
+Warning: line 1208
+   * Component P100 value mismatch between board (PAN500) and netlist file ()
+Warning: line 1240
+   * Component P102 value mismatch between board (PAN500) and netlist file ()
+Warning: line 4008
+   * Component P10 value mismatch between board (PAN500) and netlist file ()
+Error: Component 6 found on the board but not in the netlist.
+Error: Component F1 found on the board but not in the netlist.
+Error: Component F2 found on the board but not in the netlist.
+Error: Component F3 found on the board but not in the netlist.
+Error: Component F4 found on the board but not in the netlist.
+Error: Component F5 found on the board but not in the netlist.
+Error: Component F7 found on the board but not in the netlist.
+Error: Component F8 found on the board but not in the netlist.
+
+4 warning(s) detected.
+8 error(s) detected.
+
+NETLIST VIOLATIONS:
+
+
+0 warning(s) detected.
+0 error(s) detected.
+
+CLEARANCE VIOLATIONS:
+
+
+0 warning(s) detected.
+0 error(s) detected.
+
+UNROUTED NETS:
+
+
+0 warning(s) detected.
+0 error(s) detected.
+
+COPPER POUR VIOLATIONS:
+
+
+0 warning(s) detected.
+0 error(s) detected.
+
+PLANE VIOLATIONS:
+
+
+0 warning(s) detected.
+0 error(s) detected.
+
+DRILL VIOLATIONS:
+
+
+0 warning(s) detected.
+0 error(s) detected.
+
+DRC Summary:
+------------
+
+Netlist Compare:
+	Errors:   8
+	Warnings: 4
+Netlist:
+	Errors:         0
+	Warnings:       0
+	Ignored Errors: 0
+Clearance:
+	Errors:         0
+	Warnings:       0
+	Ignored Errors: 0
+Unrouted Nets:
+	Errors:         0
+	Warnings:       0
+	Ignored Errors: 0
+Copper Pour:
+	Errors:         0
+	Warnings:       0
+	Ignored Errors: 0
+Plane:
+	Errors:         0
+	Warnings:       0
+	Ignored Errors: 0
+Drilling:
+	Errors:         0
+	Warnings:       0
+	Ignored Errors: 0
+
+----------------------------------------------------------------------
+
+21-Jan-08  08:35                                            Page    1
+

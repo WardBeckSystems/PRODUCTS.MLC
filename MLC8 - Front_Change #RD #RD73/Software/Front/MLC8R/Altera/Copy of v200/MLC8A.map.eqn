@@ -1,0 +1,739 @@
+-- Copyright (C) 1991-2005 Altera Corporation
+-- Your use of Altera Corporation's design tools, logic functions 
+-- and other software and tools, and its AMPP partner logic 
+-- functions, and any output files any of the foregoing 
+-- (including device programming or simulation files), and any 
+-- associated documentation or information are expressly subject 
+-- to the terms and conditions of the Altera Program License 
+-- Subscription Agreement, Altera MegaCore Function License 
+-- Agreement, or other applicable license agreement, including, 
+-- without limitation, that your use is for the sole purpose of 
+-- programming logic devices manufactured by Altera and sold by 
+-- Altera or its authorized distributors.  Please refer to the 
+-- applicable agreement for further details.
+--C1_latch_counter[9] is pwm_demod:inst7|latch_counter[9]
+C1_latch_counter[9] = DFFEAS(C1L30, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[10] is pwm_demod:inst7|latch_counter[10]
+C1_latch_counter[10] = DFFEAS(C1L33, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[5] is pwm_demod:inst7|latch_counter[5]
+C1_latch_counter[5] = DFFEAS(C1L18, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[7] is pwm_demod:inst7|latch_counter[7]
+C1_latch_counter[7] = DFFEAS(C1L24, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[8] is pwm_demod:inst7|latch_counter[8]
+C1_latch_counter[8] = DFFEAS(C1L27, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[4] is pwm_demod:inst7|latch_counter[4]
+C1_latch_counter[4] = DFFEAS(C1L15, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[0] is pwm_demod:inst7|latch_counter[0]
+C1_latch_counter[0] = DFFEAS(C1L3, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[1] is pwm_demod:inst7|latch_counter[1]
+C1_latch_counter[1] = DFFEAS(C1L6, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[2] is pwm_demod:inst7|latch_counter[2]
+C1_latch_counter[2] = DFFEAS(C1L9, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[3] is pwm_demod:inst7|latch_counter[3]
+C1_latch_counter[3] = DFFEAS(C1L12, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1L42 is pwm_demod:inst7|process0~359
+C1L42 = C1_latch_counter[0] & C1_latch_counter[1] & C1_latch_counter[2] & C1_latch_counter[3];
+
+
+--C1L43 is pwm_demod:inst7|process0~360
+C1L43 = C1_latch_counter[7] # C1_latch_counter[8] # C1_latch_counter[4] & C1L42;
+
+
+--C1L44 is pwm_demod:inst7|process0~361
+C1L44 = !C1_latch_counter[9] & !C1_latch_counter[10] & (C1_latch_counter[5] # C1L43);
+
+
+--C1_latch_counter[11] is pwm_demod:inst7|latch_counter[11]
+C1_latch_counter[11] = DFFEAS(C1L36, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1L45 is pwm_demod:inst7|process0~362
+C1L45 = C1_latch_counter[0] # C1_latch_counter[1] # C1_latch_counter[2] # C1_latch_counter[5];
+
+
+--C1L46 is pwm_demod:inst7|process0~363
+C1L46 = C1_latch_counter[7] & (C1_latch_counter[4] # C1_latch_counter[3] # C1L45);
+
+
+--C1L47 is pwm_demod:inst7|process0~364
+C1L47 = !C1_latch_counter[10] & !C1_latch_counter[11] & (!C1L46 # !C1_latch_counter[8]);
+
+
+--C1_latch_counter[12] is pwm_demod:inst7|latch_counter[12]
+C1_latch_counter[12] = DFFEAS(C1L39, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[6] is pwm_demod:inst7|latch_counter[6]
+C1_latch_counter[6] = DFFEAS(C1L21, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1L48 is pwm_demod:inst7|process0~365
+C1L48 = C1_latch_counter[10] & C1_latch_counter[11] # !C1_latch_counter[10] & (C1_latch_counter[6] & C1_latch_counter[11] # !C1_latch_counter[6] & (C1_latch_counter[9]));
+
+
+--C1L49 is pwm_demod:inst7|process0~366
+C1L49 = C1L44 # C1L47 # C1_latch_counter[12] # C1L48;
+
+
+--C1_sample_clk_enable is pwm_demod:inst7|sample_clk_enable
+C1_sample_clk_enable = DFFEAS(VCC, C1_sample_clk_edge, !A1L42,  ,  ,  ,  ,  ,  );
+
+
+--C1L41 is pwm_demod:inst7|output_strobe~22
+C1L41 = C1_latch_counter[9] # C1_latch_counter[11] # C1_latch_counter[12] # !C1_latch_counter[10];
+
+
+--B1_counter[0] is blanking_pulse:inst6|counter[0]
+B1_counter[0] = DFFEAS(B1L3, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--B1_counter[1] is blanking_pulse:inst6|counter[1]
+B1_counter[1] = DFFEAS(B1L6, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--B1_counter[2] is blanking_pulse:inst6|counter[2]
+B1_counter[2] = DFFEAS(B1L9, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--B1_counter[3] is blanking_pulse:inst6|counter[3]
+B1_counter[3] = DFFEAS(B1L12, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--A1L35 is rtl~162
+A1L35 = !B1_counter[0] & !B1_counter[1] & !B1_counter[2] & !B1_counter[3];
+
+
+--B1_counter[7] is blanking_pulse:inst6|counter[7]
+B1_counter[7] = DFFEAS(B1L24, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--B1_counter[4] is blanking_pulse:inst6|counter[4]
+B1_counter[4] = DFFEAS(B1L15, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--B1_counter[5] is blanking_pulse:inst6|counter[5]
+B1_counter[5] = DFFEAS(B1L18, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--B1_counter[6] is blanking_pulse:inst6|counter[6]
+B1_counter[6] = DFFEAS(B1L21, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--A1L36 is rtl~163
+A1L36 = B1_counter[7] & !B1_counter[4] & !B1_counter[5] & !B1_counter[6];
+
+
+--B1_counter[8] is blanking_pulse:inst6|counter[8]
+B1_counter[8] = DFFEAS(B1L27, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--B1_counter[9] is blanking_pulse:inst6|counter[9]
+B1_counter[9] = DFFEAS(B1L30, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--B1_counter[10] is blanking_pulse:inst6|counter[10]
+B1_counter[10] = DFFEAS(B1L33, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--B1_counter[11] is blanking_pulse:inst6|counter[11]
+B1_counter[11] = DFFEAS(B1L36, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--A1L37 is rtl~164
+A1L37 = !B1_counter[8] & !B1_counter[9] & !B1_counter[10] & !B1_counter[11];
+
+
+--A1L38 is rtl~165
+A1L38 = !A1L37 # !A1L36 # !A1L35;
+
+
+--C1L3 is pwm_demod:inst7|latch_counter[0]~231
+C1L3 = C1_latch_counter[0] $ VCC;
+
+--C1L4 is pwm_demod:inst7|latch_counter[0]~232
+C1L4 = CARRY(C1_latch_counter[0]);
+
+
+--C1L6 is pwm_demod:inst7|latch_counter[1]~233
+C1L6 = C1_latch_counter[1] & !C1L4 # !C1_latch_counter[1] & (C1L4 # GND);
+
+--C1L7 is pwm_demod:inst7|latch_counter[1]~234
+C1L7 = CARRY(!C1L4 # !C1_latch_counter[1]);
+
+
+--C1L9 is pwm_demod:inst7|latch_counter[2]~235
+C1L9 = C1_latch_counter[2] & (C1L7 $ GND) # !C1_latch_counter[2] & !C1L7 & VCC;
+
+--C1L10 is pwm_demod:inst7|latch_counter[2]~236
+C1L10 = CARRY(C1_latch_counter[2] & !C1L7);
+
+
+--C1L12 is pwm_demod:inst7|latch_counter[3]~237
+C1L12 = C1_latch_counter[3] & !C1L10 # !C1_latch_counter[3] & (C1L10 # GND);
+
+--C1L13 is pwm_demod:inst7|latch_counter[3]~238
+C1L13 = CARRY(!C1L10 # !C1_latch_counter[3]);
+
+
+--C1L15 is pwm_demod:inst7|latch_counter[4]~239
+C1L15 = C1_latch_counter[4] & (C1L13 $ GND) # !C1_latch_counter[4] & !C1L13 & VCC;
+
+--C1L16 is pwm_demod:inst7|latch_counter[4]~240
+C1L16 = CARRY(C1_latch_counter[4] & !C1L13);
+
+
+--C1L18 is pwm_demod:inst7|latch_counter[5]~241
+C1L18 = C1_latch_counter[5] & !C1L16 # !C1_latch_counter[5] & (C1L16 # GND);
+
+--C1L19 is pwm_demod:inst7|latch_counter[5]~242
+C1L19 = CARRY(!C1L16 # !C1_latch_counter[5]);
+
+
+--C1L21 is pwm_demod:inst7|latch_counter[6]~243
+C1L21 = C1_latch_counter[6] & (C1L19 $ GND) # !C1_latch_counter[6] & !C1L19 & VCC;
+
+--C1L22 is pwm_demod:inst7|latch_counter[6]~244
+C1L22 = CARRY(C1_latch_counter[6] & !C1L19);
+
+
+--C1L24 is pwm_demod:inst7|latch_counter[7]~245
+C1L24 = C1_latch_counter[7] & !C1L22 # !C1_latch_counter[7] & (C1L22 # GND);
+
+--C1L25 is pwm_demod:inst7|latch_counter[7]~246
+C1L25 = CARRY(!C1L22 # !C1_latch_counter[7]);
+
+
+--C1L27 is pwm_demod:inst7|latch_counter[8]~247
+C1L27 = C1_latch_counter[8] & (C1L25 $ GND) # !C1_latch_counter[8] & !C1L25 & VCC;
+
+--C1L28 is pwm_demod:inst7|latch_counter[8]~248
+C1L28 = CARRY(C1_latch_counter[8] & !C1L25);
+
+
+--C1L30 is pwm_demod:inst7|latch_counter[9]~249
+C1L30 = C1_latch_counter[9] & !C1L28 # !C1_latch_counter[9] & (C1L28 # GND);
+
+--C1L31 is pwm_demod:inst7|latch_counter[9]~250
+C1L31 = CARRY(!C1L28 # !C1_latch_counter[9]);
+
+
+--C1L33 is pwm_demod:inst7|latch_counter[10]~251
+C1L33 = C1_latch_counter[10] & (C1L31 $ GND) # !C1_latch_counter[10] & !C1L31 & VCC;
+
+--C1L34 is pwm_demod:inst7|latch_counter[10]~252
+C1L34 = CARRY(C1_latch_counter[10] & !C1L31);
+
+
+--C1L36 is pwm_demod:inst7|latch_counter[11]~253
+C1L36 = C1_latch_counter[11] & !C1L34 # !C1_latch_counter[11] & (C1L34 # GND);
+
+--C1L37 is pwm_demod:inst7|latch_counter[11]~254
+C1L37 = CARRY(!C1L34 # !C1_latch_counter[11]);
+
+
+--C1L39 is pwm_demod:inst7|latch_counter[12]~255
+C1L39 = C1_latch_counter[12] $ !C1L37;
+
+
+--C1_sample_clk_edge is pwm_demod:inst7|sample_clk_edge
+C1_sample_clk_edge = DFFEAS(data_in1, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_sample_clk_counter[0] is pwm_demod:inst7|sample_clk_counter[0]
+C1_sample_clk_counter[0] = DFFEAS(C1L52, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[1] is pwm_demod:inst7|sample_clk_counter[1]
+C1_sample_clk_counter[1] = DFFEAS(C1L55, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[2] is pwm_demod:inst7|sample_clk_counter[2]
+C1_sample_clk_counter[2] = DFFEAS(C1L58, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[3] is pwm_demod:inst7|sample_clk_counter[3]
+C1_sample_clk_counter[3] = DFFEAS(C1L61, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--A1L39 is rtl~166
+A1L39 = C1_sample_clk_counter[0] & C1_sample_clk_counter[1] & C1_sample_clk_counter[2] & !C1_sample_clk_counter[3];
+
+
+--C1_sample_clk_counter[4] is pwm_demod:inst7|sample_clk_counter[4]
+C1_sample_clk_counter[4] = DFFEAS(C1L64, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[5] is pwm_demod:inst7|sample_clk_counter[5]
+C1_sample_clk_counter[5] = DFFEAS(C1L67, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[6] is pwm_demod:inst7|sample_clk_counter[6]
+C1_sample_clk_counter[6] = DFFEAS(C1L70, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[7] is pwm_demod:inst7|sample_clk_counter[7]
+C1_sample_clk_counter[7] = DFFEAS(C1L73, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--A1L40 is rtl~167
+A1L40 = !C1_sample_clk_counter[4] & !C1_sample_clk_counter[5] & !C1_sample_clk_counter[6] & !C1_sample_clk_counter[7];
+
+
+--C1_sample_clk_counter[8] is pwm_demod:inst7|sample_clk_counter[8]
+C1_sample_clk_counter[8] = DFFEAS(C1L76, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[9] is pwm_demod:inst7|sample_clk_counter[9]
+C1_sample_clk_counter[9] = DFFEAS(C1L79, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[10] is pwm_demod:inst7|sample_clk_counter[10]
+C1_sample_clk_counter[10] = DFFEAS(C1L82, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[11] is pwm_demod:inst7|sample_clk_counter[11]
+C1_sample_clk_counter[11] = DFFEAS(C1L85, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--A1L41 is rtl~168
+A1L41 = C1_sample_clk_counter[8] & !C1_sample_clk_counter[9] & !C1_sample_clk_counter[10] & !C1_sample_clk_counter[11];
+
+
+--A1L42 is rtl~169
+A1L42 = A1L39 & A1L40 & A1L41;
+
+
+--B1L3 is blanking_pulse:inst6|counter[0]~132
+B1L3 = B1_counter[0] $ VCC;
+
+--B1L4 is blanking_pulse:inst6|counter[0]~133
+B1L4 = CARRY(B1_counter[0]);
+
+
+--B1L6 is blanking_pulse:inst6|counter[1]~134
+B1L6 = B1_counter[1] & B1L4 & VCC # !B1_counter[1] & !B1L4;
+
+--B1L7 is blanking_pulse:inst6|counter[1]~135
+B1L7 = CARRY(!B1_counter[1] & !B1L4);
+
+
+--B1L9 is blanking_pulse:inst6|counter[2]~136
+B1L9 = B1_counter[2] & (GND # !B1L7) # !B1_counter[2] & (B1L7 $ GND);
+
+--B1L10 is blanking_pulse:inst6|counter[2]~137
+B1L10 = CARRY(B1_counter[2] # !B1L7);
+
+
+--B1L12 is blanking_pulse:inst6|counter[3]~138
+B1L12 = B1_counter[3] & B1L10 & VCC # !B1_counter[3] & !B1L10;
+
+--B1L13 is blanking_pulse:inst6|counter[3]~139
+B1L13 = CARRY(!B1_counter[3] & !B1L10);
+
+
+--B1L15 is blanking_pulse:inst6|counter[4]~140
+B1L15 = B1_counter[4] & (GND # !B1L13) # !B1_counter[4] & (B1L13 $ GND);
+
+--B1L16 is blanking_pulse:inst6|counter[4]~141
+B1L16 = CARRY(B1_counter[4] # !B1L13);
+
+
+--B1L18 is blanking_pulse:inst6|counter[5]~142
+B1L18 = B1_counter[5] & B1L16 & VCC # !B1_counter[5] & !B1L16;
+
+--B1L19 is blanking_pulse:inst6|counter[5]~143
+B1L19 = CARRY(!B1_counter[5] & !B1L16);
+
+
+--B1L21 is blanking_pulse:inst6|counter[6]~144
+B1L21 = B1_counter[6] & (GND # !B1L19) # !B1_counter[6] & (B1L19 $ GND);
+
+--B1L22 is blanking_pulse:inst6|counter[6]~145
+B1L22 = CARRY(B1_counter[6] # !B1L19);
+
+
+--B1L24 is blanking_pulse:inst6|counter[7]~146
+B1L24 = B1_counter[7] & (B1L22 $ GND) # !B1_counter[7] & !B1L22 & VCC;
+
+--B1L25 is blanking_pulse:inst6|counter[7]~147
+B1L25 = CARRY(B1_counter[7] & !B1L22);
+
+
+--B1L27 is blanking_pulse:inst6|counter[8]~148
+B1L27 = B1_counter[8] & (GND # !B1L25) # !B1_counter[8] & (B1L25 $ GND);
+
+--B1L28 is blanking_pulse:inst6|counter[8]~149
+B1L28 = CARRY(B1_counter[8] # !B1L25);
+
+
+--B1L30 is blanking_pulse:inst6|counter[9]~150
+B1L30 = B1_counter[9] & B1L28 & VCC # !B1_counter[9] & !B1L28;
+
+--B1L31 is blanking_pulse:inst6|counter[9]~151
+B1L31 = CARRY(!B1_counter[9] & !B1L28);
+
+
+--B1L33 is blanking_pulse:inst6|counter[10]~152
+B1L33 = B1_counter[10] & (GND # !B1L31) # !B1_counter[10] & (B1L31 $ GND);
+
+--B1L34 is blanking_pulse:inst6|counter[10]~153
+B1L34 = CARRY(B1_counter[10] # !B1L31);
+
+
+--B1L36 is blanking_pulse:inst6|counter[11]~154
+B1L36 = B1_counter[11] $ !B1L34;
+
+
+--C1L52 is pwm_demod:inst7|sample_clk_counter[0]~146
+C1L52 = C1_sample_clk_counter[0] $ VCC;
+
+--C1L53 is pwm_demod:inst7|sample_clk_counter[0]~147
+C1L53 = CARRY(C1_sample_clk_counter[0]);
+
+
+--C1L55 is pwm_demod:inst7|sample_clk_counter[1]~148
+C1L55 = C1_sample_clk_counter[1] & !C1L53 # !C1_sample_clk_counter[1] & (C1L53 # GND);
+
+--C1L56 is pwm_demod:inst7|sample_clk_counter[1]~149
+C1L56 = CARRY(!C1L53 # !C1_sample_clk_counter[1]);
+
+
+--C1L58 is pwm_demod:inst7|sample_clk_counter[2]~150
+C1L58 = C1_sample_clk_counter[2] & (C1L56 $ GND) # !C1_sample_clk_counter[2] & !C1L56 & VCC;
+
+--C1L59 is pwm_demod:inst7|sample_clk_counter[2]~151
+C1L59 = CARRY(C1_sample_clk_counter[2] & !C1L56);
+
+
+--C1L61 is pwm_demod:inst7|sample_clk_counter[3]~152
+C1L61 = C1_sample_clk_counter[3] & !C1L59 # !C1_sample_clk_counter[3] & (C1L59 # GND);
+
+--C1L62 is pwm_demod:inst7|sample_clk_counter[3]~153
+C1L62 = CARRY(!C1L59 # !C1_sample_clk_counter[3]);
+
+
+--C1L64 is pwm_demod:inst7|sample_clk_counter[4]~154
+C1L64 = C1_sample_clk_counter[4] & (C1L62 $ GND) # !C1_sample_clk_counter[4] & !C1L62 & VCC;
+
+--C1L65 is pwm_demod:inst7|sample_clk_counter[4]~155
+C1L65 = CARRY(C1_sample_clk_counter[4] & !C1L62);
+
+
+--C1L67 is pwm_demod:inst7|sample_clk_counter[5]~156
+C1L67 = C1_sample_clk_counter[5] & !C1L65 # !C1_sample_clk_counter[5] & (C1L65 # GND);
+
+--C1L68 is pwm_demod:inst7|sample_clk_counter[5]~157
+C1L68 = CARRY(!C1L65 # !C1_sample_clk_counter[5]);
+
+
+--C1L70 is pwm_demod:inst7|sample_clk_counter[6]~158
+C1L70 = C1_sample_clk_counter[6] & (C1L68 $ GND) # !C1_sample_clk_counter[6] & !C1L68 & VCC;
+
+--C1L71 is pwm_demod:inst7|sample_clk_counter[6]~159
+C1L71 = CARRY(C1_sample_clk_counter[6] & !C1L68);
+
+
+--C1L73 is pwm_demod:inst7|sample_clk_counter[7]~160
+C1L73 = C1_sample_clk_counter[7] & !C1L71 # !C1_sample_clk_counter[7] & (C1L71 # GND);
+
+--C1L74 is pwm_demod:inst7|sample_clk_counter[7]~161
+C1L74 = CARRY(!C1L71 # !C1_sample_clk_counter[7]);
+
+
+--C1L76 is pwm_demod:inst7|sample_clk_counter[8]~162
+C1L76 = C1_sample_clk_counter[8] & (C1L74 $ GND) # !C1_sample_clk_counter[8] & !C1L74 & VCC;
+
+--C1L77 is pwm_demod:inst7|sample_clk_counter[8]~163
+C1L77 = CARRY(C1_sample_clk_counter[8] & !C1L74);
+
+
+--C1L79 is pwm_demod:inst7|sample_clk_counter[9]~164
+C1L79 = C1_sample_clk_counter[9] & !C1L77 # !C1_sample_clk_counter[9] & (C1L77 # GND);
+
+--C1L80 is pwm_demod:inst7|sample_clk_counter[9]~165
+C1L80 = CARRY(!C1L77 # !C1_sample_clk_counter[9]);
+
+
+--C1L82 is pwm_demod:inst7|sample_clk_counter[10]~166
+C1L82 = C1_sample_clk_counter[10] & (C1L80 $ GND) # !C1_sample_clk_counter[10] & !C1L80 & VCC;
+
+--C1L83 is pwm_demod:inst7|sample_clk_counter[10]~167
+C1L83 = CARRY(C1_sample_clk_counter[10] & !C1L80);
+
+
+--C1L85 is pwm_demod:inst7|sample_clk_counter[11]~168
+C1L85 = C1_sample_clk_counter[11] $ C1L83;
+
+
+--data_in5 is data_in5
+--operation mode is input
+
+data_in5 = INPUT();
+
+
+--data_in6 is data_in6
+--operation mode is input
+
+data_in6 = INPUT();
+
+
+--data_in7 is data_in7
+--operation mode is input
+
+data_in7 = INPUT();
+
+
+--data_in8 is data_in8
+--operation mode is input
+
+data_in8 = INPUT();
+
+
+--data_in2 is data_in2
+--operation mode is input
+
+data_in2 = INPUT();
+
+
+--data_in3 is data_in3
+--operation mode is input
+
+data_in3 = INPUT();
+
+
+--data_in4 is data_in4
+--operation mode is input
+
+data_in4 = INPUT();
+
+
+--PB4_1 is PB4_1
+--operation mode is input
+
+PB4_1 = INPUT();
+
+
+--PB3_1 is PB3_1
+--operation mode is input
+
+PB3_1 = INPUT();
+
+
+--PB2_1 is PB2_1
+--operation mode is input
+
+PB2_1 = INPUT();
+
+
+--PB1_1 is PB1_1
+--operation mode is input
+
+PB1_1 = INPUT();
+
+
+--data_in1 is data_in1
+--operation mode is input
+
+data_in1 = INPUT();
+
+
+--clk is clk
+--operation mode is input
+
+clk = INPUT();
+
+
+--data is data
+--operation mode is input
+
+data = INPUT();
+
+
+--strb is strb
+--operation mode is input
+
+strb = INPUT();
+
+
+--osc_in is osc_in
+--operation mode is input
+
+osc_in = INPUT();
+
+
+--portb3 is portb3
+--operation mode is output
+
+portb3 = OUTPUT(GND);
+
+
+--porte3 is porte3
+--operation mode is output
+
+porte3 = OUTPUT(GND);
+
+
+--porte2 is porte2
+--operation mode is output
+
+porte2 = OUTPUT(GND);
+
+
+--portb7 is portb7
+--operation mode is output
+
+portb7 = OUTPUT(PB4_1);
+
+
+--portb6 is portb6
+--operation mode is output
+
+portb6 = OUTPUT(PB3_1);
+
+
+--portb5 is portb5
+--operation mode is output
+
+portb5 = OUTPUT(PB2_1);
+
+
+--portb4 is portb4
+--operation mode is output
+
+portb4 = OUTPUT(PB1_1);
+
+
+--mtr_oe_1 is mtr_oe_1
+--operation mode is output
+
+mtr_oe_1 = OUTPUT(C1L49);
+
+
+--mtr_clk_1 is mtr_clk_1
+--operation mode is output
+
+mtr_clk_1 = OUTPUT(C1_sample_clk_enable);
+
+
+--mtr_datain_1 is mtr_datain_1
+--operation mode is output
+
+mtr_datain_1 = OUTPUT(!data_in1);
+
+
+--mtr_le_1 is mtr_le_1
+--operation mode is output
+
+mtr_le_1 = OUTPUT(C1L41);
+
+
+--dia_clk_1 is dia_clk_1
+--operation mode is output
+
+dia_clk_1 = OUTPUT(!clk);
+
+
+--dia_datain_1 is dia_datain_1
+--operation mode is output
+
+dia_datain_1 = OUTPUT(!data);
+
+
+--dia_oe_1 is dia_oe_1
+--operation mode is output
+
+dia_oe_1 = OUTPUT(!A1L38);
+
+
+--dia_le_1 is dia_le_1
+--operation mode is output
+
+dia_le_1 = OUTPUT(!strb);
+
+
+--data_out1 is data_out1
+--operation mode is output
+
+data_out1 = OUTPUT(GND);
+
+
+--data_out2 is data_out2
+--operation mode is output
+
+data_out2 = OUTPUT(GND);
+
+
+--data_out3 is data_out3
+--operation mode is output
+
+data_out3 = OUTPUT(GND);
+
+
+--data_out4 is data_out4
+--operation mode is output
+
+data_out4 = OUTPUT(GND);
+
+
+--tp1 is tp1
+--operation mode is output
+
+tp1 = OUTPUT(clk);
+
+
+--tp2 is tp2
+--operation mode is output
+
+tp2 = OUTPUT(data);
+
+
+--tp3 is tp3
+--operation mode is output
+
+tp3 = OUTPUT(strb);
+
+
+--tp4 is tp4
+--operation mode is output
+
+tp4 = OUTPUT(A1L38);
+
+
+--tp5 is tp5
+--operation mode is output
+
+tp5 = OUTPUT(GND);
+
+
+--tp6 is tp6
+--operation mode is output
+
+tp6 = OUTPUT(GND);
+
+
+--tp7 is tp7
+--operation mode is output
+
+tp7 = OUTPUT(GND);
+
+

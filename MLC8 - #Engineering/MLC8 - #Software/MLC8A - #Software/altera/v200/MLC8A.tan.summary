@@ -1,0 +1,96 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tsu
+Slack          : N/A
+Required Time  : None
+Actual Time    : 0.511 ns
+From           : data_in7
+To             : pwn_top:inst9|shift_in_out64:inst1|shift_in[0]
+From Clock     : --
+To Clock       : data_in6
+Failed Paths   : 0
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 25.471 ns
+From           : pwn_top:inst9|pwm_mod:inst|sel
+To             : data_out1
+From Clock     : osc_in
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case tpd
+Slack          : N/A
+Required Time  : None
+Actual Time    : 10.118 ns
+From           : strb
+To             : dia_le_1
+From Clock     : --
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case th
+Slack          : N/A
+Required Time  : None
+Actual Time    : -0.263 ns
+From           : data_in7
+To             : pwn_top:inst9|shift_in_out64:inst1|shift_in[0]
+From Clock     : --
+To Clock       : data_in6
+Failed Paths   : 0
+
+Type           : Clock Setup: 'osc_in'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 57.86 MHz ( period = 17.282 ns )
+From           : pwn_top:inst9|pwm_mod:inst|sel
+To             : pwm_demod:inst11|sample_clk_edge
+From Clock     : osc_in
+To Clock       : osc_in
+Failed Paths   : 0
+
+Type           : Clock Setup: 'data_in6'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 291.29 MHz ( period = 3.433 ns )
+From           : pwn_top:inst9|shift_in_out64:inst1|shift_in[6]
+To             : pwn_top:inst9|shift_in_out64:inst1|shift_in[7]
+From Clock     : data_in6
+To Clock       : data_in6
+Failed Paths   : 0
+
+Type           : Clock Hold: 'osc_in'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : pwn_top:inst9|shift_in_out64:inst1|shift_out[39]~17009
+To             : pwn_top:inst9|shift_in_out64:inst1|shift_out[40]~17002
+From Clock     : osc_in
+To Clock       : osc_in
+Failed Paths   : 894
+
+Type           : Clock Hold: 'data_in6'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : pwn_top:inst9|shift_in_out64:inst1|shift_in[54]
+To             : pwn_top:inst9|shift_in_out64:inst1|data4[54]
+From Clock     : data_in6
+To Clock       : data_in6
+Failed Paths   : 252
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 1146
+
+--------------------------------------------------------------------------------------
+

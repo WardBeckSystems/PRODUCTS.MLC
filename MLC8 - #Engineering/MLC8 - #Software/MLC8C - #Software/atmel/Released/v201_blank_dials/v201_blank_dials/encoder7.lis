@@ -1,0 +1,633 @@
+                        .module encoder7.c
+                        .area data(ram, con, rel)
+ 0000           _encoder_state7::
+ 0000                   .blkb 1
+                        .area idata
+ 0000 00                .byte 0
+                        .area data(ram, con, rel)
+ 0001                   .dbfile H:\mlc\Software\MLC8A\atmel\v201_blank\encoder7.c
+ 0001                   .dbsym e encoder_state7 _encoder_state7 c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\mlc\Software\MLC8A\atmel\v201_blank\encoder7.c
+ 0000                   .dbfunc e READ_ENCODER7 _READ_ENCODER7 fc
+ 0000           ;              i -> R16
+                        .even
+ 0000           _READ_ENCODER7::
+ 0000                   .dbline -1
+ 0000                   .dbline 25
+ 0000           ; #include <iom128v.h>  //The ATMEGA128 header file supplied by ICC AVR
+ 0000           ; #include <macros.h>           //The Asm-to-C header file for common functions such as NOP, WDR etc.
+ 0000           ; #include <eeprom.h>           //The EEPROM read and write functions
+ 0000           ; 
+ 0000           ; #define SWITCH7_DEBOUNCE              255
+ 0000           ; #define ENCODER_COUNTER                   20
+ 0000           ; #define FINE_THRESHOLD                    10
+ 0000           ; #define ENCODER_MAX                       254
+ 0000           ; 
+ 0000           ; #define UP                                        1
+ 0000           ; #define DOWN                              2
+ 0000           ; 
+ 0000           ; unsigned int switch7;                         // these hold the status of the encoder switches
+ 0000           ; unsigned char encoder7_data;  // these hold the status of all encoder I/O
+ 0000           ; unsigned char shaft_encoder7;  // these hold the status of the encoder shaft
+ 0000           ; signed char encoder_action7; // these hold the appropriate action as a result of the shaft encoder
+ 0000           ; unsigned char encoder_state7 = 0; // these hold the state machine status of the shaft encoder
+ 0000           ; unsigned char release7, switch7_counter;
+ 0000           ; 
+ 0000           ; #define NO                                                    0
+ 0000           ; #define YES                                                   1
+ 0000           ; 
+ 0000           ; /*****************************************************************/
+ 0000           ; unsigned char READ_ENCODER7(void)
+ 0000           ; {
+ 0000                   .dbline 30
+ 0000           ;        unsigned char i;
+ 0000           ;        
+ 0000           ;        /* Read Portc pins */
+ 0000           ; 
+ 0000           ;        i = PINA;
+ 0000 09B3              in R16,0x19
+ 0002                   .dbline 32
+ 0002           ;        
+ 0002           ;        return i;
+ 0002                   .dbline -2
+ 0002           L1:
+ 0002                   .dbline 0 ; func end
+ 0002 0895              ret
+ 0004                   .dbsym r i 16 c
+ 0004                   .dbend
+ 0004                   .dbfunc e DEBOUNCE_ENCODER7 _DEBOUNCE_ENCODER7 fV
+                        .even
+ 0004           _DEBOUNCE_ENCODER7::
+ 0004                   .dbline -1
+ 0004                   .dbline 36
+ 0004           ; }      
+ 0004           ; /**************************************************************/
+ 0004           ; void DEBOUNCE_ENCODER7(void)
+ 0004           ; {
+ 0004                   .dbline 37
+ 0004           ;  if (release7 == 1){
+ 0004 80910100          lds R24,_release7
+ 0008 8130              cpi R24,1
+ 000A 91F4              brne L3
+ 000C                   .dbline 37
+ 000C                   .dbline 38
+ 000C           ;       if (switch7_counter < SWITCH7_DEBOUNCE)
+ 000C 80910000          lds R24,_switch7_counter
+ 0010 8F3F              cpi R24,255
+ 0012 20F4              brsh L5
+ 0014                   .dbline 39
+ 0014           ;          ++switch7_counter;
+ 0014 8F5F              subi R24,255    ; addi 1
+ 0016 80930000          sts _switch7_counter,R24
+ 001A 0AC0              xjmp L6
+ 001C           L5:
+ 001C                   .dbline 40
+ 001C           ;       else{
+ 001C                   .dbline 41
+ 001C           ;               switch7_counter = 0;
+ 001C 2224              clr R2
+ 001E 20920000          sts _switch7_counter,R2
+ 0022                   .dbline 42
+ 0022           ;               release7 = 0;
+ 0022 20920100          sts _release7,R2
+ 0026                   .dbline 43
+ 0026           ;               switch7 = 0;
+ 0026 3324              clr R3
+ 0028 30920600          sts _switch7+1,R3
+ 002C 20920500          sts _switch7,R2
+ 0030                   .dbline 44
+ 0030           ;               }
+ 0030           L6:
+ 0030                   .dbline 45
+ 0030           L3:
+ 0030                   .dbline -2
+ 0030           L2:
+ 0030                   .dbline 0 ; func end
+ 0030 0895              ret
+ 0032                   .dbend
+ 0032                   .dbfunc e READ_SHAFT_ENCODER7 _READ_SHAFT_ENCODER7 fc
+ 0032           ;              i -> R16
+                        .even
+ 0032           _READ_SHAFT_ENCODER7::
+ 0032                   .dbline -1
+ 0032                   .dbline 49
+ 0032           ;       }
+ 0032           ; }
+ 0032           ; /****************************************************************/
+ 0032           ; unsigned char READ_SHAFT_ENCODER7(void)
+ 0032           ; {
+ 0032                   .dbline 54
+ 0032           ;        unsigned char i;
+ 0032           ;        
+ 0032           ;        /* Read Portf pins */
+ 0032           ; 
+ 0032           ;        i = PINC;
+ 0032 03B3              in R16,0x13
+ 0034                   .dbline 56
+ 0034           ;        
+ 0034           ;        return i;
+ 0034                   .dbline -2
+ 0034           L7:
+ 0034                   .dbline 0 ; func end
+ 0034 0895              ret
+ 0036                   .dbsym r i 16 c
+ 0036                   .dbend
+ 0036                   .dbfunc e TRANSLATE_SHAFT_ENCODER7 _TRANSLATE_SHAFT_ENCODER7 fV
+ 0036           ;       encoder7 -> R16
+                        .even
+ 0036           _TRANSLATE_SHAFT_ENCODER7::
+ 0036 0E940000          xcall push_gset1
+ 003A                   .dbline -1
+ 003A                   .dbline 60
+ 003A           ; }     
+ 003A           ; /**************************************************************/
+ 003A           ; void TRANSLATE_SHAFT_ENCODER7(unsigned char encoder7)
+ 003A           ; {
+ 003A                   .dbline 61
+ 003A 402F              mov R20,R16
+ 003C 5527              clr R21
+ 003E 4C70              andi R20,12
+ 0040 5070              andi R21,0
+ 0042 5595              asr R21
+ 0044 4795              ror R20
+ 0046 5595              asr R21
+ 0048 4795              ror R20
+ 004A 4030              cpi R20,0
+ 004C 4507              cpc R20,R21
+ 004E 49F0              breq L12
+ 0050           X0:
+ 0050 4130              cpi R20,1
+ 0052 E0E0              ldi R30,0
+ 0054 5E07              cpc R21,R30
+ 0056 49F0              breq L13
+ 0058 4230              cpi R20,2
+ 005A E0E0              ldi R30,0
+ 005C 5E07              cpc R21,R30
+ 005E 49F0              breq L14
+ 0060 0CC0              xjmp L9
+ 0062           X1:
+ 0062                   .dbline 61
+ 0062           ;        switch ((encoder7 & 0x0C) >> 2){
+ 0062           L12:
+ 0062                   .dbline 63
+ 0062           ;               case 0:
+ 0062           ;                        shaft_encoder7 = 0;       // encoder7 switch is pressed
+ 0062 2224              clr R2
+ 0064 20920300          sts _shaft_encoder7,R2
+ 0068                   .dbline 64
+ 0068           ;                        break;
+ 0068 0BC0              xjmp L10
+ 006A           L13:
+ 006A                   .dbline 66
+ 006A           ;               case 1:
+ 006A           ;                        shaft_encoder7 = 2;
+ 006A 82E0              ldi R24,2
+ 006C 80930300          sts _shaft_encoder7,R24
+ 0070                   .dbline 67
+ 0070           ;                        break;
+ 0070 07C0              xjmp L10
+ 0072           L14:
+ 0072                   .dbline 69
+ 0072           ;               case 2:
+ 0072           ;                        shaft_encoder7 = 1;
+ 0072 81E0              ldi R24,1
+ 0074 80930300          sts _shaft_encoder7,R24
+ 0078                   .dbline 70
+ 0078           ;                        break;
+ 0078 03C0              xjmp L10
+ 007A           L9:
+ 007A                   .dbline 72
+ 007A 83E0              ldi R24,3
+ 007C 80930300          sts _shaft_encoder7,R24
+ 0080                   .dbline 73
+ 0080           L10:
+ 0080                   .dbline -2
+ 0080           L8:
+ 0080 0E940000          xcall pop_gset1
+ 0084                   .dbline 0 ; func end
+ 0084 0895              ret
+ 0086                   .dbsym r encoder7 16 c
+ 0086                   .dbend
+ 0086                   .dbfunc e PROCESS_SHAFT_ENCODER7 _PROCESS_SHAFT_ENCODER7 fV
+                        .area func_lit(rom, con, rel)
+ 0000           L50:
+ 0000 6600              .word `L19
+ 0002 6A00              .word `L20
+ 0004 6E00              .word `L21
+ 0006 7500              .word `L22
+ 0008 7900              .word `L23
+ 000A 7D00              .word `L24
+ 000C 8100              .word `L25
+ 000E 8500              .word `L26
+ 0010 8900              .word `L27
+ 0012 8D00              .word `L28
+ 0014 9100              .word `L29
+ 0016 9500              .word `L30
+ 0018 9900              .word `L31
+ 001A 9D00              .word `L32
+ 001C A100              .word `L33
+ 001E A500              .word `L34
+ 0020 A900              .word `L35
+ 0022 AD00              .word `L36
+ 0024 B400              .word `L37
+ 0026 B800              .word `L38
+ 0028 BC00              .word `L39
+ 002A C000              .word `L40
+ 002C C400              .word `L41
+ 002E C800              .word `L42
+ 0030 CC00              .word `L43
+ 0032 D000              .word `L44
+ 0034 D400              .word `L45
+ 0036 D800              .word `L46
+ 0038 DC00              .word `L47
+ 003A E000              .word `L48
+ 003C E400              .word `L49
+                        .area text(rom, con, rel)
+ 0086                   .dbfile H:\mlc\Software\MLC8A\atmel\v201_blank\encoder7.c
+ 0086           ;          shaft -> R20
+                        .even
+ 0086           _PROCESS_SHAFT_ENCODER7::
+ 0086 0E940000          xcall push_gset1
+ 008A 402F              mov R20,R16
+ 008C                   .dbline -1
+ 008C                   .dbline 77
+ 008C           ;               default:
+ 008C           ;                        shaft_encoder7 = 3;
+ 008C           ;               }       
+ 008C           ; }
+ 008C           ; /***************************************************************/
+ 008C           ; void PROCESS_SHAFT_ENCODER7(unsigned char shaft)
+ 008C           ; {
+ 008C                   .dbline 80
+ 008C 242E              mov R2,R20
+ 008E 3324              clr R3
+ 0090 40910000          lds R20,_encoder_state7
+ 0094 5527              clr R21
+ 0096 420D              add R20,R2
+ 0098 531D              adc R21,R3
+ 009A 4030              cpi R20,0
+ 009C E0E0              ldi R30,0
+ 009E 5E07              cpc R21,R30
+ 00A0 0CF4              brge X3
+ 00A2 96C0              xjmp L16
+ 00A4           X3:
+ 00A4 8EE1              ldi R24,30
+ 00A6 90E0              ldi R25,0
+ 00A8 8417              cp R24,R20
+ 00AA 9507              cpc R25,R21
+ 00AC 0CF4              brge X4
+ 00AE 90C0              xjmp L16
+ 00B0           X4:
+ 00B0 02E0              ldi R16,2
+ 00B2 10E0              ldi R17,0
+ 00B4 9A01              movw R18,R20
+ 00B6 0E940000          xcall empy16s
+ 00BA F801              movw R30,R16
+ 00BC 80E0              ldi R24,<L50
+ 00BE 90E0              ldi R25,>L50
+ 00C0 E80F              add R30,R24
+ 00C2 F91F              adc R31,R25
+ 00C4 0590              lpm R0,Z+
+ 00C6 1490              lpm R1,Z
+ 00C8 F001              movw R30,R0
+ 00CA 0994              ijmp
+ 00CC           X2:
+ 00CC                   .dbline 80
+ 00CC           ;       // i is the state machine status 
+ 00CC           ;        
+ 00CC           ;        switch (encoder_state7+shaft){
+ 00CC           L19:
+ 00CC                   .dbline 82
+ 00CC           ;        case 0:
+ 00CC           ;                 encoder_state7 = 0;
+ 00CC 2224              clr R2
+ 00CE 20920000          sts _encoder_state7,R2
+ 00D2                   .dbline 83
+ 00D2           ;                 break;
+ 00D2 81C0              xjmp L17
+ 00D4           L20:
+ 00D4                   .dbline 85
+ 00D4           ;        case 1:
+ 00D4           ;                 encoder_state7 = 20;
+ 00D4 84E1              ldi R24,20
+ 00D6 80930000          sts _encoder_state7,R24
+ 00DA                   .dbline 86
+ 00DA           ;                 break;
+ 00DA 7DC0              xjmp L17
+ 00DC           L21:
+ 00DC                   .dbline 88
+ 00DC           ;        case 2: 
+ 00DC           ;                 encoder_state7 = 8;
+ 00DC 88E0              ldi R24,8
+ 00DE 80930000          sts _encoder_state7,R24
+ 00E2                   .dbline 89
+ 00E2           ;                 encoder_action7 = 1;
+ 00E2 81E0              ldi R24,1
+ 00E4 80930200          sts _encoder_action7,R24
+ 00E8                   .dbline 90
+ 00E8           ;                 break;
+ 00E8 76C0              xjmp L17
+ 00EA           L22:
+ 00EA                   .dbline 92
+ 00EA           ;        case 3:
+ 00EA           ;                 encoder_state7 = 0;
+ 00EA 2224              clr R2
+ 00EC 20920000          sts _encoder_state7,R2
+ 00F0                   .dbline 93
+ 00F0           ;                 break;
+ 00F0 72C0              xjmp L17
+ 00F2           L23:
+ 00F2                   .dbline 97
+ 00F2           ; 
+ 00F2           ; 
+ 00F2           ;        case 4:
+ 00F2           ;                 encoder_state7 = 0;
+ 00F2 2224              clr R2
+ 00F4 20920000          sts _encoder_state7,R2
+ 00F8                   .dbline 98
+ 00F8           ;                 break;
+ 00F8 6EC0              xjmp L17
+ 00FA           L24:
+ 00FA                   .dbline 100
+ 00FA           ;        case 5:
+ 00FA           ;                 encoder_state7 = 4;
+ 00FA 84E0              ldi R24,4
+ 00FC 80930000          sts _encoder_state7,R24
+ 0100                   .dbline 101
+ 0100           ;                 break;
+ 0100 6AC0              xjmp L17
+ 0102           L25:
+ 0102                   .dbline 103
+ 0102           ;        case 6:
+ 0102           ;                 encoder_state7 = 4;
+ 0102 84E0              ldi R24,4
+ 0104 80930000          sts _encoder_state7,R24
+ 0108                   .dbline 104
+ 0108           ;                 break;
+ 0108 66C0              xjmp L17
+ 010A           L26:
+ 010A                   .dbline 106
+ 010A           ;        case 7:
+ 010A           ;                 encoder_state7 = 28;
+ 010A 8CE1              ldi R24,28
+ 010C 80930000          sts _encoder_state7,R24
+ 0110                   .dbline 107
+ 0110           ;                 break;
+ 0110 62C0              xjmp L17
+ 0112           L27:
+ 0112                   .dbline 111
+ 0112           ; 
+ 0112           ; 
+ 0112           ;        case 8:
+ 0112           ;                 encoder_state7 = 16;
+ 0112 80E1              ldi R24,16
+ 0114 80930000          sts _encoder_state7,R24
+ 0118                   .dbline 112
+ 0118           ;                 break;
+ 0118 5EC0              xjmp L17
+ 011A           L28:
+ 011A                   .dbline 114
+ 011A           ;        case 9:
+ 011A           ;                 encoder_state7 = 8;
+ 011A 88E0              ldi R24,8
+ 011C 80930000          sts _encoder_state7,R24
+ 0120                   .dbline 115
+ 0120           ;                 break;
+ 0120 5AC0              xjmp L17
+ 0122           L29:
+ 0122                   .dbline 117
+ 0122           ;        case 10:
+ 0122           ;                 encoder_state7 = 8;
+ 0122 88E0              ldi R24,8
+ 0124 80930000          sts _encoder_state7,R24
+ 0128                   .dbline 118
+ 0128           ;                 break;
+ 0128 56C0              xjmp L17
+ 012A           L30:
+ 012A                   .dbline 120
+ 012A           ;        case 11:
+ 012A           ;                 encoder_state7 = 12;
+ 012A 8CE0              ldi R24,12
+ 012C 80930000          sts _encoder_state7,R24
+ 0130                   .dbline 121
+ 0130           ;                 break;
+ 0130 52C0              xjmp L17
+ 0132           L31:
+ 0132                   .dbline 125
+ 0132           ; 
+ 0132           ; 
+ 0132           ;        case 12:
+ 0132           ;                 encoder_state7 = 12;
+ 0132 8CE0              ldi R24,12
+ 0134 80930000          sts _encoder_state7,R24
+ 0138                   .dbline 126
+ 0138           ;                 break;
+ 0138 4EC0              xjmp L17
+ 013A           L32:
+ 013A                   .dbline 128
+ 013A           ;        case 13:
+ 013A           ;                 encoder_state7 = 4;
+ 013A 84E0              ldi R24,4
+ 013C 80930000          sts _encoder_state7,R24
+ 0140                   .dbline 129
+ 0140           ;                 break;
+ 0140 4AC0              xjmp L17
+ 0142           L33:
+ 0142                   .dbline 131
+ 0142           ;        case 14:
+ 0142           ;                 encoder_state7 = 24;
+ 0142 88E1              ldi R24,24
+ 0144 80930000          sts _encoder_state7,R24
+ 0148                   .dbline 132
+ 0148           ;                 break;
+ 0148 46C0              xjmp L17
+ 014A           L34:
+ 014A                   .dbline 134
+ 014A           ;        case 15:
+ 014A           ;                 encoder_state7 = 12;
+ 014A 8CE0              ldi R24,12
+ 014C 80930000          sts _encoder_state7,R24
+ 0150                   .dbline 135
+ 0150           ;                 break;
+ 0150 42C0              xjmp L17
+ 0152           L35:
+ 0152                   .dbline 139
+ 0152           ; 
+ 0152           ; 
+ 0152           ;        case 16:
+ 0152           ;                 encoder_state7 = 16;
+ 0152 80E1              ldi R24,16
+ 0154 80930000          sts _encoder_state7,R24
+ 0158                   .dbline 140
+ 0158           ;                 break;
+ 0158 3EC0              xjmp L17
+ 015A           L36:
+ 015A                   .dbline 142
+ 015A           ;        case 17:
+ 015A           ;                 encoder_state7 = 20;
+ 015A 84E1              ldi R24,20
+ 015C 80930000          sts _encoder_state7,R24
+ 0160                   .dbline 143
+ 0160           ;                 encoder_action7 = 2;
+ 0160 82E0              ldi R24,2
+ 0162 80930200          sts _encoder_action7,R24
+ 0166                   .dbline 144
+ 0166           ;                 break;
+ 0166 37C0              xjmp L17
+ 0168           L37:
+ 0168                   .dbline 146
+ 0168           ;        case 18:
+ 0168           ;                 encoder_state7 = 8;
+ 0168 88E0              ldi R24,8
+ 016A 80930000          sts _encoder_state7,R24
+ 016E                   .dbline 147
+ 016E           ;                 break;
+ 016E 33C0              xjmp L17
+ 0170           L38:
+ 0170                   .dbline 149
+ 0170           ;        case 19:
+ 0170           ;                 encoder_state7 = 16;
+ 0170 80E1              ldi R24,16
+ 0172 80930000          sts _encoder_state7,R24
+ 0176                   .dbline 150
+ 0176           ;                 break;
+ 0176 2FC0              xjmp L17
+ 0178           L39:
+ 0178                   .dbline 154
+ 0178           ; 
+ 0178           ; 
+ 0178           ;        case 20:
+ 0178           ;                 encoder_state7 = 0;
+ 0178 2224              clr R2
+ 017A 20920000          sts _encoder_state7,R2
+ 017E                   .dbline 155
+ 017E           ;                 break;
+ 017E 2BC0              xjmp L17
+ 0180           L40:
+ 0180                   .dbline 157
+ 0180           ;        case 21:
+ 0180           ;                 encoder_state7 = 20;
+ 0180 84E1              ldi R24,20
+ 0182 80930000          sts _encoder_state7,R24
+ 0186                   .dbline 158
+ 0186           ;                 break;
+ 0186 27C0              xjmp L17
+ 0188           L41:
+ 0188                   .dbline 160
+ 0188           ;        case 22:
+ 0188           ;                 encoder_state7 = 20;
+ 0188 84E1              ldi R24,20
+ 018A 80930000          sts _encoder_state7,R24
+ 018E                   .dbline 161
+ 018E           ;                 break;
+ 018E 23C0              xjmp L17
+ 0190           L42:
+ 0190                   .dbline 163
+ 0190           ;        case 23:
+ 0190           ;                 encoder_state7 = 28;
+ 0190 8CE1              ldi R24,28
+ 0192 80930000          sts _encoder_state7,R24
+ 0196                   .dbline 164
+ 0196           ;                 break;
+ 0196 1FC0              xjmp L17
+ 0198           L43:
+ 0198                   .dbline 168
+ 0198           ; 
+ 0198           ; 
+ 0198           ;        case 24:
+ 0198           ;                 encoder_state7 = 16;
+ 0198 80E1              ldi R24,16
+ 019A 80930000          sts _encoder_state7,R24
+ 019E                   .dbline 169
+ 019E           ;                 break;
+ 019E 1BC0              xjmp L17
+ 01A0           L44:
+ 01A0                   .dbline 171
+ 01A0           ;        case 25:
+ 01A0           ;                 encoder_state7 = 24;
+ 01A0 88E1              ldi R24,24
+ 01A2 80930000          sts _encoder_state7,R24
+ 01A6                   .dbline 172
+ 01A6           ;                 break;
+ 01A6 17C0              xjmp L17
+ 01A8           L45:
+ 01A8                   .dbline 174
+ 01A8           ;        case 26:
+ 01A8           ;                 encoder_state7 = 24;
+ 01A8 88E1              ldi R24,24
+ 01AA 80930000          sts _encoder_state7,R24
+ 01AE                   .dbline 175
+ 01AE           ;                 break;
+ 01AE 13C0              xjmp L17
+ 01B0           L46:
+ 01B0                   .dbline 177
+ 01B0           ;        case 27:
+ 01B0           ;                 encoder_state7 = 12;
+ 01B0 8CE0              ldi R24,12
+ 01B2 80930000          sts _encoder_state7,R24
+ 01B6                   .dbline 178
+ 01B6           ;                 break;
+ 01B6 0FC0              xjmp L17
+ 01B8           L47:
+ 01B8                   .dbline 182
+ 01B8           ; 
+ 01B8           ; 
+ 01B8           ;        case 28:
+ 01B8           ;                 encoder_state7 = 28;
+ 01B8 8CE1              ldi R24,28
+ 01BA 80930000          sts _encoder_state7,R24
+ 01BE                   .dbline 183
+ 01BE           ;                 break;
+ 01BE 0BC0              xjmp L17
+ 01C0           L48:
+ 01C0                   .dbline 185
+ 01C0           ;        case 29:
+ 01C0           ;                 encoder_state7 = 4;
+ 01C0 84E0              ldi R24,4
+ 01C2 80930000          sts _encoder_state7,R24
+ 01C6                   .dbline 186
+ 01C6           ;                 break;
+ 01C6 07C0              xjmp L17
+ 01C8           L49:
+ 01C8                   .dbline 188
+ 01C8           ;        case 30:
+ 01C8           ;                 encoder_state7 = 24;
+ 01C8 88E1              ldi R24,24
+ 01CA 80930000          sts _encoder_state7,R24
+ 01CE                   .dbline 189
+ 01CE           ;                 break;
+ 01CE 03C0              xjmp L17
+ 01D0           L16:
+ 01D0                   .dbline 191
+ 01D0 8CE1              ldi R24,28
+ 01D2 80930000          sts _encoder_state7,R24
+ 01D6                   .dbline 192
+ 01D6           L17:
+ 01D6                   .dbline -2
+ 01D6           L15:
+ 01D6 0E940000          xcall pop_gset1
+ 01DA                   .dbline 0 ; func end
+ 01DA 0895              ret
+ 01DC                   .dbsym r shaft 20 c
+ 01DC                   .dbend
+                        .area bss(ram, con, rel)
+ 0000                   .dbfile H:\mlc\Software\MLC8A\atmel\v201_blank\encoder7.c
+ 0000           _switch7_counter::
+ 0000                   .blkb 1
+ 0001                   .dbsym e switch7_counter _switch7_counter c
+ 0001           _release7::
+ 0001                   .blkb 1
+ 0002                   .dbsym e release7 _release7 c
+ 0002           _encoder_action7::
+ 0002                   .blkb 1
+ 0003                   .dbsym e encoder_action7 _encoder_action7 C
+ 0003           _shaft_encoder7::
+ 0003                   .blkb 1
+ 0004                   .dbsym e shaft_encoder7 _shaft_encoder7 c
+ 0004           _encoder7_data::
+ 0004                   .blkb 1
+ 0005                   .dbsym e encoder7_data _encoder7_data c
+ 0005           _switch7::
+ 0005                   .blkb 2
+ 0007                   .dbsym e switch7 _switch7 i

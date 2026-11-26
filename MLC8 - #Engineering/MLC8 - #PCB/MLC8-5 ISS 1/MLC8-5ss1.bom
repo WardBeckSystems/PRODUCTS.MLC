@@ -1,0 +1,35 @@
+P-CAD Bill of Materials                                  MLC8-5ss1.pcb
+
+                              MLC8-5ISS1
+
+======================================================================
+
+Count  Value           RefDes          ComponentName  
+------ --------------- --------------- ---------------
+
+     8 75R             R3              R1206          
+                       R6                             
+                       R11                            
+                       R12                            
+                       R17                            
+                       R18                            
+                       R23                            
+                       R24                            
+    16 261R            R1              R1206          
+                       R2                             
+                       R4                             
+                       R5                             
+                       R7                             
+                       R8                             
+                       R9                             
+                       R10                            
+                       R13                            
+                       R14                            
+                       R15                            
+                       R16                            
+                       R19                            
+                       R20                            
+                       R21                            
+                       R22                            
+     1 DB25RF          P1              DB25RF         
+     1 DB25RM          AUX             DB25RM         

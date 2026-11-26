@@ -1,0 +1,147 @@
+-- Copyright (C) 1991-2005 Altera Corporation
+-- Your use of Altera Corporation's design tools, logic functions 
+-- and other software and tools, and its AMPP partner logic 
+-- functions, and any output files any of the foregoing 
+-- (including device programming or simulation files), and any 
+-- associated documentation or information are expressly subject 
+-- to the terms and conditions of the Altera Program License 
+-- Subscription Agreement, Altera MegaCore Function License 
+-- Agreement, or other applicable license agreement, including, 
+-- without limitation, that your use is for the sole purpose of 
+-- programming logic devices manufactured by Altera and sold by 
+-- Altera or its authorized distributors.  Please refer to the 
+-- applicable agreement for further details.
+--portb6 is portb6 at PIN_40
+--operation mode is input
+
+portb6 = INPUT();
+
+
+--portb7 is portb7 at PIN_41
+--operation mode is input
+
+portb7 = INPUT();
+
+
+--portb4 is portb4 at PIN_43
+--operation mode is input
+
+portb4 = INPUT();
+
+
+--portb5 is portb5 at PIN_42
+--operation mode is input
+
+portb5 = INPUT();
+
+
+--data_in5 is data_in5 at PIN_72
+--operation mode is input
+
+data_in5 = INPUT();
+
+
+--data_in6 is data_in6 at PIN_71
+--operation mode is input
+
+data_in6 = INPUT();
+
+
+--data_in7 is data_in7 at PIN_70
+--operation mode is input
+
+data_in7 = INPUT();
+
+
+--data_in8 is data_in8 at PIN_69
+--operation mode is input
+
+data_in8 = INPUT();
+
+
+--data is data at PIN_47
+--operation mode is input
+
+data = INPUT();
+
+
+--clk is clk at PIN_45
+--operation mode is input
+
+clk = INPUT();
+
+
+--strb is strb at PIN_48
+--operation mode is input
+
+strb = INPUT();
+
+
+--data_out1 is data_out1 at PIN_74
+--operation mode is output
+
+data_out1 = OUTPUT(data_in5);
+
+
+--data_out2 is data_out2 at PIN_80
+--operation mode is output
+
+data_out2 = OUTPUT(data_in6);
+
+
+--data_out3 is data_out3 at PIN_79
+--operation mode is output
+
+data_out3 = OUTPUT(data_in7);
+
+
+--data_out4 is data_out4 at PIN_73
+--operation mode is output
+
+data_out4 = OUTPUT(data_in8);
+
+
+--portb3 is portb3 at PIN_44
+--operation mode is output
+
+portb3 = OUTPUT(GND);
+
+
+--data_in2 is data_in2 at PIN_96
+--operation mode is output
+
+data_in2 = OUTPUT(data);
+
+
+--data_in3 is data_in3 at PIN_81
+--operation mode is output
+
+data_in3 = OUTPUT(GND);
+
+
+--data_in4 is data_in4 at PIN_97
+--operation mode is output
+
+data_in4 = OUTPUT(clk);
+
+
+--data_in1 is data_in1 at PIN_86
+--operation mode is output
+
+data_in1 = OUTPUT(strb);
+
+
+--porte3 is porte3 at PIN_52
+--operation mode is output
+
+porte3 = OUTPUT(GND);
+
+
+--porte2 is porte2 at PIN_53
+--operation mode is output
+
+porte2 = OUTPUT(GND);
+
+
+
+

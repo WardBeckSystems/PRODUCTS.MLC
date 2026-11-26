@@ -1,0 +1,25 @@
+|MLC8A
+data_out1 <= data_in5.DB_MAX_OUTPUT_PORT_TYPE
+data_in5 => data_out1.DATAIN
+data_out2 <= data_in6.DB_MAX_OUTPUT_PORT_TYPE
+data_in6 => data_out2.DATAIN
+data_out3 <= data_in7.DB_MAX_OUTPUT_PORT_TYPE
+data_in7 => data_out3.DATAIN
+data_out4 <= data_in8.DB_MAX_OUTPUT_PORT_TYPE
+data_in8 => data_out4.DATAIN
+portb3 <= <GND>
+data_in2 <= data.DB_MAX_OUTPUT_PORT_TYPE
+data => data_in2.DATAIN
+data_in3 <= <GND>
+data_in4 <= clk.DB_MAX_OUTPUT_PORT_TYPE
+clk => data_in4.DATAIN
+data_in1 <= strb.DB_MAX_OUTPUT_PORT_TYPE
+strb => data_in1.DATAIN
+porte3 <= <GND>
+porte2 <= <GND>
+portb6 => ~NO_FANOUT~
+portb7 => ~NO_FANOUT~
+portb4 => ~NO_FANOUT~
+portb5 => ~NO_FANOUT~
+
+

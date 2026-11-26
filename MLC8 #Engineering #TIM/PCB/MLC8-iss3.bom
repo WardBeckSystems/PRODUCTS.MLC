@@ -1,0 +1,72 @@
+P-CAD Bill of Materials                                  MLC8-iss3.pcb
+
+                              MLC-8-ISS3
+
+======================================================================
+
+Count  Value           ComponentName   PatternName    
+------ --------------- --------------- ---------------
+
+     2 0R              R805            R805           
+     2 0.01            C805            R805           
+    61 0.1             C805            R805           
+     1 0.47            C805            R805           
+     2 1.0             C805            R805           
+    69 1K              R805            R805           
+    39 1K5             R805            R805           
+     1 1M              R805            R805           
+     3 1N4003          S1D             1N4003SMT      
+    11 2K              R805            R805           
+    14 2N4401          NPN-SOT-23      SOT-23         
+    13 2N4403          PNP-SOT-23      SOT-23         
+     1 8MHZ            XTAL1           XTAL1          
+     1 10/10           CAP-ACASEPOL    KEMETACASE     
+     9 10K             R805            R805           
+     2 10R             R805            R805           
+     1 15/25           CAPDCASEPOL     DCASE          
+     1 22/35           C22/35E-PANSM   CPOL-FKC       
+     2 27p             C805            R805           
+     4 68/10           CAPDCASEPOL     DCASE          
+     2 74HC14          74HC14          SO14           
+     8 75R             R1206           1206           
+     1 100/25          C100/25E-PANSM  CPOL-FKD8      
+     2 220K            R805            R805           
+    16 261R            R1206           1206           
+     1 280R            R805            R805           
+     4 301R            R805            R805           
+    13 365R            R805            R805           
+     7 A6276           A6276           SO24-300MIL    
+     1 ATMEGA128(L)    ATMEGA128       TQFP64         
+     4 BLACK           KSD             KSD            
+     1 CSX750V-12.288  OSCSMT2         CSX750V        
+     9 CUIENCADER1     CUIENCADER1     CUIENCODER     
+     1 DB25RM          DB25RM          DB25RM         
+     1 DNI             LED1206         LED1206        
+     2 DNI             R805            R805           
+     2 DS34LV86T       DS34LV86T       SO16           
+     1 DS34LV87T       DS34LV87T       SO16           
+     1 EP2C5-144       EP2C5-144       QFP144         
+    13 FDC634          FDC634          SUPERSOT6      
+   192 GRN             LED603          LED603         
+   104 GRN             LED805          LED805         
+     1 H2X4            H2X4            H2X4           
+     1 H2X5            ATMEL_JTAG      H2X5           
+     2 H2X5            H2X5            H2X5           
+     1 H2X7            H2X7            H2X7           
+     1 H2X7            H2X7F           H2X7F          
+     1 H2X7F           H2X7            H2X7           
+     1 H2X7F           H2X7F           H2X7F          
+     1 H2X10POL        H2X10POL        H2X10POL       
+     4 LTC1480CS8      75176SO8        SO8            
+     1 M25P40          EPCS1           SO8            
+     2 N4148           D4148SOT23      SOT-23         
+     1 PAN300          PAN300          PAN300         
+     6 PAN500          PAN500          PAN500         
+     2 PAN900          PAN900          PAN900         
+    40 RED             LED805          LED805         
+     1 sot             C805            R805           
+     1 TPS70445        TPS704XX-24     TSSOP24        
+     8 YEL             LED603          LED603         
+    69 YEL             LED805          LED805         
+     8                 FIDUCIAL-PNL-RE FIDUCIAL-PNL-RE
+     5                 PWR_PAD         PWR_PAD        

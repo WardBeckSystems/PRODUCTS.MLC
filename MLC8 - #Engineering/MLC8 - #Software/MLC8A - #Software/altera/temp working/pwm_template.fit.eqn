@@ -1,0 +1,1254 @@
+-- Copyright (C) 1991-2005 Altera Corporation
+-- Your use of Altera Corporation's design tools, logic functions 
+-- and other software and tools, and its AMPP partner logic 
+-- functions, and any output files any of the foregoing 
+-- (including device programming or simulation files), and any 
+-- associated documentation or information are expressly subject 
+-- to the terms and conditions of the Altera Program License 
+-- Subscription Agreement, Altera MegaCore Function License 
+-- Agreement, or other applicable license agreement, including, 
+-- without limitation, that your use is for the sole purpose of 
+-- programming logic devices manufactured by Altera and sold by 
+-- Altera or its authorized distributors.  Please refer to the 
+-- applicable agreement for further details.
+--D1_sel_counter[0] is pwm_control:inst2|sel_counter[0] at LCFF_X22_Y7_N1
+D1_sel_counter[0] = DFFEAS(D1L41, GLOBAL(D1L38),  ,  ,  ,  ,  ,  ,  );
+
+
+--D1_sel_counter[1] is pwm_control:inst2|sel_counter[1] at LCFF_X22_Y7_N27
+D1_sel_counter[1] = DFFEAS(D1L43, GLOBAL(D1L38),  ,  ,  ,  ,  ,  ,  );
+
+
+--D1_counter[1] is pwm_control:inst2|counter[1] at LCFF_X21_Y7_N21
+D1_counter[1] = DFFEAS(D1L5, GLOBAL(A1L2),  ,  ,  ,  ,  ,  ,  );
+
+
+--D1_counter[0] is pwm_control:inst2|counter[0] at LCFF_X21_Y7_N27
+D1_counter[0] = DFFEAS(D1L3, GLOBAL(A1L2),  ,  ,  ,  ,  ,  ,  );
+
+
+--D1_pulse_counter[3] is pwm_control:inst2|pulse_counter[3] at LCFF_X21_Y7_N13
+D1_pulse_counter[3] = DFFEAS(D1L26, GLOBAL(D1L38),  ,  ,  ,  ,  , D1L6,  );
+
+
+--D1_pulse_counter[1] is pwm_control:inst2|pulse_counter[1] at LCFF_X21_Y7_N9
+D1_pulse_counter[1] = DFFEAS(D1L20, GLOBAL(D1L38),  ,  ,  ,  ,  , D1L6,  );
+
+
+--D1_pulse_counter[0] is pwm_control:inst2|pulse_counter[0] at LCFF_X21_Y7_N7
+D1_pulse_counter[0] = DFFEAS(D1L17, GLOBAL(D1L38),  ,  ,  ,  ,  , D1L6,  );
+
+
+--D1_pulse_counter[2] is pwm_control:inst2|pulse_counter[2] at LCFF_X21_Y7_N11
+D1_pulse_counter[2] = DFFEAS(D1L23, GLOBAL(D1L38),  ,  ,  ,  ,  , D1L6,  );
+
+
+--D1L11 is pwm_control:inst2|output_strobe~250 at LCCOMB_X21_Y7_N30
+D1L11 = !D1_pulse_counter[2] & !D1_pulse_counter[0];
+
+
+--D1_pulse_counter[6] is pwm_control:inst2|pulse_counter[6] at LCFF_X21_Y7_N19
+D1_pulse_counter[6] = DFFEAS(D1L35, GLOBAL(D1L38),  ,  ,  ,  ,  , D1L6,  );
+
+
+--D1_pulse_counter[4] is pwm_control:inst2|pulse_counter[4] at LCFF_X21_Y7_N15
+D1_pulse_counter[4] = DFFEAS(D1L29, GLOBAL(D1L38),  ,  ,  ,  ,  , D1L6,  );
+
+
+--D1_pulse_counter[5] is pwm_control:inst2|pulse_counter[5] at LCFF_X21_Y7_N17
+D1_pulse_counter[5] = DFFEAS(D1L32, GLOBAL(D1L38),  ,  ,  ,  ,  , D1L6,  );
+
+
+--D1L12 is pwm_control:inst2|output_strobe~251 at LCCOMB_X21_Y7_N24
+D1L12 = !D1_pulse_counter[4] & !D1_pulse_counter[5] & D1_pulse_counter[6];
+
+
+--D1L7 is pwm_control:inst2|output_clock0~288 at LCCOMB_X21_Y7_N4
+D1L7 = D1_pulse_counter[3] & (D1_pulse_counter[1] # !D1L11) # !D1L12;
+
+
+--D1L8 is pwm_control:inst2|output_clock0~289 at LCCOMB_X21_Y7_N2
+D1L8 = D1L7 & !D1_counter[1] & !D1_counter[0];
+
+
+--D1L10 is pwm_control:inst2|output_clock1~181 at LCCOMB_X21_Y7_N0
+D1L10 = D1L7 & (!D1_counter[0] # !D1_counter[1]);
+
+
+--D1L13 is pwm_control:inst2|output_strobe~252 at LCCOMB_X20_Y7_N8
+D1L13 = D1_pulse_counter[1] & D1L11 & !D1_pulse_counter[3] & D1L12;
+
+
+--B1_sel is pwm_mod:inst|sel at LCFF_X22_Y6_N5
+B1_sel = DFFEAS(C1L248, GLOBAL(D1L9),  ,  ,  ,  ,  ,  ,  );
+
+
+--B1L1 is pwm_mod:inst|output_data~194 at LCCOMB_X21_Y7_N22
+B1L1 = D1L7 & (D1_counter[0] & !D1_counter[1] & B1_sel # !D1_counter[0] & (B1_sel # !D1_counter[1]));
+
+
+--C1L247Q is shift_in_out64:inst1|shift_out[31]~7006 at LCFF_X22_Y6_N11
+C1L247Q = DFFEAS(C1L249, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L248 is shift_in_out64:inst1|shift_out[31]~7007 at LCCOMB_X22_Y6_N4
+C1L248 = D1L13 & (C1_data1[31]) # !D1L13 & (C1L246 $ (C1L247Q));
+
+
+--D1L6 is pwm_control:inst2|LessThan~62 at LCCOMB_X22_Y7_N2
+D1L6 = D1_pulse_counter[6] & (D1_pulse_counter[4] # D1_pulse_counter[3] # D1_pulse_counter[5]);
+
+
+--D1L41 is pwm_control:inst2|sel_counter[0]~92 at LCCOMB_X22_Y7_N0
+D1L41 = D1_sel_counter[0] $ D1L6;
+
+
+--D1L37 is pwm_control:inst2|pwm_template0~11 at LCCOMB_X21_Y7_N28
+D1L37 = !D1_counter[1] & !D1_counter[0];
+
+
+--D1L43 is pwm_control:inst2|sel_counter[1]~93 at LCCOMB_X22_Y7_N26
+D1L43 = D1_sel_counter[1] $ (D1L6 & D1_sel_counter[0]);
+
+
+--D1L5 is pwm_control:inst2|counter[1]~36 at LCCOMB_X21_Y7_N20
+D1L5 = D1_counter[1] $ D1_counter[0];
+
+
+--D1L17 is pwm_control:inst2|pulse_counter[0]~147 at LCCOMB_X21_Y7_N6
+D1L17 = D1_pulse_counter[0] $ VCC;
+
+--D1L18 is pwm_control:inst2|pulse_counter[0]~148 at LCCOMB_X21_Y7_N6
+D1L18 = CARRY(D1_pulse_counter[0]);
+
+
+--D1L20 is pwm_control:inst2|pulse_counter[1]~149 at LCCOMB_X21_Y7_N8
+D1L20 = D1_pulse_counter[1] & !D1L18 # !D1_pulse_counter[1] & (D1L18 # GND);
+
+--D1L21 is pwm_control:inst2|pulse_counter[1]~150 at LCCOMB_X21_Y7_N8
+D1L21 = CARRY(!D1L18 # !D1_pulse_counter[1]);
+
+
+--D1L23 is pwm_control:inst2|pulse_counter[2]~151 at LCCOMB_X21_Y7_N10
+D1L23 = D1_pulse_counter[2] & (D1L21 $ GND) # !D1_pulse_counter[2] & !D1L21 & VCC;
+
+--D1L24 is pwm_control:inst2|pulse_counter[2]~152 at LCCOMB_X21_Y7_N10
+D1L24 = CARRY(D1_pulse_counter[2] & !D1L21);
+
+
+--D1L26 is pwm_control:inst2|pulse_counter[3]~153 at LCCOMB_X21_Y7_N12
+D1L26 = D1_pulse_counter[3] & !D1L24 # !D1_pulse_counter[3] & (D1L24 # GND);
+
+--D1L27 is pwm_control:inst2|pulse_counter[3]~154 at LCCOMB_X21_Y7_N12
+D1L27 = CARRY(!D1L24 # !D1_pulse_counter[3]);
+
+
+--D1L29 is pwm_control:inst2|pulse_counter[4]~155 at LCCOMB_X21_Y7_N14
+D1L29 = D1_pulse_counter[4] & (D1L27 $ GND) # !D1_pulse_counter[4] & !D1L27 & VCC;
+
+--D1L30 is pwm_control:inst2|pulse_counter[4]~156 at LCCOMB_X21_Y7_N14
+D1L30 = CARRY(D1_pulse_counter[4] & !D1L27);
+
+
+--D1L32 is pwm_control:inst2|pulse_counter[5]~157 at LCCOMB_X21_Y7_N16
+D1L32 = D1_pulse_counter[5] & !D1L30 # !D1_pulse_counter[5] & (D1L30 # GND);
+
+--D1L33 is pwm_control:inst2|pulse_counter[5]~158 at LCCOMB_X21_Y7_N16
+D1L33 = CARRY(!D1L30 # !D1_pulse_counter[5]);
+
+
+--D1L35 is pwm_control:inst2|pulse_counter[6]~159 at LCCOMB_X21_Y7_N18
+D1L35 = D1L33 $ !D1_pulse_counter[6];
+
+
+--C1_shift_in[31] is shift_in_out64:inst1|shift_in[31] at LCFF_X24_Y6_N31
+C1_shift_in[31] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[30],  ,  , VCC);
+
+
+--C1_shift_in[60] is shift_in_out64:inst1|shift_in[60] at LCFF_X26_Y8_N1
+C1_shift_in[60] = DFFEAS(C1L119, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_shift_in[61] is shift_in_out64:inst1|shift_in[61] at LCFF_X26_Y8_N15
+C1_shift_in[61] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[60],  ,  , VCC);
+
+
+--C1L34 is shift_in_out64:inst1|process0~47 at LCCOMB_X26_Y8_N14
+C1L34 = C1_shift_in[61] # C1_shift_in[60];
+
+
+--C1_shift_in[62] is shift_in_out64:inst1|shift_in[62] at LCFF_X26_Y8_N17
+C1_shift_in[62] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[61],  ,  , VCC);
+
+
+--C1_shift_in[63] is shift_in_out64:inst1|shift_in[63] at LCFF_X27_Y8_N17
+C1_shift_in[63] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[62],  ,  , VCC);
+
+
+--C1L35 is shift_in_out64:inst1|process0~48 at LCCOMB_X27_Y8_N16
+C1L35 = input_strobe & (C1_shift_in[62] # C1_shift_in[63] # C1L34);
+
+
+--C1L243Q is shift_in_out64:inst1|shift_out[30]~7008 at LCFF_X22_Y6_N27
+C1L243Q = DFFEAS(C1L245, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L244 is shift_in_out64:inst1|shift_out[30]~7009 at LCCOMB_X22_Y6_N18
+C1L244 = C1L242 $ C1L243Q;
+
+
+--C1L249 is shift_in_out64:inst1|shift_out[31]~7010 at LCCOMB_X22_Y6_N10
+C1L249 = C1L246 $ (D1L13 & (C1_data1[30]) # !D1L13 & C1L244);
+
+
+--C1_shift_in[30] is shift_in_out64:inst1|shift_in[30] at LCFF_X20_Y6_N25
+C1_shift_in[30] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[29],  ,  , VCC);
+
+
+--C1_shift_in[59] is shift_in_out64:inst1|shift_in[59] at LCFF_X26_Y8_N29
+C1_shift_in[59] = DFFEAS(C1L117, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L239Q is shift_in_out64:inst1|shift_out[29]~7011 at LCFF_X22_Y6_N1
+C1L239Q = DFFEAS(C1L241, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L240 is shift_in_out64:inst1|shift_out[29]~7012 at LCCOMB_X22_Y6_N22
+C1L240 = C1L238 $ C1L239Q;
+
+
+--C1L245 is shift_in_out64:inst1|shift_out[30]~7013 at LCCOMB_X22_Y6_N26
+C1L245 = C1L242 $ (D1L13 & C1_data1[29] # !D1L13 & (C1L240));
+
+
+--C1_shift_in[29] is shift_in_out64:inst1|shift_in[29] at LCFF_X20_Y6_N5
+C1_shift_in[29] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[28],  ,  , VCC);
+
+
+--C1_shift_in[58] is shift_in_out64:inst1|shift_in[58] at LCFF_X26_Y8_N13
+C1_shift_in[58] = DFFEAS(C1L115, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L235Q is shift_in_out64:inst1|shift_out[28]~7014 at LCFF_X22_Y6_N7
+C1L235Q = DFFEAS(C1L237, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L236 is shift_in_out64:inst1|shift_out[28]~7015 at LCCOMB_X22_Y6_N24
+C1L236 = C1L234 $ C1L235Q;
+
+
+--C1L241 is shift_in_out64:inst1|shift_out[29]~7016 at LCCOMB_X22_Y6_N0
+C1L241 = C1L238 $ (D1L13 & (C1_data1[28]) # !D1L13 & C1L236);
+
+
+--C1_shift_in[28] is shift_in_out64:inst1|shift_in[28] at LCFF_X20_Y6_N31
+C1_shift_in[28] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[27],  ,  , VCC);
+
+
+--C1_shift_in[57] is shift_in_out64:inst1|shift_in[57] at LCFF_X26_Y8_N11
+C1_shift_in[57] = DFFEAS(C1L113, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L231Q is shift_in_out64:inst1|shift_out[27]~7017 at LCFF_X22_Y6_N31
+C1L231Q = DFFEAS(C1L233, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L232 is shift_in_out64:inst1|shift_out[27]~7018 at LCCOMB_X22_Y6_N12
+C1L232 = C1L230 $ C1L231Q;
+
+
+--C1L237 is shift_in_out64:inst1|shift_out[28]~7019 at LCCOMB_X22_Y6_N6
+C1L237 = C1L234 $ (D1L13 & C1_data1[27] # !D1L13 & (C1L232));
+
+
+--C1_shift_in[27] is shift_in_out64:inst1|shift_in[27] at LCFF_X20_Y6_N1
+C1_shift_in[27] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[26],  ,  , VCC);
+
+
+--C1_shift_in[56] is shift_in_out64:inst1|shift_in[56] at LCFF_X26_Y8_N27
+C1_shift_in[56] = DFFEAS(C1L111, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L227Q is shift_in_out64:inst1|shift_out[26]~7020 at LCFF_X21_Y6_N15
+C1L227Q = DFFEAS(C1L229, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L228 is shift_in_out64:inst1|shift_out[26]~7021 at LCCOMB_X22_Y6_N28
+C1L228 = C1L226 $ C1L227Q;
+
+
+--C1L233 is shift_in_out64:inst1|shift_out[27]~7022 at LCCOMB_X22_Y6_N30
+C1L233 = C1L230 $ (D1L13 & C1_data1[26] # !D1L13 & (C1L228));
+
+
+--C1_shift_in[26] is shift_in_out64:inst1|shift_in[26] at LCFF_X20_Y6_N11
+C1_shift_in[26] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[25],  ,  , VCC);
+
+
+--C1_shift_in[55] is shift_in_out64:inst1|shift_in[55] at LCFF_X26_Y8_N31
+C1_shift_in[55] = DFFEAS(C1L109, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L223Q is shift_in_out64:inst1|shift_out[25]~7023 at LCFF_X21_Y6_N23
+C1L223Q = DFFEAS(C1L225, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L224 is shift_in_out64:inst1|shift_out[25]~7024 at LCCOMB_X21_Y6_N26
+C1L224 = C1L222 $ C1L223Q;
+
+
+--C1L229 is shift_in_out64:inst1|shift_out[26]~7025 at LCCOMB_X21_Y6_N14
+C1L229 = C1L226 $ (D1L13 & C1_data1[25] # !D1L13 & (C1L224));
+
+
+--C1_shift_in[25] is shift_in_out64:inst1|shift_in[25] at LCFF_X20_Y6_N19
+C1_shift_in[25] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[24],  ,  , VCC);
+
+
+--C1_shift_in[54] is shift_in_out64:inst1|shift_in[54] at LCFF_X26_Y8_N19
+C1_shift_in[54] = DFFEAS(C1L107, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L219Q is shift_in_out64:inst1|shift_out[24]~7026 at LCFF_X21_Y6_N31
+C1L219Q = DFFEAS(C1L221, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L220 is shift_in_out64:inst1|shift_out[24]~7027 at LCCOMB_X21_Y6_N12
+C1L220 = C1L218 $ C1L219Q;
+
+
+--C1L225 is shift_in_out64:inst1|shift_out[25]~7028 at LCCOMB_X21_Y6_N22
+C1L225 = C1L222 $ (D1L13 & (C1_data1[24]) # !D1L13 & C1L220);
+
+
+--C1_shift_in[24] is shift_in_out64:inst1|shift_in[24] at LCFF_X20_Y6_N13
+C1_shift_in[24] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[23],  ,  , VCC);
+
+
+--C1_shift_in[53] is shift_in_out64:inst1|shift_in[53] at LCFF_X26_Y8_N3
+C1_shift_in[53] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[52],  ,  , VCC);
+
+
+--C1L215Q is shift_in_out64:inst1|shift_out[23]~7029 at LCFF_X21_Y6_N17
+C1L215Q = DFFEAS(C1L217, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L216 is shift_in_out64:inst1|shift_out[23]~7030 at LCCOMB_X21_Y6_N10
+C1L216 = C1L215Q $ C1L214;
+
+
+--C1L221 is shift_in_out64:inst1|shift_out[24]~7031 at LCCOMB_X21_Y6_N30
+C1L221 = C1L218 $ (D1L13 & (C1_data1[23]) # !D1L13 & C1L216);
+
+
+--C1_shift_in[23] is shift_in_out64:inst1|shift_in[23] at LCFF_X20_Y6_N27
+C1_shift_in[23] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[22],  ,  , VCC);
+
+
+--C1_shift_in[52] is shift_in_out64:inst1|shift_in[52] at LCFF_X26_Y8_N7
+C1_shift_in[52] = DFFEAS(C1L104, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L211Q is shift_in_out64:inst1|shift_out[22]~7032 at LCFF_X21_Y6_N29
+C1L211Q = DFFEAS(C1L213, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L212 is shift_in_out64:inst1|shift_out[22]~7033 at LCCOMB_X21_Y6_N0
+C1L212 = C1L210 $ C1L211Q;
+
+
+--C1L217 is shift_in_out64:inst1|shift_out[23]~7034 at LCCOMB_X21_Y6_N16
+C1L217 = C1L214 $ (D1L13 & C1_data1[22] # !D1L13 & (C1L212));
+
+
+--C1_shift_in[22] is shift_in_out64:inst1|shift_in[22] at LCFF_X20_Y6_N3
+C1_shift_in[22] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[21],  ,  , VCC);
+
+
+--C1_shift_in[51] is shift_in_out64:inst1|shift_in[51] at LCFF_X26_Y8_N9
+C1_shift_in[51] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[50],  ,  , VCC);
+
+
+--C1L207Q is shift_in_out64:inst1|shift_out[21]~7035 at LCFF_X20_Y7_N17
+C1L207Q = DFFEAS(C1L209, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L208 is shift_in_out64:inst1|shift_out[21]~7036 at LCCOMB_X21_Y6_N6
+C1L208 = C1L207Q $ C1L206;
+
+
+--C1L213 is shift_in_out64:inst1|shift_out[22]~7037 at LCCOMB_X21_Y6_N28
+C1L213 = C1L210 $ (D1L13 & C1_data1[21] # !D1L13 & (C1L208));
+
+
+--C1_shift_in[21] is shift_in_out64:inst1|shift_in[21] at LCFF_X20_Y6_N9
+C1_shift_in[21] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[20],  ,  , VCC);
+
+
+--C1_shift_in[50] is shift_in_out64:inst1|shift_in[50] at LCFF_X26_Y8_N5
+C1_shift_in[50] = DFFEAS(C1L101, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L203Q is shift_in_out64:inst1|shift_out[20]~7038 at LCFF_X20_Y7_N19
+C1L203Q = DFFEAS(C1L205, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L204 is shift_in_out64:inst1|shift_out[20]~7039 at LCCOMB_X20_Y7_N22
+C1L204 = C1L202 $ C1L203Q;
+
+
+--C1L209 is shift_in_out64:inst1|shift_out[21]~7040 at LCCOMB_X20_Y7_N16
+C1L209 = C1L206 $ (D1L13 & C1_data1[20] # !D1L13 & (C1L204));
+
+
+--C1_shift_in[20] is shift_in_out64:inst1|shift_in[20] at LCFF_X20_Y6_N17
+C1_shift_in[20] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[19],  ,  , VCC);
+
+
+--C1_shift_in[49] is shift_in_out64:inst1|shift_in[49] at LCFF_X26_Y8_N23
+C1_shift_in[49] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[48],  ,  , VCC);
+
+
+--C1L199Q is shift_in_out64:inst1|shift_out[19]~7041 at LCFF_X20_Y7_N31
+C1L199Q = DFFEAS(C1L201, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L200 is shift_in_out64:inst1|shift_out[19]~7042 at LCCOMB_X20_Y7_N26
+C1L200 = C1L198 $ C1L199Q;
+
+
+--C1L205 is shift_in_out64:inst1|shift_out[20]~7043 at LCCOMB_X20_Y7_N18
+C1L205 = C1L202 $ (D1L13 & C1_data1[19] # !D1L13 & (C1L200));
+
+
+--C1_shift_in[19] is shift_in_out64:inst1|shift_in[19] at LCFF_X20_Y6_N7
+C1_shift_in[19] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[18],  ,  , VCC);
+
+
+--C1_shift_in[48] is shift_in_out64:inst1|shift_in[48] at LCFF_X26_Y8_N25
+C1_shift_in[48] = DFFEAS(C1L98, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L195Q is shift_in_out64:inst1|shift_out[18]~7044 at LCFF_X20_Y7_N5
+C1L195Q = DFFEAS(C1L197, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L196 is shift_in_out64:inst1|shift_out[18]~7045 at LCCOMB_X20_Y7_N12
+C1L196 = C1L195Q $ C1L194;
+
+
+--C1L201 is shift_in_out64:inst1|shift_out[19]~7046 at LCCOMB_X20_Y7_N30
+C1L201 = C1L198 $ (D1L13 & C1_data1[18] # !D1L13 & (C1L196));
+
+
+--C1_shift_in[18] is shift_in_out64:inst1|shift_in[18] at LCFF_X20_Y6_N23
+C1_shift_in[18] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[17],  ,  , VCC);
+
+
+--C1_shift_in[47] is shift_in_out64:inst1|shift_in[47] at LCFF_X26_Y8_N21
+C1_shift_in[47] = DFFEAS(C1L96, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L191Q is shift_in_out64:inst1|shift_out[17]~7047 at LCFF_X20_Y7_N7
+C1L191Q = DFFEAS(C1L193, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L192 is shift_in_out64:inst1|shift_out[17]~7048 at LCCOMB_X20_Y7_N10
+C1L192 = C1L190 $ C1L191Q;
+
+
+--C1L197 is shift_in_out64:inst1|shift_out[18]~7049 at LCCOMB_X20_Y7_N4
+C1L197 = C1L194 $ (D1L13 & C1_data1[17] # !D1L13 & (C1L192));
+
+
+--C1_shift_in[17] is shift_in_out64:inst1|shift_in[17] at LCFF_X20_Y6_N21
+C1_shift_in[17] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[16],  ,  , VCC);
+
+
+--C1_shift_in[46] is shift_in_out64:inst1|shift_in[46] at LCFF_X24_Y6_N21
+C1_shift_in[46] = DFFEAS(C1L94, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L187Q is shift_in_out64:inst1|shift_out[16]~7050 at LCFF_X20_Y5_N9
+C1L187Q = DFFEAS(C1L189, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L188 is shift_in_out64:inst1|shift_out[16]~7051 at LCCOMB_X20_Y7_N2
+C1L188 = C1L186 $ C1L187Q;
+
+
+--C1L193 is shift_in_out64:inst1|shift_out[17]~7052 at LCCOMB_X20_Y7_N6
+C1L193 = C1L190 $ (D1L13 & C1_data1[16] # !D1L13 & (C1L188));
+
+
+--C1_shift_in[16] is shift_in_out64:inst1|shift_in[16] at LCFF_X20_Y6_N29
+C1_shift_in[16] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[15],  ,  , VCC);
+
+
+--C1_shift_in[45] is shift_in_out64:inst1|shift_in[45] at LCFF_X24_Y6_N23
+C1_shift_in[45] = DFFEAS(C1L92, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L183Q is shift_in_out64:inst1|shift_out[15]~7053 at LCFF_X20_Y5_N19
+C1L183Q = DFFEAS(C1L185, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L184 is shift_in_out64:inst1|shift_out[15]~7054 at LCCOMB_X20_Y5_N12
+C1L184 = C1L182 $ C1L183Q;
+
+
+--C1L189 is shift_in_out64:inst1|shift_out[16]~7055 at LCCOMB_X20_Y5_N8
+C1L189 = C1L186 $ (D1L13 & C1_data1[15] # !D1L13 & (C1L184));
+
+
+--C1_shift_in[15] is shift_in_out64:inst1|shift_in[15] at LCFF_X20_Y6_N15
+C1_shift_in[15] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[14],  ,  , VCC);
+
+
+--C1_shift_in[44] is shift_in_out64:inst1|shift_in[44] at LCFF_X24_Y6_N13
+C1_shift_in[44] = DFFEAS(C1L90, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L179Q is shift_in_out64:inst1|shift_out[14]~7056 at LCFF_X20_Y5_N5
+C1L179Q = DFFEAS(C1L181, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L180 is shift_in_out64:inst1|shift_out[14]~7057 at LCCOMB_X20_Y5_N26
+C1L180 = C1L178 $ C1L179Q;
+
+
+--C1L185 is shift_in_out64:inst1|shift_out[15]~7058 at LCCOMB_X20_Y5_N18
+C1L185 = C1L182 $ (D1L13 & C1_data1[14] # !D1L13 & (C1L180));
+
+
+--C1_shift_in[14] is shift_in_out64:inst1|shift_in[14] at LCFF_X19_Y5_N3
+C1_shift_in[14] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[13],  ,  , VCC);
+
+
+--C1_shift_in[43] is shift_in_out64:inst1|shift_in[43] at LCFF_X24_Y6_N11
+C1_shift_in[43] = DFFEAS(C1L88, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L175Q is shift_in_out64:inst1|shift_out[13]~7059 at LCFF_X20_Y5_N21
+C1L175Q = DFFEAS(C1L177, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L176 is shift_in_out64:inst1|shift_out[13]~7060 at LCCOMB_X20_Y5_N30
+C1L176 = C1L174 $ C1L175Q;
+
+
+--C1L181 is shift_in_out64:inst1|shift_out[14]~7061 at LCCOMB_X20_Y5_N4
+C1L181 = C1L178 $ (D1L13 & C1_data1[13] # !D1L13 & (C1L176));
+
+
+--C1_shift_in[13] is shift_in_out64:inst1|shift_in[13] at LCFF_X19_Y5_N5
+C1_shift_in[13] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[12],  ,  , VCC);
+
+
+--C1_shift_in[42] is shift_in_out64:inst1|shift_in[42] at LCFF_X24_Y6_N1
+C1_shift_in[42] = DFFEAS(C1L86, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L171Q is shift_in_out64:inst1|shift_out[12]~7062 at LCFF_X20_Y5_N1
+C1L171Q = DFFEAS(C1L173, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L172 is shift_in_out64:inst1|shift_out[12]~7063 at LCCOMB_X20_Y5_N6
+C1L172 = C1L170 $ C1L171Q;
+
+
+--C1L177 is shift_in_out64:inst1|shift_out[13]~7064 at LCCOMB_X20_Y5_N20
+C1L177 = C1L174 $ (D1L13 & C1_data1[12] # !D1L13 & (C1L172));
+
+
+--C1_shift_in[12] is shift_in_out64:inst1|shift_in[12] at LCFF_X19_Y5_N29
+C1_shift_in[12] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[11],  ,  , VCC);
+
+
+--C1_shift_in[41] is shift_in_out64:inst1|shift_in[41] at LCFF_X24_Y6_N7
+C1_shift_in[41] = DFFEAS(C1L84, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L167Q is shift_in_out64:inst1|shift_out[11]~7065 at LCFF_X20_Y5_N29
+C1L167Q = DFFEAS(C1L169, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L168 is shift_in_out64:inst1|shift_out[11]~7066 at LCCOMB_X20_Y5_N2
+C1L168 = C1L166 $ C1L167Q;
+
+
+--C1L173 is shift_in_out64:inst1|shift_out[12]~7067 at LCCOMB_X20_Y5_N0
+C1L173 = C1L170 $ (D1L13 & C1_data1[11] # !D1L13 & (C1L168));
+
+
+--C1_shift_in[11] is shift_in_out64:inst1|shift_in[11] at LCFF_X19_Y5_N27
+C1_shift_in[11] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[10],  ,  , VCC);
+
+
+--C1_shift_in[40] is shift_in_out64:inst1|shift_in[40] at LCFF_X24_Y6_N19
+C1_shift_in[40] = DFFEAS(C1L82, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L163Q is shift_in_out64:inst1|shift_out[10]~7068 at LCFF_X18_Y5_N27
+C1L163Q = DFFEAS(C1L165, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L164 is shift_in_out64:inst1|shift_out[10]~7069 at LCCOMB_X18_Y5_N20
+C1L164 = C1L162 $ C1L163Q;
+
+
+--C1L169 is shift_in_out64:inst1|shift_out[11]~7070 at LCCOMB_X20_Y5_N28
+C1L169 = C1L166 $ (D1L13 & (C1_data1[10]) # !D1L13 & C1L164);
+
+
+--C1_shift_in[10] is shift_in_out64:inst1|shift_in[10] at LCFF_X19_Y5_N7
+C1_shift_in[10] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[9],  ,  , VCC);
+
+
+--C1_shift_in[39] is shift_in_out64:inst1|shift_in[39] at LCFF_X24_Y6_N29
+C1_shift_in[39] = DFFEAS(C1L80, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L159Q is shift_in_out64:inst1|shift_out[9]~7071 at LCFF_X18_Y5_N11
+C1L159Q = DFFEAS(C1L161, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L160 is shift_in_out64:inst1|shift_out[9]~7072 at LCCOMB_X18_Y5_N30
+C1L160 = C1L158 $ C1L159Q;
+
+
+--C1L165 is shift_in_out64:inst1|shift_out[10]~7073 at LCCOMB_X18_Y5_N26
+C1L165 = C1L162 $ (D1L13 & C1_data1[9] # !D1L13 & (C1L160));
+
+
+--C1_shift_in[9] is shift_in_out64:inst1|shift_in[9] at LCFF_X19_Y5_N31
+C1_shift_in[9] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[8],  ,  , VCC);
+
+
+--C1_shift_in[38] is shift_in_out64:inst1|shift_in[38] at LCFF_X24_Y6_N3
+C1_shift_in[38] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[37],  ,  , VCC);
+
+
+--C1L155Q is shift_in_out64:inst1|shift_out[8]~7074 at LCFF_X18_Y5_N15
+C1L155Q = DFFEAS(C1L157, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L156 is shift_in_out64:inst1|shift_out[8]~7075 at LCCOMB_X18_Y5_N18
+C1L156 = C1L154 $ C1L155Q;
+
+
+--C1L161 is shift_in_out64:inst1|shift_out[9]~7076 at LCCOMB_X18_Y5_N10
+C1L161 = C1L158 $ (D1L13 & C1_data1[8] # !D1L13 & (C1L156));
+
+
+--C1_shift_in[8] is shift_in_out64:inst1|shift_in[8] at LCFF_X19_Y5_N9
+C1_shift_in[8] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[7],  ,  , VCC);
+
+
+--C1_shift_in[37] is shift_in_out64:inst1|shift_in[37] at LCFF_X24_Y6_N17
+C1_shift_in[37] = DFFEAS(C1L77, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L151Q is shift_in_out64:inst1|shift_out[7]~7077 at LCFF_X18_Y5_N13
+C1L151Q = DFFEAS(C1L153, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L152 is shift_in_out64:inst1|shift_out[7]~7078 at LCCOMB_X18_Y5_N2
+C1L152 = C1L150 $ C1L151Q;
+
+
+--C1L157 is shift_in_out64:inst1|shift_out[8]~7079 at LCCOMB_X18_Y5_N14
+C1L157 = C1L154 $ (D1L13 & C1_data1[7] # !D1L13 & (C1L152));
+
+
+--C1_shift_in[7] is shift_in_out64:inst1|shift_in[7] at LCFF_X19_Y5_N15
+C1_shift_in[7] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[6],  ,  , VCC);
+
+
+--C1_shift_in[36] is shift_in_out64:inst1|shift_in[36] at LCFF_X24_Y6_N27
+C1_shift_in[36] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[35],  ,  , VCC);
+
+
+--C1L147Q is shift_in_out64:inst1|shift_out[6]~7080 at LCFF_X18_Y5_N25
+C1L147Q = DFFEAS(C1L149, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L148 is shift_in_out64:inst1|shift_out[6]~7081 at LCCOMB_X18_Y5_N16
+C1L148 = C1L147Q $ C1L146;
+
+
+--C1L153 is shift_in_out64:inst1|shift_out[7]~7082 at LCCOMB_X18_Y5_N12
+C1L153 = C1L150 $ (D1L13 & (C1_data1[6]) # !D1L13 & C1L148);
+
+
+--C1_shift_in[6] is shift_in_out64:inst1|shift_in[6] at LCFF_X19_Y5_N23
+C1_shift_in[6] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[5],  ,  , VCC);
+
+
+--C1_shift_in[35] is shift_in_out64:inst1|shift_in[35] at LCFF_X24_Y6_N25
+C1_shift_in[35] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[34],  ,  , VCC);
+
+
+--C1L143Q is shift_in_out64:inst1|shift_out[5]~7083 at LCFF_X17_Y5_N19
+C1L143Q = DFFEAS(C1L145, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L144 is shift_in_out64:inst1|shift_out[5]~7084 at LCCOMB_X18_Y5_N0
+C1L144 = C1L142 $ C1L143Q;
+
+
+--C1L149 is shift_in_out64:inst1|shift_out[6]~7085 at LCCOMB_X18_Y5_N24
+C1L149 = C1L146 $ (D1L13 & C1_data1[5] # !D1L13 & (C1L144));
+
+
+--C1_shift_in[5] is shift_in_out64:inst1|shift_in[5] at LCFF_X19_Y5_N17
+C1_shift_in[5] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[4],  ,  , VCC);
+
+
+--C1_shift_in[34] is shift_in_out64:inst1|shift_in[34] at LCFF_X24_Y6_N9
+C1_shift_in[34] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[33],  ,  , VCC);
+
+
+--C1L139Q is shift_in_out64:inst1|shift_out[4]~7086 at LCFF_X17_Y5_N13
+C1L139Q = DFFEAS(C1L141, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L140 is shift_in_out64:inst1|shift_out[4]~7087 at LCCOMB_X17_Y5_N6
+C1L140 = C1L138 $ C1L139Q;
+
+
+--C1L145 is shift_in_out64:inst1|shift_out[5]~7088 at LCCOMB_X17_Y5_N18
+C1L145 = C1L142 $ (D1L13 & C1_data1[4] # !D1L13 & (C1L140));
+
+
+--C1_shift_in[4] is shift_in_out64:inst1|shift_in[4] at LCFF_X19_Y5_N13
+C1_shift_in[4] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[3],  ,  , VCC);
+
+
+--C1_shift_in[33] is shift_in_out64:inst1|shift_in[33] at LCFF_X24_Y6_N15
+C1_shift_in[33] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[32],  ,  , VCC);
+
+
+--C1L135Q is shift_in_out64:inst1|shift_out[3]~7089 at LCFF_X17_Y5_N3
+C1L135Q = DFFEAS(C1L137, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L136 is shift_in_out64:inst1|shift_out[3]~7090 at LCCOMB_X17_Y5_N0
+C1L136 = C1L134 $ C1L135Q;
+
+
+--C1L141 is shift_in_out64:inst1|shift_out[4]~7091 at LCCOMB_X17_Y5_N12
+C1L141 = C1L138 $ (D1L13 & C1_data1[3] # !D1L13 & (C1L136));
+
+
+--C1_shift_in[3] is shift_in_out64:inst1|shift_in[3] at LCFF_X19_Y5_N25
+C1_shift_in[3] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[2],  ,  , VCC);
+
+
+--C1_shift_in[32] is shift_in_out64:inst1|shift_in[32] at LCFF_X24_Y6_N5
+C1_shift_in[32] = DFFEAS(C1L71, !GLOBAL(A1L4),  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L131Q is shift_in_out64:inst1|shift_out[2]~7092 at LCFF_X17_Y5_N11
+C1L131Q = DFFEAS(C1L133, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L132 is shift_in_out64:inst1|shift_out[2]~7093 at LCCOMB_X17_Y5_N30
+C1L132 = C1L130 $ C1L131Q;
+
+
+--C1L137 is shift_in_out64:inst1|shift_out[3]~7094 at LCCOMB_X17_Y5_N2
+C1L137 = C1L134 $ (D1L13 & C1_data1[2] # !D1L13 & (C1L132));
+
+
+--C1_shift_in[2] is shift_in_out64:inst1|shift_in[2] at LCFF_X19_Y5_N21
+C1_shift_in[2] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[1],  ,  , VCC);
+
+
+--C1L127Q is shift_in_out64:inst1|shift_out[1]~7095 at LCFF_X17_Y5_N29
+C1L127Q = DFFEAS(C1L129, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L128 is shift_in_out64:inst1|shift_out[1]~7096 at LCCOMB_X17_Y5_N26
+C1L128 = C1L126 $ C1L127Q;
+
+
+--C1L133 is shift_in_out64:inst1|shift_out[2]~7097 at LCCOMB_X17_Y5_N10
+C1L133 = C1L130 $ (D1L13 & C1_data1[1] # !D1L13 & (C1L128));
+
+
+--C1_shift_in[1] is shift_in_out64:inst1|shift_in[1] at LCFF_X19_Y5_N11
+C1_shift_in[1] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , C1_shift_in[0],  ,  , VCC);
+
+
+--C1L124Q is shift_in_out64:inst1|shift_out[0]~7098 at LCFF_X17_Y5_N21
+C1L124Q = DFFEAS(C1L123, GLOBAL(D1L9), !GLOBAL(D1L14),  ,  ,  ,  ,  ,  );
+
+
+--C1L125 is shift_in_out64:inst1|shift_out[0]~7099 at LCCOMB_X17_Y5_N22
+C1L125 = C1L123 $ C1L124Q;
+
+
+--C1L129 is shift_in_out64:inst1|shift_out[1]~7100 at LCCOMB_X17_Y5_N28
+C1L129 = C1L126 $ (D1L13 & C1_data1[0] # !D1L13 & (C1L125));
+
+
+--C1_shift_in[0] is shift_in_out64:inst1|shift_in[0] at LCFF_X19_Y5_N19
+C1_shift_in[0] = DFFEAS(UNCONNECTED_DATAIN, !GLOBAL(A1L4),  ,  ,  , input_data,  ,  , VCC);
+
+
+--D1L3 is pwm_control:inst2|counter[0]~37 at LCCOMB_X21_Y7_N26
+D1L3 = !D1_counter[0];
+
+
+--C1_data1[31] is shift_in_out64:inst1|data1[31] at LCCOMB_X24_Y6_N30
+C1_data1[31] = GLOBAL(C1L36) & (C1_shift_in[31]) # !GLOBAL(C1L36) & C1_data1[31];
+
+
+--C1L246 is shift_in_out64:inst1|shift_out[31]~87 at LCCOMB_X22_Y6_N14
+C1L246 = GLOBAL(D1L14) & C1_data1[31] # !GLOBAL(D1L14) & (C1L246);
+
+
+--C1L242 is shift_in_out64:inst1|shift_out[30]~99 at LCCOMB_X22_Y6_N16
+C1L242 = GLOBAL(D1L14) & C1_data1[30] # !GLOBAL(D1L14) & (C1L242);
+
+
+--C1_data1[30] is shift_in_out64:inst1|data1[30] at LCCOMB_X20_Y6_N24
+C1_data1[30] = GLOBAL(C1L36) & (C1_shift_in[30]) # !GLOBAL(C1L36) & C1_data1[30];
+
+
+--C1L238 is shift_in_out64:inst1|shift_out[29]~111 at LCCOMB_X22_Y6_N2
+C1L238 = GLOBAL(D1L14) & (C1_data1[29]) # !GLOBAL(D1L14) & C1L238;
+
+
+--C1_data1[29] is shift_in_out64:inst1|data1[29] at LCCOMB_X20_Y6_N4
+C1_data1[29] = GLOBAL(C1L36) & (C1_shift_in[29]) # !GLOBAL(C1L36) & C1_data1[29];
+
+
+--C1L234 is shift_in_out64:inst1|shift_out[28]~123 at LCCOMB_X22_Y6_N8
+C1L234 = GLOBAL(D1L14) & C1_data1[28] # !GLOBAL(D1L14) & (C1L234);
+
+
+--C1_data1[28] is shift_in_out64:inst1|data1[28] at LCCOMB_X20_Y6_N30
+C1_data1[28] = GLOBAL(C1L36) & (C1_shift_in[28]) # !GLOBAL(C1L36) & C1_data1[28];
+
+
+--C1L230 is shift_in_out64:inst1|shift_out[27]~135 at LCCOMB_X22_Y6_N20
+C1L230 = GLOBAL(D1L14) & C1_data1[27] # !GLOBAL(D1L14) & (C1L230);
+
+
+--C1_data1[27] is shift_in_out64:inst1|data1[27] at LCCOMB_X20_Y6_N0
+C1_data1[27] = GLOBAL(C1L36) & (C1_shift_in[27]) # !GLOBAL(C1L36) & C1_data1[27];
+
+
+--C1L226 is shift_in_out64:inst1|shift_out[26]~147 at LCCOMB_X21_Y6_N24
+C1L226 = GLOBAL(D1L14) & C1_data1[26] # !GLOBAL(D1L14) & (C1L226);
+
+
+--C1_data1[26] is shift_in_out64:inst1|data1[26] at LCCOMB_X20_Y6_N10
+C1_data1[26] = GLOBAL(C1L36) & (C1_shift_in[26]) # !GLOBAL(C1L36) & C1_data1[26];
+
+
+--C1L222 is shift_in_out64:inst1|shift_out[25]~159 at LCCOMB_X21_Y6_N20
+C1L222 = GLOBAL(D1L14) & C1_data1[25] # !GLOBAL(D1L14) & (C1L222);
+
+
+--C1_data1[25] is shift_in_out64:inst1|data1[25] at LCCOMB_X20_Y6_N18
+C1_data1[25] = GLOBAL(C1L36) & (C1_shift_in[25]) # !GLOBAL(C1L36) & C1_data1[25];
+
+
+--C1L218 is shift_in_out64:inst1|shift_out[24]~171 at LCCOMB_X21_Y6_N2
+C1L218 = GLOBAL(D1L14) & (C1_data1[24]) # !GLOBAL(D1L14) & C1L218;
+
+
+--C1_data1[24] is shift_in_out64:inst1|data1[24] at LCCOMB_X20_Y6_N12
+C1_data1[24] = GLOBAL(C1L36) & (C1_shift_in[24]) # !GLOBAL(C1L36) & C1_data1[24];
+
+
+--C1L214 is shift_in_out64:inst1|shift_out[23]~183 at LCCOMB_X21_Y6_N18
+C1L214 = GLOBAL(D1L14) & C1_data1[23] # !GLOBAL(D1L14) & (C1L214);
+
+
+--C1_data1[23] is shift_in_out64:inst1|data1[23] at LCCOMB_X20_Y6_N26
+C1_data1[23] = GLOBAL(C1L36) & (C1_shift_in[23]) # !GLOBAL(C1L36) & C1_data1[23];
+
+
+--C1L210 is shift_in_out64:inst1|shift_out[22]~195 at LCCOMB_X21_Y6_N8
+C1L210 = GLOBAL(D1L14) & C1_data1[22] # !GLOBAL(D1L14) & (C1L210);
+
+
+--C1_data1[22] is shift_in_out64:inst1|data1[22] at LCCOMB_X20_Y6_N2
+C1_data1[22] = GLOBAL(C1L36) & (C1_shift_in[22]) # !GLOBAL(C1L36) & C1_data1[22];
+
+
+--C1L206 is shift_in_out64:inst1|shift_out[21]~207 at LCCOMB_X21_Y6_N4
+C1L206 = GLOBAL(D1L14) & C1_data1[21] # !GLOBAL(D1L14) & (C1L206);
+
+
+--C1_data1[21] is shift_in_out64:inst1|data1[21] at LCCOMB_X20_Y6_N8
+C1_data1[21] = GLOBAL(C1L36) & (C1_shift_in[21]) # !GLOBAL(C1L36) & C1_data1[21];
+
+
+--C1L202 is shift_in_out64:inst1|shift_out[20]~219 at LCCOMB_X20_Y7_N0
+C1L202 = GLOBAL(D1L14) & C1_data1[20] # !GLOBAL(D1L14) & (C1L202);
+
+
+--C1_data1[20] is shift_in_out64:inst1|data1[20] at LCCOMB_X20_Y6_N16
+C1_data1[20] = GLOBAL(C1L36) & (C1_shift_in[20]) # !GLOBAL(C1L36) & C1_data1[20];
+
+
+--C1L198 is shift_in_out64:inst1|shift_out[19]~231 at LCCOMB_X20_Y7_N14
+C1L198 = GLOBAL(D1L14) & C1_data1[19] # !GLOBAL(D1L14) & (C1L198);
+
+
+--C1_data1[19] is shift_in_out64:inst1|data1[19] at LCCOMB_X20_Y6_N6
+C1_data1[19] = GLOBAL(C1L36) & (C1_shift_in[19]) # !GLOBAL(C1L36) & C1_data1[19];
+
+
+--C1L194 is shift_in_out64:inst1|shift_out[18]~243 at LCCOMB_X20_Y7_N24
+C1L194 = GLOBAL(D1L14) & C1_data1[18] # !GLOBAL(D1L14) & (C1L194);
+
+
+--C1_data1[18] is shift_in_out64:inst1|data1[18] at LCCOMB_X20_Y6_N22
+C1_data1[18] = GLOBAL(C1L36) & (C1_shift_in[18]) # !GLOBAL(C1L36) & C1_data1[18];
+
+
+--C1L190 is shift_in_out64:inst1|shift_out[17]~255 at LCCOMB_X20_Y7_N20
+C1L190 = GLOBAL(D1L14) & C1_data1[17] # !GLOBAL(D1L14) & (C1L190);
+
+
+--C1_data1[17] is shift_in_out64:inst1|data1[17] at LCCOMB_X20_Y6_N20
+C1_data1[17] = GLOBAL(C1L36) & (C1_shift_in[17]) # !GLOBAL(C1L36) & C1_data1[17];
+
+
+--C1L186 is shift_in_out64:inst1|shift_out[16]~267 at LCCOMB_X20_Y7_N28
+C1L186 = GLOBAL(D1L14) & (C1_data1[16]) # !GLOBAL(D1L14) & C1L186;
+
+
+--C1_data1[16] is shift_in_out64:inst1|data1[16] at LCCOMB_X20_Y6_N28
+C1_data1[16] = GLOBAL(C1L36) & (C1_shift_in[16]) # !GLOBAL(C1L36) & C1_data1[16];
+
+
+--C1L182 is shift_in_out64:inst1|shift_out[15]~279 at LCCOMB_X20_Y5_N24
+C1L182 = GLOBAL(D1L14) & C1_data1[15] # !GLOBAL(D1L14) & (C1L182);
+
+
+--C1_data1[15] is shift_in_out64:inst1|data1[15] at LCCOMB_X20_Y6_N14
+C1_data1[15] = GLOBAL(C1L36) & (C1_shift_in[15]) # !GLOBAL(C1L36) & C1_data1[15];
+
+
+--C1L178 is shift_in_out64:inst1|shift_out[14]~291 at LCCOMB_X20_Y5_N10
+C1L178 = GLOBAL(D1L14) & (C1_data1[14]) # !GLOBAL(D1L14) & C1L178;
+
+
+--C1_data1[14] is shift_in_out64:inst1|data1[14] at LCCOMB_X19_Y5_N2
+C1_data1[14] = GLOBAL(C1L36) & (C1_shift_in[14]) # !GLOBAL(C1L36) & C1_data1[14];
+
+
+--C1L174 is shift_in_out64:inst1|shift_out[13]~303 at LCCOMB_X20_Y5_N22
+C1L174 = GLOBAL(D1L14) & C1_data1[13] # !GLOBAL(D1L14) & (C1L174);
+
+
+--C1_data1[13] is shift_in_out64:inst1|data1[13] at LCCOMB_X19_Y5_N4
+C1_data1[13] = GLOBAL(C1L36) & (C1_shift_in[13]) # !GLOBAL(C1L36) & C1_data1[13];
+
+
+--C1L170 is shift_in_out64:inst1|shift_out[12]~315 at LCCOMB_X20_Y5_N16
+C1L170 = GLOBAL(D1L14) & C1_data1[12] # !GLOBAL(D1L14) & (C1L170);
+
+
+--C1_data1[12] is shift_in_out64:inst1|data1[12] at LCCOMB_X19_Y5_N28
+C1_data1[12] = GLOBAL(C1L36) & (C1_shift_in[12]) # !GLOBAL(C1L36) & C1_data1[12];
+
+
+--C1L166 is shift_in_out64:inst1|shift_out[11]~327 at LCCOMB_X20_Y5_N14
+C1L166 = GLOBAL(D1L14) & C1_data1[11] # !GLOBAL(D1L14) & (C1L166);
+
+
+--C1_data1[11] is shift_in_out64:inst1|data1[11] at LCCOMB_X19_Y5_N26
+C1_data1[11] = GLOBAL(C1L36) & (C1_shift_in[11]) # !GLOBAL(C1L36) & C1_data1[11];
+
+
+--C1L162 is shift_in_out64:inst1|shift_out[10]~339 at LCCOMB_X18_Y5_N22
+C1L162 = GLOBAL(D1L14) & (C1_data1[10]) # !GLOBAL(D1L14) & C1L162;
+
+
+--C1_data1[10] is shift_in_out64:inst1|data1[10] at LCCOMB_X19_Y5_N6
+C1_data1[10] = GLOBAL(C1L36) & (C1_shift_in[10]) # !GLOBAL(C1L36) & C1_data1[10];
+
+
+--C1L158 is shift_in_out64:inst1|shift_out[9]~351 at LCCOMB_X18_Y5_N8
+C1L158 = GLOBAL(D1L14) & C1_data1[9] # !GLOBAL(D1L14) & (C1L158);
+
+
+--C1_data1[9] is shift_in_out64:inst1|data1[9] at LCCOMB_X19_Y5_N30
+C1_data1[9] = GLOBAL(C1L36) & (C1_shift_in[9]) # !GLOBAL(C1L36) & C1_data1[9];
+
+
+--C1L154 is shift_in_out64:inst1|shift_out[8]~363 at LCCOMB_X18_Y5_N28
+C1L154 = GLOBAL(D1L14) & (C1_data1[8]) # !GLOBAL(D1L14) & C1L154;
+
+
+--C1_data1[8] is shift_in_out64:inst1|data1[8] at LCCOMB_X19_Y5_N8
+C1_data1[8] = GLOBAL(C1L36) & (C1_shift_in[8]) # !GLOBAL(C1L36) & C1_data1[8];
+
+
+--C1L150 is shift_in_out64:inst1|shift_out[7]~375 at LCCOMB_X18_Y5_N6
+C1L150 = GLOBAL(D1L14) & (C1_data1[7]) # !GLOBAL(D1L14) & C1L150;
+
+
+--C1_data1[7] is shift_in_out64:inst1|data1[7] at LCCOMB_X19_Y5_N14
+C1_data1[7] = GLOBAL(C1L36) & (C1_shift_in[7]) # !GLOBAL(C1L36) & C1_data1[7];
+
+
+--C1L146 is shift_in_out64:inst1|shift_out[6]~387 at LCCOMB_X18_Y5_N4
+C1L146 = GLOBAL(D1L14) & C1_data1[6] # !GLOBAL(D1L14) & (C1L146);
+
+
+--C1_data1[6] is shift_in_out64:inst1|data1[6] at LCCOMB_X19_Y5_N22
+C1_data1[6] = GLOBAL(C1L36) & (C1_shift_in[6]) # !GLOBAL(C1L36) & C1_data1[6];
+
+
+--C1L142 is shift_in_out64:inst1|shift_out[5]~399 at LCCOMB_X17_Y5_N24
+C1L142 = GLOBAL(D1L14) & C1_data1[5] # !GLOBAL(D1L14) & (C1L142);
+
+
+--C1_data1[5] is shift_in_out64:inst1|data1[5] at LCCOMB_X19_Y5_N16
+C1_data1[5] = GLOBAL(C1L36) & (C1_shift_in[5]) # !GLOBAL(C1L36) & C1_data1[5];
+
+
+--C1L138 is shift_in_out64:inst1|shift_out[4]~411 at LCCOMB_X17_Y5_N4
+C1L138 = GLOBAL(D1L14) & C1_data1[4] # !GLOBAL(D1L14) & (C1L138);
+
+
+--C1_data1[4] is shift_in_out64:inst1|data1[4] at LCCOMB_X19_Y5_N12
+C1_data1[4] = GLOBAL(C1L36) & (C1_shift_in[4]) # !GLOBAL(C1L36) & C1_data1[4];
+
+
+--C1L134 is shift_in_out64:inst1|shift_out[3]~423 at LCCOMB_X17_Y5_N16
+C1L134 = GLOBAL(D1L14) & C1_data1[3] # !GLOBAL(D1L14) & (C1L134);
+
+
+--C1_data1[3] is shift_in_out64:inst1|data1[3] at LCCOMB_X19_Y5_N24
+C1_data1[3] = GLOBAL(C1L36) & (C1_shift_in[3]) # !GLOBAL(C1L36) & C1_data1[3];
+
+
+--C1L130 is shift_in_out64:inst1|shift_out[2]~435 at LCCOMB_X17_Y5_N14
+C1L130 = GLOBAL(D1L14) & C1_data1[2] # !GLOBAL(D1L14) & (C1L130);
+
+
+--C1_data1[2] is shift_in_out64:inst1|data1[2] at LCCOMB_X19_Y5_N20
+C1_data1[2] = GLOBAL(C1L36) & (C1_shift_in[2]) # !GLOBAL(C1L36) & C1_data1[2];
+
+
+--C1L126 is shift_in_out64:inst1|shift_out[1]~447 at LCCOMB_X17_Y5_N8
+C1L126 = GLOBAL(D1L14) & C1_data1[1] # !GLOBAL(D1L14) & (C1L126);
+
+
+--C1_data1[1] is shift_in_out64:inst1|data1[1] at LCCOMB_X19_Y5_N10
+C1_data1[1] = GLOBAL(C1L36) & (C1_shift_in[1]) # !GLOBAL(C1L36) & C1_data1[1];
+
+
+--C1L123 is shift_in_out64:inst1|shift_out[0]~459 at LCCOMB_X17_Y5_N20
+C1L123 = GLOBAL(D1L14) & C1_data1[0] # !GLOBAL(D1L14) & (C1L123);
+
+
+--C1_data1[0] is shift_in_out64:inst1|data1[0] at LCCOMB_X19_Y5_N18
+C1_data1[0] = GLOBAL(C1L36) & (C1_shift_in[0]) # !GLOBAL(C1L36) & C1_data1[0];
+
+
+--input_data is input_data at PIN_21
+--operation mode is input
+
+input_data = INPUT();
+
+
+--input_clock is input_clock at PIN_17
+--operation mode is input
+
+input_clock = INPUT();
+
+
+--input_strobe is input_strobe at PIN_22
+--operation mode is input
+
+input_strobe = INPUT();
+
+
+--clockx4 is clockx4 at PIN_18
+--operation mode is input
+
+clockx4 = INPUT();
+
+
+--test1 is test1 at PIN_94
+--operation mode is output
+
+test1 = OUTPUT(D1_sel_counter[0]);
+
+
+--test2 is test2 at PIN_64
+--operation mode is output
+
+test2 = OUTPUT(D1_sel_counter[1]);
+
+
+--test3 is test3 at PIN_86
+--operation mode is output
+
+test3 = OUTPUT(D1L8);
+
+
+--test4 is test4 at PIN_92
+--operation mode is output
+
+test4 = OUTPUT(D1L10);
+
+
+--test5 is test5 at PIN_63
+--operation mode is output
+
+test5 = OUTPUT(D1L13);
+
+
+--mod_out is mod_out at PIN_121
+--operation mode is output
+
+mod_out = OUTPUT(B1L1);
+
+
+--test6 is test6 at PIN_87
+--operation mode is output
+
+test6 = OUTPUT(C1L248);
+
+
+--test7 is test7 at PIN_27
+--operation mode is output
+
+test7 = OUTPUT(input_data);
+
+
+--test8 is test8 at PIN_7
+--operation mode is output
+
+test8 = OUTPUT(input_clock);
+
+
+--test9 is test9 at PIN_93
+--operation mode is output
+
+test9 = OUTPUT(input_strobe);
+
+
+
+
+
+--A1L2 is clockx4~clkctrl at CLKCTRL_G1
+A1L2 = cycloneii_clkctrl(.INCLK[0] = clockx4) WITH (clock_type = "Global Clock");
+
+
+--D1L14 is pwm_control:inst2|output_strobe~252clkctrl at CLKCTRL_G6
+D1L14 = cycloneii_clkctrl(.INCLK[0] = D1L13) WITH (clock_type = "Global Clock");
+
+
+--D1L9 is pwm_control:inst2|output_clock0~289clkctrl at CLKCTRL_G4
+D1L9 = cycloneii_clkctrl(.INCLK[0] = D1L8) WITH (clock_type = "Global Clock");
+
+
+--A1L4 is input_clock~clkctrl at CLKCTRL_G2
+A1L4 = cycloneii_clkctrl(.INCLK[0] = input_clock) WITH (clock_type = "Global Clock");
+
+
+--D1L38 is pwm_control:inst2|pwm_template0~11clkctrl at CLKCTRL_G5
+D1L38 = cycloneii_clkctrl(.INCLK[0] = D1L37) WITH (clock_type = "Global Clock");
+
+
+--C1L36 is shift_in_out64:inst1|process0~48clkctrl at CLKCTRL_G7
+C1L36 = cycloneii_clkctrl(.INCLK[0] = C1L35) WITH (clock_type = "Global Clock");
+
+
+--C1L71 is shift_in_out64:inst1|shift_in[32]~feeder at LCCOMB_X24_Y6_N4
+C1L71 = C1_shift_in[31];
+
+
+--C1L119 is shift_in_out64:inst1|shift_in[60]~feeder at LCCOMB_X26_Y8_N0
+C1L119 = C1_shift_in[59];
+
+
+--C1L117 is shift_in_out64:inst1|shift_in[59]~feeder at LCCOMB_X26_Y8_N28
+C1L117 = C1_shift_in[58];
+
+
+--C1L115 is shift_in_out64:inst1|shift_in[58]~feeder at LCCOMB_X26_Y8_N12
+C1L115 = C1_shift_in[57];
+
+
+--C1L113 is shift_in_out64:inst1|shift_in[57]~feeder at LCCOMB_X26_Y8_N10
+C1L113 = C1_shift_in[56];
+
+
+--C1L111 is shift_in_out64:inst1|shift_in[56]~feeder at LCCOMB_X26_Y8_N26
+C1L111 = C1_shift_in[55];
+
+
+--C1L109 is shift_in_out64:inst1|shift_in[55]~feeder at LCCOMB_X26_Y8_N30
+C1L109 = C1_shift_in[54];
+
+
+--C1L107 is shift_in_out64:inst1|shift_in[54]~feeder at LCCOMB_X26_Y8_N18
+C1L107 = C1_shift_in[53];
+
+
+--C1L104 is shift_in_out64:inst1|shift_in[52]~feeder at LCCOMB_X26_Y8_N6
+C1L104 = C1_shift_in[51];
+
+
+--C1L101 is shift_in_out64:inst1|shift_in[50]~feeder at LCCOMB_X26_Y8_N4
+C1L101 = C1_shift_in[49];
+
+
+--C1L98 is shift_in_out64:inst1|shift_in[48]~feeder at LCCOMB_X26_Y8_N24
+C1L98 = C1_shift_in[47];
+
+
+--C1L96 is shift_in_out64:inst1|shift_in[47]~feeder at LCCOMB_X26_Y8_N20
+C1L96 = C1_shift_in[46];
+
+
+--C1L94 is shift_in_out64:inst1|shift_in[46]~feeder at LCCOMB_X24_Y6_N20
+C1L94 = C1_shift_in[45];
+
+
+--C1L92 is shift_in_out64:inst1|shift_in[45]~feeder at LCCOMB_X24_Y6_N22
+C1L92 = C1_shift_in[44];
+
+
+--C1L90 is shift_in_out64:inst1|shift_in[44]~feeder at LCCOMB_X24_Y6_N12
+C1L90 = C1_shift_in[43];
+
+
+--C1L88 is shift_in_out64:inst1|shift_in[43]~feeder at LCCOMB_X24_Y6_N10
+C1L88 = C1_shift_in[42];
+
+
+--C1L86 is shift_in_out64:inst1|shift_in[42]~feeder at LCCOMB_X24_Y6_N0
+C1L86 = C1_shift_in[41];
+
+
+--C1L84 is shift_in_out64:inst1|shift_in[41]~feeder at LCCOMB_X24_Y6_N6
+C1L84 = C1_shift_in[40];
+
+
+--C1L82 is shift_in_out64:inst1|shift_in[40]~feeder at LCCOMB_X24_Y6_N18
+C1L82 = C1_shift_in[39];
+
+
+--C1L80 is shift_in_out64:inst1|shift_in[39]~feeder at LCCOMB_X24_Y6_N28
+C1L80 = C1_shift_in[38];
+
+
+--C1L77 is shift_in_out64:inst1|shift_in[37]~feeder at LCCOMB_X24_Y6_N16
+C1L77 = C1_shift_in[36];
+
+

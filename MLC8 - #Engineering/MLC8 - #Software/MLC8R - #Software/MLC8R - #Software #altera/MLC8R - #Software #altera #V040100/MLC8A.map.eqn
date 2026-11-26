@@ -1,0 +1,1227 @@
+-- Copyright (C) 1991-2005 Altera Corporation
+-- Your use of Altera Corporation's design tools, logic functions 
+-- and other software and tools, and its AMPP partner logic 
+-- functions, and any output files any of the foregoing 
+-- (including device programming or simulation files), and any 
+-- associated documentation or information are expressly subject 
+-- to the terms and conditions of the Altera Program License 
+-- Subscription Agreement, Altera MegaCore Function License 
+-- Agreement, or other applicable license agreement, including, 
+-- without limitation, that your use is for the sole purpose of 
+-- programming logic devices manufactured by Altera and sold by 
+-- Altera or its authorized distributors.  Please refer to the 
+-- applicable agreement for further details.
+--D1_counter[0] is blanking_pulse:inst12|counter[0]
+D1_counter[0] = DFFEAS(D1L3, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--D1_counter[1] is blanking_pulse:inst12|counter[1]
+D1_counter[1] = DFFEAS(D1L6, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--D1_counter[2] is blanking_pulse:inst12|counter[2]
+D1_counter[2] = DFFEAS(D1L9, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--D1_counter[3] is blanking_pulse:inst12|counter[3]
+D1_counter[3] = DFFEAS(D1L12, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--A1L36 is rtl~946
+A1L36 = !D1_counter[0] & !D1_counter[1] & !D1_counter[2] & !D1_counter[3];
+
+
+--D1_counter[7] is blanking_pulse:inst12|counter[7]
+D1_counter[7] = DFFEAS(D1L24, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--D1_counter[4] is blanking_pulse:inst12|counter[4]
+D1_counter[4] = DFFEAS(D1L15, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--D1_counter[5] is blanking_pulse:inst12|counter[5]
+D1_counter[5] = DFFEAS(D1L18, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--D1_counter[6] is blanking_pulse:inst12|counter[6]
+D1_counter[6] = DFFEAS(D1L21, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--A1L37 is rtl~947
+A1L37 = D1_counter[7] & !D1_counter[4] & !D1_counter[5] & !D1_counter[6];
+
+
+--D1_counter[8] is blanking_pulse:inst12|counter[8]
+D1_counter[8] = DFFEAS(D1L27, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--D1_counter[9] is blanking_pulse:inst12|counter[9]
+D1_counter[9] = DFFEAS(D1L30, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--D1_counter[10] is blanking_pulse:inst12|counter[10]
+D1_counter[10] = DFFEAS(D1L33, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--D1_counter[11] is blanking_pulse:inst12|counter[11]
+D1_counter[11] = DFFEAS(D1L36, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--A1L38 is rtl~948
+A1L38 = !D1_counter[8] & !D1_counter[9] & !D1_counter[10] & !D1_counter[11];
+
+
+--A1L39 is rtl~949
+A1L39 = !A1L38 # !A1L37 # !A1L36;
+
+
+--C1_latch_counter[12] is pwm_demod:inst11|latch_counter[12]
+C1_latch_counter[12] = DFFEAS(C1L39, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[10] is pwm_demod:inst11|latch_counter[10]
+C1_latch_counter[10] = DFFEAS(C1L33, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[11] is pwm_demod:inst11|latch_counter[11]
+C1_latch_counter[11] = DFFEAS(C1L36, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1L42 is pwm_demod:inst11|process0~340
+C1L42 = C1_latch_counter[12] # C1_latch_counter[10] & C1_latch_counter[11];
+
+
+--C1_latch_counter[7] is pwm_demod:inst11|latch_counter[7]
+C1_latch_counter[7] = DFFEAS(C1L24, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[8] is pwm_demod:inst11|latch_counter[8]
+C1_latch_counter[8] = DFFEAS(C1L27, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[5] is pwm_demod:inst11|latch_counter[5]
+C1_latch_counter[5] = DFFEAS(C1L18, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1L43 is pwm_demod:inst11|process0~341
+C1L43 = C1_latch_counter[7] # C1_latch_counter[8] # C1_latch_counter[5];
+
+
+--C1_latch_counter[4] is pwm_demod:inst11|latch_counter[4]
+C1_latch_counter[4] = DFFEAS(C1L15, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[0] is pwm_demod:inst11|latch_counter[0]
+C1_latch_counter[0] = DFFEAS(C1L3, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[1] is pwm_demod:inst11|latch_counter[1]
+C1_latch_counter[1] = DFFEAS(C1L6, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[2] is pwm_demod:inst11|latch_counter[2]
+C1_latch_counter[2] = DFFEAS(C1L9, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1_latch_counter[3] is pwm_demod:inst11|latch_counter[3]
+C1_latch_counter[3] = DFFEAS(C1L12, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1L44 is pwm_demod:inst11|process0~342
+C1L44 = C1_latch_counter[0] & C1_latch_counter[1] & C1_latch_counter[2] & C1_latch_counter[3];
+
+
+--C1_latch_counter[9] is pwm_demod:inst11|latch_counter[9]
+C1_latch_counter[9] = DFFEAS(C1L30, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1L45 is pwm_demod:inst11|process0~343
+C1L45 = !C1_latch_counter[9] & (C1L43 # C1_latch_counter[4] & C1L44);
+
+
+--C1L46 is pwm_demod:inst11|process0~344
+C1L46 = !C1_latch_counter[0] & !C1_latch_counter[1] & !C1_latch_counter[2] & !C1_latch_counter[5];
+
+
+--C1L47 is pwm_demod:inst11|process0~345
+C1L47 = C1L46 & !C1_latch_counter[4] & !C1_latch_counter[3] & !C1_latch_counter[11];
+
+
+--C1_latch_counter[6] is pwm_demod:inst11|latch_counter[6]
+C1_latch_counter[6] = DFFEAS(C1L21, osc_in, !data_in1,  ,  ,  ,  ,  ,  );
+
+
+--C1L48 is pwm_demod:inst11|process0~346
+C1L48 = C1_latch_counter[11] & (C1_latch_counter[9] # C1_latch_counter[6]) # !C1_latch_counter[11] & (C1_latch_counter[9] & !C1_latch_counter[6] # !C1_latch_counter[8]);
+
+
+--C1L49 is pwm_demod:inst11|process0~347
+C1L49 = C1L47 # C1L48 # !C1_latch_counter[7] & !C1_latch_counter[11];
+
+
+--C1L50 is pwm_demod:inst11|process0~348
+C1L50 = C1L42 # !C1_latch_counter[10] & (C1L45 # C1L49);
+
+
+--C1_sample_clk_enable is pwm_demod:inst11|sample_clk_enable
+C1_sample_clk_enable = DFFEAS(VCC, C1_sample_clk_edge, !A1L43,  ,  ,  ,  ,  ,  );
+
+
+--C1L41 is pwm_demod:inst11|output_strobe~22
+C1L41 = C1_latch_counter[9] # C1_latch_counter[11] # C1_latch_counter[12] # !C1_latch_counter[10];
+
+
+--B1_fpga_miso is spi:inst6|fpga_miso
+B1_fpga_miso = DFFEAS(B1L29, SPI_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_miso is spi:inst6|miso
+B1_miso = B1_fpga_miso & SPI_CS;
+
+
+--D1L3 is blanking_pulse:inst12|counter[0]~132
+D1L3 = D1_counter[0] $ VCC;
+
+--D1L4 is blanking_pulse:inst12|counter[0]~133
+D1L4 = CARRY(D1_counter[0]);
+
+
+--D1L6 is blanking_pulse:inst12|counter[1]~134
+D1L6 = D1_counter[1] & D1L4 & VCC # !D1_counter[1] & !D1L4;
+
+--D1L7 is blanking_pulse:inst12|counter[1]~135
+D1L7 = CARRY(!D1_counter[1] & !D1L4);
+
+
+--D1L9 is blanking_pulse:inst12|counter[2]~136
+D1L9 = D1_counter[2] & (GND # !D1L7) # !D1_counter[2] & (D1L7 $ GND);
+
+--D1L10 is blanking_pulse:inst12|counter[2]~137
+D1L10 = CARRY(D1_counter[2] # !D1L7);
+
+
+--D1L12 is blanking_pulse:inst12|counter[3]~138
+D1L12 = D1_counter[3] & D1L10 & VCC # !D1_counter[3] & !D1L10;
+
+--D1L13 is blanking_pulse:inst12|counter[3]~139
+D1L13 = CARRY(!D1_counter[3] & !D1L10);
+
+
+--D1L15 is blanking_pulse:inst12|counter[4]~140
+D1L15 = D1_counter[4] & (GND # !D1L13) # !D1_counter[4] & (D1L13 $ GND);
+
+--D1L16 is blanking_pulse:inst12|counter[4]~141
+D1L16 = CARRY(D1_counter[4] # !D1L13);
+
+
+--D1L18 is blanking_pulse:inst12|counter[5]~142
+D1L18 = D1_counter[5] & D1L16 & VCC # !D1_counter[5] & !D1L16;
+
+--D1L19 is blanking_pulse:inst12|counter[5]~143
+D1L19 = CARRY(!D1_counter[5] & !D1L16);
+
+
+--D1L21 is blanking_pulse:inst12|counter[6]~144
+D1L21 = D1_counter[6] & (GND # !D1L19) # !D1_counter[6] & (D1L19 $ GND);
+
+--D1L22 is blanking_pulse:inst12|counter[6]~145
+D1L22 = CARRY(D1_counter[6] # !D1L19);
+
+
+--D1L24 is blanking_pulse:inst12|counter[7]~146
+D1L24 = D1_counter[7] & (D1L22 $ GND) # !D1_counter[7] & !D1L22 & VCC;
+
+--D1L25 is blanking_pulse:inst12|counter[7]~147
+D1L25 = CARRY(D1_counter[7] & !D1L22);
+
+
+--D1L27 is blanking_pulse:inst12|counter[8]~148
+D1L27 = D1_counter[8] & (GND # !D1L25) # !D1_counter[8] & (D1L25 $ GND);
+
+--D1L28 is blanking_pulse:inst12|counter[8]~149
+D1L28 = CARRY(D1_counter[8] # !D1L25);
+
+
+--D1L30 is blanking_pulse:inst12|counter[9]~150
+D1L30 = D1_counter[9] & D1L28 & VCC # !D1_counter[9] & !D1L28;
+
+--D1L31 is blanking_pulse:inst12|counter[9]~151
+D1L31 = CARRY(!D1_counter[9] & !D1L28);
+
+
+--D1L33 is blanking_pulse:inst12|counter[10]~152
+D1L33 = D1_counter[10] & (GND # !D1L31) # !D1_counter[10] & (D1L31 $ GND);
+
+--D1L34 is blanking_pulse:inst12|counter[10]~153
+D1L34 = CARRY(D1_counter[10] # !D1L31);
+
+
+--D1L36 is blanking_pulse:inst12|counter[11]~154
+D1L36 = D1_counter[11] $ !D1L34;
+
+
+--C1L3 is pwm_demod:inst11|latch_counter[0]~227
+C1L3 = C1_latch_counter[0] $ VCC;
+
+--C1L4 is pwm_demod:inst11|latch_counter[0]~228
+C1L4 = CARRY(C1_latch_counter[0]);
+
+
+--C1L6 is pwm_demod:inst11|latch_counter[1]~229
+C1L6 = C1_latch_counter[1] & !C1L4 # !C1_latch_counter[1] & (C1L4 # GND);
+
+--C1L7 is pwm_demod:inst11|latch_counter[1]~230
+C1L7 = CARRY(!C1L4 # !C1_latch_counter[1]);
+
+
+--C1L9 is pwm_demod:inst11|latch_counter[2]~231
+C1L9 = C1_latch_counter[2] & (C1L7 $ GND) # !C1_latch_counter[2] & !C1L7 & VCC;
+
+--C1L10 is pwm_demod:inst11|latch_counter[2]~232
+C1L10 = CARRY(C1_latch_counter[2] & !C1L7);
+
+
+--C1L12 is pwm_demod:inst11|latch_counter[3]~233
+C1L12 = C1_latch_counter[3] & !C1L10 # !C1_latch_counter[3] & (C1L10 # GND);
+
+--C1L13 is pwm_demod:inst11|latch_counter[3]~234
+C1L13 = CARRY(!C1L10 # !C1_latch_counter[3]);
+
+
+--C1L15 is pwm_demod:inst11|latch_counter[4]~235
+C1L15 = C1_latch_counter[4] & (C1L13 $ GND) # !C1_latch_counter[4] & !C1L13 & VCC;
+
+--C1L16 is pwm_demod:inst11|latch_counter[4]~236
+C1L16 = CARRY(C1_latch_counter[4] & !C1L13);
+
+
+--C1L18 is pwm_demod:inst11|latch_counter[5]~237
+C1L18 = C1_latch_counter[5] & !C1L16 # !C1_latch_counter[5] & (C1L16 # GND);
+
+--C1L19 is pwm_demod:inst11|latch_counter[5]~238
+C1L19 = CARRY(!C1L16 # !C1_latch_counter[5]);
+
+
+--C1L21 is pwm_demod:inst11|latch_counter[6]~239
+C1L21 = C1_latch_counter[6] & (C1L19 $ GND) # !C1_latch_counter[6] & !C1L19 & VCC;
+
+--C1L22 is pwm_demod:inst11|latch_counter[6]~240
+C1L22 = CARRY(C1_latch_counter[6] & !C1L19);
+
+
+--C1L24 is pwm_demod:inst11|latch_counter[7]~241
+C1L24 = C1_latch_counter[7] & !C1L22 # !C1_latch_counter[7] & (C1L22 # GND);
+
+--C1L25 is pwm_demod:inst11|latch_counter[7]~242
+C1L25 = CARRY(!C1L22 # !C1_latch_counter[7]);
+
+
+--C1L27 is pwm_demod:inst11|latch_counter[8]~243
+C1L27 = C1_latch_counter[8] & (C1L25 $ GND) # !C1_latch_counter[8] & !C1L25 & VCC;
+
+--C1L28 is pwm_demod:inst11|latch_counter[8]~244
+C1L28 = CARRY(C1_latch_counter[8] & !C1L25);
+
+
+--C1L30 is pwm_demod:inst11|latch_counter[9]~245
+C1L30 = C1_latch_counter[9] & !C1L28 # !C1_latch_counter[9] & (C1L28 # GND);
+
+--C1L31 is pwm_demod:inst11|latch_counter[9]~246
+C1L31 = CARRY(!C1L28 # !C1_latch_counter[9]);
+
+
+--C1L33 is pwm_demod:inst11|latch_counter[10]~247
+C1L33 = C1_latch_counter[10] & (C1L31 $ GND) # !C1_latch_counter[10] & !C1L31 & VCC;
+
+--C1L34 is pwm_demod:inst11|latch_counter[10]~248
+C1L34 = CARRY(C1_latch_counter[10] & !C1L31);
+
+
+--C1L36 is pwm_demod:inst11|latch_counter[11]~249
+C1L36 = C1_latch_counter[11] & !C1L34 # !C1_latch_counter[11] & (C1L34 # GND);
+
+--C1L37 is pwm_demod:inst11|latch_counter[11]~250
+C1L37 = CARRY(!C1L34 # !C1_latch_counter[11]);
+
+
+--C1L39 is pwm_demod:inst11|latch_counter[12]~251
+C1L39 = C1_latch_counter[12] $ !C1L37;
+
+
+--C1_sample_clk_edge is pwm_demod:inst11|sample_clk_edge
+C1_sample_clk_edge = DFFEAS(data_in1, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_sample_clk_counter[0] is pwm_demod:inst11|sample_clk_counter[0]
+C1_sample_clk_counter[0] = DFFEAS(C1L53, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[1] is pwm_demod:inst11|sample_clk_counter[1]
+C1_sample_clk_counter[1] = DFFEAS(C1L56, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[2] is pwm_demod:inst11|sample_clk_counter[2]
+C1_sample_clk_counter[2] = DFFEAS(C1L59, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[3] is pwm_demod:inst11|sample_clk_counter[3]
+C1_sample_clk_counter[3] = DFFEAS(C1L62, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--A1L40 is rtl~950
+A1L40 = C1_sample_clk_counter[0] & C1_sample_clk_counter[1] & C1_sample_clk_counter[2] & !C1_sample_clk_counter[3];
+
+
+--C1_sample_clk_counter[4] is pwm_demod:inst11|sample_clk_counter[4]
+C1_sample_clk_counter[4] = DFFEAS(C1L65, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[5] is pwm_demod:inst11|sample_clk_counter[5]
+C1_sample_clk_counter[5] = DFFEAS(C1L68, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[6] is pwm_demod:inst11|sample_clk_counter[6]
+C1_sample_clk_counter[6] = DFFEAS(C1L71, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[7] is pwm_demod:inst11|sample_clk_counter[7]
+C1_sample_clk_counter[7] = DFFEAS(C1L74, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--A1L41 is rtl~951
+A1L41 = !C1_sample_clk_counter[4] & !C1_sample_clk_counter[5] & !C1_sample_clk_counter[6] & !C1_sample_clk_counter[7];
+
+
+--C1_sample_clk_counter[8] is pwm_demod:inst11|sample_clk_counter[8]
+C1_sample_clk_counter[8] = DFFEAS(C1L77, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[9] is pwm_demod:inst11|sample_clk_counter[9]
+C1_sample_clk_counter[9] = DFFEAS(C1L80, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[10] is pwm_demod:inst11|sample_clk_counter[10]
+C1_sample_clk_counter[10] = DFFEAS(C1L83, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--C1_sample_clk_counter[11] is pwm_demod:inst11|sample_clk_counter[11]
+C1_sample_clk_counter[11] = DFFEAS(C1L86, osc_in,  ,  ,  ,  ,  , !C1_sample_clk_enable,  );
+
+
+--A1L42 is rtl~952
+A1L42 = C1_sample_clk_counter[8] & !C1_sample_clk_counter[9] & !C1_sample_clk_counter[10] & !C1_sample_clk_counter[11];
+
+
+--A1L43 is rtl~953
+A1L43 = A1L40 & A1L41 & A1L42;
+
+
+--B1_shift_out[7] is spi:inst6|shift_out[7]
+B1_shift_out[7] = DFFEAS(B1L99, SPI_SCLK,  ,  , B1L96,  ,  ,  ,  );
+
+
+--B1_cnt[3] is spi:inst6|cnt[3]
+B1_cnt[3] = DFFEAS(B1L23, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1_cnt[2] is spi:inst6|cnt[2]
+B1_cnt[2] = DFFEAS(B1L24, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1_cnt[1] is spi:inst6|cnt[1]
+B1_cnt[1] = DFFEAS(B1L25, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1_cnt[0] is spi:inst6|cnt[0]
+B1_cnt[0] = DFFEAS(B1L26, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--A1L44 is rtl~954
+A1L44 = !B1_cnt[3] & !B1_cnt[2] & !B1_cnt[1] & !B1_cnt[0];
+
+
+--B1L75 is spi:inst6|shift_in[0]~149
+B1L75 = SPI_CS & SPI_RESET_N & !A1L44;
+
+
+--B1_rw is spi:inst6|rw
+B1_rw = DFFEAS(B1L45, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--A1L45 is rtl~955
+A1L45 = B1_cnt[2] & B1_cnt[1] & B1_cnt[0];
+
+
+--B1L28 is spi:inst6|fpga_miso~317
+B1L28 = B1L75 & (B1_rw & B1_cnt[3] # !A1L45);
+
+
+--B1L29 is spi:inst6|fpga_miso~318
+B1L29 = B1L28 & B1_shift_out[7] # !B1L28 & (B1_fpga_miso);
+
+
+--C1L53 is pwm_demod:inst11|sample_clk_counter[0]~146
+C1L53 = C1_sample_clk_counter[0] $ VCC;
+
+--C1L54 is pwm_demod:inst11|sample_clk_counter[0]~147
+C1L54 = CARRY(C1_sample_clk_counter[0]);
+
+
+--C1L56 is pwm_demod:inst11|sample_clk_counter[1]~148
+C1L56 = C1_sample_clk_counter[1] & !C1L54 # !C1_sample_clk_counter[1] & (C1L54 # GND);
+
+--C1L57 is pwm_demod:inst11|sample_clk_counter[1]~149
+C1L57 = CARRY(!C1L54 # !C1_sample_clk_counter[1]);
+
+
+--C1L59 is pwm_demod:inst11|sample_clk_counter[2]~150
+C1L59 = C1_sample_clk_counter[2] & (C1L57 $ GND) # !C1_sample_clk_counter[2] & !C1L57 & VCC;
+
+--C1L60 is pwm_demod:inst11|sample_clk_counter[2]~151
+C1L60 = CARRY(C1_sample_clk_counter[2] & !C1L57);
+
+
+--C1L62 is pwm_demod:inst11|sample_clk_counter[3]~152
+C1L62 = C1_sample_clk_counter[3] & !C1L60 # !C1_sample_clk_counter[3] & (C1L60 # GND);
+
+--C1L63 is pwm_demod:inst11|sample_clk_counter[3]~153
+C1L63 = CARRY(!C1L60 # !C1_sample_clk_counter[3]);
+
+
+--C1L65 is pwm_demod:inst11|sample_clk_counter[4]~154
+C1L65 = C1_sample_clk_counter[4] & (C1L63 $ GND) # !C1_sample_clk_counter[4] & !C1L63 & VCC;
+
+--C1L66 is pwm_demod:inst11|sample_clk_counter[4]~155
+C1L66 = CARRY(C1_sample_clk_counter[4] & !C1L63);
+
+
+--C1L68 is pwm_demod:inst11|sample_clk_counter[5]~156
+C1L68 = C1_sample_clk_counter[5] & !C1L66 # !C1_sample_clk_counter[5] & (C1L66 # GND);
+
+--C1L69 is pwm_demod:inst11|sample_clk_counter[5]~157
+C1L69 = CARRY(!C1L66 # !C1_sample_clk_counter[5]);
+
+
+--C1L71 is pwm_demod:inst11|sample_clk_counter[6]~158
+C1L71 = C1_sample_clk_counter[6] & (C1L69 $ GND) # !C1_sample_clk_counter[6] & !C1L69 & VCC;
+
+--C1L72 is pwm_demod:inst11|sample_clk_counter[6]~159
+C1L72 = CARRY(C1_sample_clk_counter[6] & !C1L69);
+
+
+--C1L74 is pwm_demod:inst11|sample_clk_counter[7]~160
+C1L74 = C1_sample_clk_counter[7] & !C1L72 # !C1_sample_clk_counter[7] & (C1L72 # GND);
+
+--C1L75 is pwm_demod:inst11|sample_clk_counter[7]~161
+C1L75 = CARRY(!C1L72 # !C1_sample_clk_counter[7]);
+
+
+--C1L77 is pwm_demod:inst11|sample_clk_counter[8]~162
+C1L77 = C1_sample_clk_counter[8] & (C1L75 $ GND) # !C1_sample_clk_counter[8] & !C1L75 & VCC;
+
+--C1L78 is pwm_demod:inst11|sample_clk_counter[8]~163
+C1L78 = CARRY(C1_sample_clk_counter[8] & !C1L75);
+
+
+--C1L80 is pwm_demod:inst11|sample_clk_counter[9]~164
+C1L80 = C1_sample_clk_counter[9] & !C1L78 # !C1_sample_clk_counter[9] & (C1L78 # GND);
+
+--C1L81 is pwm_demod:inst11|sample_clk_counter[9]~165
+C1L81 = CARRY(!C1L78 # !C1_sample_clk_counter[9]);
+
+
+--C1L83 is pwm_demod:inst11|sample_clk_counter[10]~166
+C1L83 = C1_sample_clk_counter[10] & (C1L81 $ GND) # !C1_sample_clk_counter[10] & !C1L81 & VCC;
+
+--C1L84 is pwm_demod:inst11|sample_clk_counter[10]~167
+C1L84 = CARRY(C1_sample_clk_counter[10] & !C1L81);
+
+
+--C1L86 is pwm_demod:inst11|sample_clk_counter[11]~168
+C1L86 = C1_sample_clk_counter[11] $ C1L84;
+
+
+--B1_scratch2[7] is spi:inst6|scratch2[7]
+B1_scratch2[7] = DFFEAS(B1_shift_in[6], SPI_SCLK, SPI_RESET_N,  , B1L3,  ,  ,  ,  );
+
+
+--B1_shift_in[1] is spi:inst6|shift_in[1]
+B1_shift_in[1] = DFFEAS(B1_shift_in[0], SPI_SCLK,  ,  , B1L74,  ,  ,  ,  );
+
+
+--B1L91 is spi:inst6|shift_out[7]~705
+B1L91 = A1L45 & !B1_cnt[3] & (B1_shift_in[1] # SPI_MOSI);
+
+
+--B1_shift_out[6] is spi:inst6|shift_out[6]
+B1_shift_out[6] = DFFEAS(B1L102, SPI_SCLK,  ,  , B1L96,  ,  ,  ,  );
+
+
+--B1L92 is spi:inst6|shift_out[7]~706
+B1L92 = B1_cnt[3] # B1_shift_in[1] # !A1L45;
+
+
+--B1_scratch1[7] is spi:inst6|scratch1[7]
+B1_scratch1[7] = DFFEAS(B1L58, SPI_SCLK, SPI_RESET_N,  , B1L4,  ,  ,  ,  );
+
+
+--B1L97 is spi:inst6|shift_out~707
+B1L97 = B1L91 & (B1L92) # !B1L91 & (B1L92 & B1_shift_out[6] # !B1L92 & (!B1_scratch1[7]));
+
+
+--B1_pushbutton[7] is spi:inst6|pushbutton[7]
+B1_pushbutton[7] = DFFEAS(B1L43, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1L98 is spi:inst6|shift_out~708
+B1L98 = B1L91 & (B1L97 & (B1_pushbutton[7]) # !B1L97 & B1_scratch2[7]) # !B1L91 & (B1L97);
+
+
+--B1_shift_in[0] is spi:inst6|shift_in[0]
+B1_shift_in[0] = DFFEAS(SPI_MOSI, SPI_SCLK,  ,  , B1L74,  ,  ,  ,  );
+
+
+--B1L99 is spi:inst6|shift_out~709
+B1L99 = B1L98 & (B1_shift_in[0] # B1L92);
+
+
+--B1_shift_in[2] is spi:inst6|shift_in[2]
+B1_shift_in[2] = DFFEAS(B1_shift_in[1], SPI_SCLK,  ,  , B1L74,  ,  ,  ,  );
+
+
+--B1_shift_in[3] is spi:inst6|shift_in[3]
+B1_shift_in[3] = DFFEAS(B1_shift_in[2], SPI_SCLK,  ,  , B1L74,  ,  ,  ,  );
+
+
+--B1_shift_in[5] is spi:inst6|shift_in[5]
+B1_shift_in[5] = DFFEAS(B1_shift_in[4], SPI_SCLK,  ,  , B1L74,  ,  ,  ,  );
+
+
+--B1_shift_in[4] is spi:inst6|shift_in[4]
+B1_shift_in[4] = DFFEAS(B1_shift_in[3], SPI_SCLK,  ,  , B1L74,  ,  ,  ,  );
+
+
+--B1L93 is spi:inst6|shift_out[7]~710
+B1L93 = B1_shift_in[2] # B1_shift_in[3] # B1_shift_in[5] # B1_shift_in[4];
+
+
+--B1L94 is spi:inst6|shift_out[7]~711
+B1L94 = !B1L93 & (!B1_shift_in[0] & !SPI_MOSI # !B1_shift_in[1]);
+
+
+--B1L95 is spi:inst6|shift_out[7]~712
+B1L95 = !B1L94 # !B1_rw;
+
+
+--B1L96 is spi:inst6|shift_out[7]~713
+B1L96 = B1L75 & (!B1_cnt[3] & !B1L95 # !A1L45);
+
+
+--B1L23 is spi:inst6|cnt~253
+B1L23 = SPI_CS & (B1_cnt[3] $ A1L45);
+
+
+--A1L34 is rtl~2
+A1L34 = !B1_cnt[0] # !B1_cnt[1] # !B1_cnt[2] # !B1_cnt[3];
+
+
+--B1L17 is spi:inst6|add~112
+B1L17 = B1_cnt[1] & B1_cnt[0];
+
+
+--B1L24 is spi:inst6|cnt~254
+B1L24 = SPI_CS & A1L34 & (B1_cnt[2] $ B1L17);
+
+
+--B1L25 is spi:inst6|cnt~255
+B1L25 = SPI_CS & A1L34 & (B1_cnt[1] $ B1_cnt[0]);
+
+
+--B1L26 is spi:inst6|cnt~256
+B1L26 = SPI_CS & !B1_cnt[0];
+
+
+--B1L45 is spi:inst6|rw~126
+B1L45 = SPI_CS & (A1L44 & SPI_MOSI # !A1L44 & (B1_rw)) # !SPI_CS & (B1_rw);
+
+
+--B1_shift_in[6] is spi:inst6|shift_in[6]
+B1_shift_in[6] = DFFEAS(B1_shift_in[5], SPI_SCLK,  ,  , B1L74,  ,  ,  ,  );
+
+
+--B1_address[0] is spi:inst6|address[0]
+B1_address[0] = DFFEAS(SPI_MOSI, SPI_SCLK, SPI_RESET_N,  , B1L16,  ,  ,  ,  );
+
+
+--B1_address[6] is spi:inst6|address[6]
+B1_address[6] = DFFEAS(B1_shift_in[5], SPI_SCLK, SPI_RESET_N,  , B1L16,  ,  ,  ,  );
+
+
+--B1_address[5] is spi:inst6|address[5]
+B1_address[5] = DFFEAS(B1_shift_in[4], SPI_SCLK, SPI_RESET_N,  , B1L16,  ,  ,  ,  );
+
+
+--B1_address[4] is spi:inst6|address[4]
+B1_address[4] = DFFEAS(B1_shift_in[3], SPI_SCLK, SPI_RESET_N,  , B1L16,  ,  ,  ,  );
+
+
+--B1L1 is spi:inst6|Decoder~904
+B1L1 = SPI_CS & !B1_address[6] & !B1_address[5] & !B1_address[4];
+
+
+--B1_address[1] is spi:inst6|address[1]
+B1_address[1] = DFFEAS(B1_shift_in[0], SPI_SCLK, SPI_RESET_N,  , B1L16,  ,  ,  ,  );
+
+
+--B1_address[3] is spi:inst6|address[3]
+B1_address[3] = DFFEAS(B1_shift_in[2], SPI_SCLK, SPI_RESET_N,  , B1L16,  ,  ,  ,  );
+
+
+--B1_address[2] is spi:inst6|address[2]
+B1_address[2] = DFFEAS(B1_shift_in[1], SPI_SCLK, SPI_RESET_N,  , B1L16,  ,  ,  ,  );
+
+
+--B1L2 is spi:inst6|Decoder~905
+B1L2 = B1L1 & B1_address[1] & !B1_address[3] & !B1_address[2];
+
+
+--B1L3 is spi:inst6|Decoder~906
+B1L3 = B1_address[0] & B1L2 & !B1_rw & !A1L34;
+
+
+--B1_scratch2[6] is spi:inst6|scratch2[6]
+B1_scratch2[6] = DFFEAS(B1L70, SPI_SCLK, SPI_RESET_N,  , B1L3,  ,  ,  ,  );
+
+
+--B1_shift_out[5] is spi:inst6|shift_out[5]
+B1_shift_out[5] = DFFEAS(B1L105, SPI_SCLK,  ,  , B1L96,  ,  ,  ,  );
+
+
+--B1_scratch1[6] is spi:inst6|scratch1[6]
+B1_scratch1[6] = DFFEAS(B1_shift_in[5], SPI_SCLK, SPI_RESET_N,  , B1L4,  ,  ,  ,  );
+
+
+--B1L100 is spi:inst6|shift_out~714
+B1L100 = B1L91 & (B1L92) # !B1L91 & (B1L92 & B1_shift_out[5] # !B1L92 & (B1_scratch1[6]));
+
+
+--B1_pushbutton[6] is spi:inst6|pushbutton[6]
+B1_pushbutton[6] = DFFEAS(B1L41, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1L101 is spi:inst6|shift_out~715
+B1L101 = B1L91 & (B1L100 & (B1_pushbutton[6]) # !B1L100 & !B1_scratch2[6]) # !B1L91 & (B1L100);
+
+
+--B1L102 is spi:inst6|shift_out~716
+B1L102 = B1L101 & (B1_shift_in[0] # B1L92);
+
+
+--B1L4 is spi:inst6|Decoder~907
+B1L4 = B1L2 & !B1_rw & !A1L34 & !B1_address[0];
+
+
+--B1L16 is spi:inst6|address[6]~0
+B1L16 = SPI_CS & A1L45 & !B1_cnt[3];
+
+
+--B1_shift_out[4] is spi:inst6|shift_out[4]
+B1_shift_out[4] = DFFEAS(B1L108, SPI_SCLK,  ,  , B1L96,  ,  ,  ,  );
+
+
+--B1_scratch2[5] is spi:inst6|scratch2[5]
+B1_scratch2[5] = DFFEAS(B1_shift_in[4], SPI_SCLK, SPI_RESET_N,  , B1L3,  ,  ,  ,  );
+
+
+--B1_scratch1[5] is spi:inst6|scratch1[5]
+B1_scratch1[5] = DFFEAS(B1L55, SPI_SCLK, SPI_RESET_N,  , B1L4,  ,  ,  ,  );
+
+
+--B1L103 is spi:inst6|shift_out~717
+B1L103 = B1L92 & (B1L91) # !B1L92 & (B1L91 & B1_scratch2[5] # !B1L91 & (!B1_scratch1[5]));
+
+
+--B1_pushbutton[5] is spi:inst6|pushbutton[5]
+B1_pushbutton[5] = DFFEAS(B1L39, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1L104 is spi:inst6|shift_out~718
+B1L104 = B1L92 & (B1L103 & (B1_pushbutton[5]) # !B1L103 & B1_shift_out[4]) # !B1L92 & (B1L103);
+
+
+--B1L105 is spi:inst6|shift_out~719
+B1L105 = B1L104 & (B1_shift_in[0] # B1L92);
+
+
+--B1_scratch2[4] is spi:inst6|scratch2[4]
+B1_scratch2[4] = DFFEAS(B1L67, SPI_SCLK, SPI_RESET_N,  , B1L3,  ,  ,  ,  );
+
+
+--B1_shift_out[3] is spi:inst6|shift_out[3]
+B1_shift_out[3] = DFFEAS(A1L48, SPI_SCLK,  ,  , A1L49,  ,  ,  ,  );
+
+
+--B1_scratch1[4] is spi:inst6|scratch1[4]
+B1_scratch1[4] = DFFEAS(B1_shift_in[3], SPI_SCLK, SPI_RESET_N,  , B1L4,  ,  ,  ,  );
+
+
+--B1L106 is spi:inst6|shift_out~720
+B1L106 = B1L91 & (B1L92) # !B1L91 & (B1L92 & B1_shift_out[3] # !B1L92 & (B1_scratch1[4]));
+
+
+--B1_pushbutton[4] is spi:inst6|pushbutton[4]
+B1_pushbutton[4] = DFFEAS(B1L37, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1L107 is spi:inst6|shift_out~721
+B1L107 = B1L91 & (B1L106 & (B1_pushbutton[4]) # !B1L106 & !B1_scratch2[4]) # !B1L91 & (B1L106);
+
+
+--B1L108 is spi:inst6|shift_out~722
+B1L108 = B1L107 & (B1_shift_in[0] # B1L92);
+
+
+--B1L5 is spi:inst6|Select~830
+B1L5 = !B1_shift_in[1] & !B1L93;
+
+
+--B1_scratch2[3] is spi:inst6|scratch2[3]
+B1_scratch2[3] = DFFEAS(B1_shift_in[2], SPI_SCLK, SPI_RESET_N,  , B1L3,  ,  ,  ,  );
+
+
+--B1_scratch1[3] is spi:inst6|scratch1[3]
+B1_scratch1[3] = DFFEAS(B1L52, SPI_SCLK, SPI_RESET_N,  , B1L4,  ,  ,  ,  );
+
+
+--A1L46 is rtl~956
+A1L46 = B1_shift_in[0] & (SPI_MOSI & B1_scratch2[3] # !SPI_MOSI & (!B1_scratch1[3]));
+
+
+--A1L47 is rtl~957
+A1L47 = B1L5 & (A1L46 # B1_shift_out[3] & !B1L94) # !B1L5 & (B1_shift_out[3] & !B1L94);
+
+
+--B1_shift_out[2] is spi:inst6|shift_out[2]
+B1_shift_out[2] = DFFEAS(B1L111, SPI_SCLK,  ,  , B1L96,  ,  ,  ,  );
+
+
+--A1L48 is rtl~958
+A1L48 = B1_rw & (A1L45 & A1L47 # !A1L45 & (B1_shift_out[2])) # !B1_rw & (B1_shift_out[2]);
+
+
+--A1L49 is rtl~959
+A1L49 = B1L75 & (B1_rw & !B1_cnt[3] # !A1L45);
+
+
+--B1_shift_out[1] is spi:inst6|shift_out[1]
+B1_shift_out[1] = DFFEAS(B1L114, SPI_SCLK,  ,  , B1L96,  ,  ,  ,  );
+
+
+--B1_scratch2[2] is spi:inst6|scratch2[2]
+B1_scratch2[2] = DFFEAS(B1L64, SPI_SCLK, SPI_RESET_N,  , B1L3,  ,  ,  ,  );
+
+
+--B1_scratch1[2] is spi:inst6|scratch1[2]
+B1_scratch1[2] = DFFEAS(B1_shift_in[1], SPI_SCLK, SPI_RESET_N,  , B1L4,  ,  ,  ,  );
+
+
+--B1L109 is spi:inst6|shift_out~723
+B1L109 = B1L92 & (B1L91) # !B1L92 & (B1L91 & !B1_scratch2[2] # !B1L91 & (B1_scratch1[2]));
+
+
+--B1_pushbutton[2] is spi:inst6|pushbutton[2]
+B1_pushbutton[2] = DFFEAS(B1L35, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1L110 is spi:inst6|shift_out~724
+B1L110 = B1L92 & (B1L109 & (B1_pushbutton[2]) # !B1L109 & B1_shift_out[1]) # !B1L92 & (B1L109);
+
+
+--B1L111 is spi:inst6|shift_out~725
+B1L111 = B1L110 & (B1_shift_in[0] # B1L92);
+
+
+--B1_scratch2[1] is spi:inst6|scratch2[1]
+B1_scratch2[1] = DFFEAS(B1_shift_in[0], SPI_SCLK, SPI_RESET_N,  , B1L3,  ,  ,  ,  );
+
+
+--B1_shift_out[0] is spi:inst6|shift_out[0]
+B1_shift_out[0] = DFFEAS(A1L35, SPI_SCLK,  ,  , A1L49,  ,  ,  ,  );
+
+
+--B1_scratch1[1] is spi:inst6|scratch1[1]
+B1_scratch1[1] = DFFEAS(B1L49, SPI_SCLK, SPI_RESET_N,  , B1L4,  ,  ,  ,  );
+
+
+--B1L112 is spi:inst6|shift_out~726
+B1L112 = B1L91 & (B1L92) # !B1L91 & (B1L92 & B1_shift_out[0] # !B1L92 & (!B1_scratch1[1]));
+
+
+--B1_pushbutton[1] is spi:inst6|pushbutton[1]
+B1_pushbutton[1] = DFFEAS(B1L33, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1L113 is spi:inst6|shift_out~727
+B1L113 = B1L91 & (B1L112 & (B1_pushbutton[1]) # !B1L112 & B1_scratch2[1]) # !B1L91 & (B1L112);
+
+
+--B1L114 is spi:inst6|shift_out~728
+B1L114 = B1L113 & (B1_shift_in[0] # B1L92);
+
+
+--B1_scratch1[0] is spi:inst6|scratch1[0]
+B1_scratch1[0] = DFFEAS(SPI_MOSI, SPI_SCLK, SPI_RESET_N,  , B1L4,  ,  ,  ,  );
+
+
+--B1_scratch2[0] is spi:inst6|scratch2[0]
+B1_scratch2[0] = DFFEAS(B1L61, SPI_SCLK, SPI_RESET_N,  , B1L3,  ,  ,  ,  );
+
+
+--B1L6 is spi:inst6|Select~831
+B1L6 = B1_shift_in[0] & (SPI_MOSI & (!B1_scratch2[0]) # !SPI_MOSI & B1_scratch1[0]) # !B1_shift_in[0] & (!SPI_MOSI);
+
+
+--B1L7 is spi:inst6|Select~832
+B1L7 = B1L5 & (B1L6 # B1_shift_out[0] & !B1L94) # !B1L5 & (B1_shift_out[0] & !B1L94);
+
+
+--A1L35 is rtl~11
+A1L35 = B1_rw & A1L45 & B1L7 & !B1_cnt[3];
+
+
+--B1L74 is spi:inst6|shift_in[0]~6
+B1L74 = SPI_CS & SPI_RESET_N & !A1L44 & !A1L45;
+
+
+--B1L58 is spi:inst6|scratch1[7]~35
+B1L58 = !B1_shift_in[6];
+
+
+--B1L43 is spi:inst6|pushbutton[7]~12
+B1L43 = !PB4_1;
+
+
+--B1L70 is spi:inst6|scratch2[6]~32
+B1L70 = !B1_shift_in[5];
+
+
+--B1L41 is spi:inst6|pushbutton[6]~13
+B1L41 = !PB3_1;
+
+
+--B1L55 is spi:inst6|scratch1[5]~36
+B1L55 = !B1_shift_in[4];
+
+
+--B1L39 is spi:inst6|pushbutton[5]~14
+B1L39 = !PB2_1;
+
+
+--B1L67 is spi:inst6|scratch2[4]~33
+B1L67 = !B1_shift_in[3];
+
+
+--B1L37 is spi:inst6|pushbutton[4]~15
+B1L37 = !PB1_1;
+
+
+--B1L52 is spi:inst6|scratch1[3]~37
+B1L52 = !B1_shift_in[2];
+
+
+--B1L64 is spi:inst6|scratch2[2]~34
+B1L64 = !B1_shift_in[1];
+
+
+--B1L35 is spi:inst6|pushbutton[2]~16
+B1L35 = !PB6_1;
+
+
+--B1L49 is spi:inst6|scratch1[1]~38
+B1L49 = !B1_shift_in[0];
+
+
+--B1L33 is spi:inst6|pushbutton[1]~17
+B1L33 = !PB5_1;
+
+
+--B1L61 is spi:inst6|scratch2[0]~35
+B1L61 = !SPI_MOSI;
+
+
+--data_in5 is data_in5
+--operation mode is input
+
+data_in5 = INPUT();
+
+
+--data_in6 is data_in6
+--operation mode is input
+
+data_in6 = INPUT();
+
+
+--data_in7 is data_in7
+--operation mode is input
+
+data_in7 = INPUT();
+
+
+--data_in8 is data_in8
+--operation mode is input
+
+data_in8 = INPUT();
+
+
+--data_in2 is data_in2
+--operation mode is input
+
+data_in2 = INPUT();
+
+
+--data_in3 is data_in3
+--operation mode is input
+
+data_in3 = INPUT();
+
+
+--data_in4 is data_in4
+--operation mode is input
+
+data_in4 = INPUT();
+
+
+--clk is clk
+--operation mode is input
+
+clk = INPUT();
+
+
+--data is data
+--operation mode is input
+
+data = INPUT();
+
+
+--strb is strb
+--operation mode is input
+
+strb = INPUT();
+
+
+--data_in1 is data_in1
+--operation mode is input
+
+data_in1 = INPUT();
+
+
+--SPI_CS is SPI_CS
+--operation mode is input
+
+SPI_CS = INPUT();
+
+
+--PB5LED_IN is PB5LED_IN
+--operation mode is input
+
+PB5LED_IN = INPUT();
+
+
+--PB6LED_IN is PB6LED_IN
+--operation mode is input
+
+PB6LED_IN = INPUT();
+
+
+--osc_in is osc_in
+--operation mode is input
+
+osc_in = INPUT();
+
+
+--SPI_RESET_N is SPI_RESET_N
+--operation mode is input
+
+SPI_RESET_N = INPUT();
+
+
+--SPI_SCLK is SPI_SCLK
+--operation mode is input
+
+SPI_SCLK = INPUT();
+
+
+--SPI_MOSI is SPI_MOSI
+--operation mode is input
+
+SPI_MOSI = INPUT();
+
+
+--PB4_1 is PB4_1
+--operation mode is input
+
+PB4_1 = INPUT();
+
+
+--PB3_1 is PB3_1
+--operation mode is input
+
+PB3_1 = INPUT();
+
+
+--PB2_1 is PB2_1
+--operation mode is input
+
+PB2_1 = INPUT();
+
+
+--PB1_1 is PB1_1
+--operation mode is input
+
+PB1_1 = INPUT();
+
+
+--PB6_1 is PB6_1
+--operation mode is input
+
+PB6_1 = INPUT();
+
+
+--PB5_1 is PB5_1
+--operation mode is input
+
+PB5_1 = INPUT();
+
+
+--dia_clk_1 is dia_clk_1
+--operation mode is output
+
+dia_clk_1 = OUTPUT(!clk);
+
+
+--dia_datain_1 is dia_datain_1
+--operation mode is output
+
+dia_datain_1 = OUTPUT(!data);
+
+
+--dia_oe_1 is dia_oe_1
+--operation mode is output
+
+dia_oe_1 = OUTPUT(!A1L39);
+
+
+--dia_le_1 is dia_le_1
+--operation mode is output
+
+dia_le_1 = OUTPUT(!strb);
+
+
+--data_out1 is data_out1
+--operation mode is output
+
+data_out1 = OUTPUT(GND);
+
+
+--data_out2 is data_out2
+--operation mode is output
+
+data_out2 = OUTPUT(GND);
+
+
+--data_out3 is data_out3
+--operation mode is output
+
+data_out3 = OUTPUT(GND);
+
+
+--data_out4 is data_out4
+--operation mode is output
+
+data_out4 = OUTPUT(GND);
+
+
+--tp1 is tp1
+--operation mode is output
+
+tp1 = OUTPUT(clk);
+
+
+--tp2 is tp2
+--operation mode is output
+
+tp2 = OUTPUT(data);
+
+
+--tp3 is tp3
+--operation mode is output
+
+tp3 = OUTPUT(strb);
+
+
+--tp4 is tp4
+--operation mode is output
+
+tp4 = OUTPUT(A1L39);
+
+
+--tp5 is tp5
+--operation mode is output
+
+tp5 = OUTPUT(GND);
+
+
+--tp6 is tp6
+--operation mode is output
+
+tp6 = OUTPUT(GND);
+
+
+--tp7 is tp7
+--operation mode is output
+
+tp7 = OUTPUT(GND);
+
+
+--mtr_oe_1 is mtr_oe_1
+--operation mode is output
+
+mtr_oe_1 = OUTPUT(C1L50);
+
+
+--mtr_clk_1 is mtr_clk_1
+--operation mode is output
+
+mtr_clk_1 = OUTPUT(C1_sample_clk_enable);
+
+
+--mtr_datain_1 is mtr_datain_1
+--operation mode is output
+
+mtr_datain_1 = OUTPUT(!data_in1);
+
+
+--mtr_le_1 is mtr_le_1
+--operation mode is output
+
+mtr_le_1 = OUTPUT(C1L41);
+
+
+--SPI_MISO is SPI_MISO
+--operation mode is output
+
+SPI_MISO = OUTPUT(B1_miso);
+
+
+--PB5LED_OUT is PB5LED_OUT
+--operation mode is output
+
+PB5LED_OUT = OUTPUT(PB5LED_IN);
+
+
+--PB6LED_OUT is PB6LED_OUT
+--operation mode is output
+
+PB6LED_OUT = OUTPUT(PB6LED_IN);
+
+

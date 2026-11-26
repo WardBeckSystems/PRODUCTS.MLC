@@ -1,0 +1,981 @@
+Timing Analyzer report for pwm_template
+Thu Aug 31 12:02:43 2006
+Version 5.1 Build 176 10/26/2005 Service Pack 0.15 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Timing Analyzer Settings
+  4. Clock Settings Summary
+  5. Clock Setup: 'clockx4'
+  6. Clock Setup: 'input_clock'
+  7. Clock Hold: 'clockx4'
+  8. Clock Hold: 'input_clock'
+  9. tsu
+ 10. tco
+ 11. tpd
+ 12. th
+ 13. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2005 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                                                                                                                                                                                                   ;
++------------------------------+------------------------------------------+---------------+----------------------------------+-----------------------------------------+-----------------------------------------+-------------+-------------+--------------+
+; Type                         ; Slack                                    ; Required Time ; Actual Time                      ; From                                    ; To                                      ; From Clock  ; To Clock    ; Failed Paths ;
++------------------------------+------------------------------------------+---------------+----------------------------------+-----------------------------------------+-----------------------------------------+-------------+-------------+--------------+
+; Worst-case tsu               ; N/A                                      ; None          ; 0.830 ns                         ; input_data                              ; shift_in_out64:inst1|shift_in[0]        ; --          ; input_clock ; 0            ;
+; Worst-case tco               ; N/A                                      ; None          ; 18.910 ns                        ; pwm_mod:inst|sel                        ; mod_out                                 ; clockx4     ; --          ; 0            ;
+; Worst-case tpd               ; N/A                                      ; None          ; 6.349 ns                         ; input_strobe                            ; test9                                   ; --          ; --          ; 0            ;
+; Worst-case th                ; N/A                                      ; None          ; -0.564 ns                        ; input_data                              ; shift_in_out64:inst1|shift_in[0]        ; --          ; input_clock ; 0            ;
+; Clock Setup: 'clockx4'       ; N/A                                      ; None          ; 56.65 MHz ( period = 17.652 ns ) ; shift_in_out64:inst1|shift_out[10]~339  ; shift_in_out64:inst1|shift_out[11]~7065 ; clockx4     ; clockx4     ; 0            ;
+; Clock Setup: 'input_clock'   ; N/A                                      ; None          ; 327.23 MHz ( period = 3.056 ns ) ; shift_in_out64:inst1|shift_in[15]       ; shift_in_out64:inst1|shift_in[16]       ; input_clock ; input_clock ; 0            ;
+; Clock Hold: 'clockx4'        ; Not operational: Clock Skew > Data Delay ; None          ; N/A                              ; shift_in_out64:inst1|shift_out[31]~7006 ; pwm_mod:inst|sel                        ; clockx4     ; clockx4     ; 297          ;
+; Clock Hold: 'input_clock'    ; Not operational: Clock Skew > Data Delay ; None          ; N/A                              ; shift_in_out64:inst1|shift_in[5]        ; shift_in_out64:inst1|data1[5]           ; input_clock ; input_clock ; 32           ;
+; Total number of failed paths ;                                          ;               ;                                  ;                                         ;                                         ;             ;             ; 329          ;
++------------------------------+------------------------------------------+---------------+----------------------------------+-----------------------------------------+-----------------------------------------+-------------+-------------+--------------+
+
+
++------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Settings                                                                             ;
++-------------------------------------------------------+--------------------+------+----+-------------+
+; Option                                                ; Setting            ; From ; To ; Entity Name ;
++-------------------------------------------------------+--------------------+------+----+-------------+
+; Device Name                                           ; EP2C5T144C8        ;      ;    ;             ;
+; Timing Models                                         ; Preliminary        ;      ;    ;             ;
+; Number of source nodes to report per destination node ; 10                 ;      ;    ;             ;
+; Number of destination nodes to report                 ; 10                 ;      ;    ;             ;
+; Number of paths to report                             ; 200                ;      ;    ;             ;
+; Report Minimum Timing Checks                          ; Off                ;      ;    ;             ;
+; Use Fast Timing Models                                ; Off                ;      ;    ;             ;
+; Report IO Paths Separately                            ; Off                ;      ;    ;             ;
+; Default hold multicycle                               ; Same As Multicycle ;      ;    ;             ;
+; Cut paths between unrelated clock domains             ; On                 ;      ;    ;             ;
+; Cut off read during write signal paths                ; On                 ;      ;    ;             ;
+; Cut off feedback from I/O pins                        ; On                 ;      ;    ;             ;
+; Report Combined Fast/Slow Timing                      ; Off                ;      ;    ;             ;
+; Ignore Clock Settings                                 ; Off                ;      ;    ;             ;
+; Analyze latches as synchronous elements               ; On                 ;      ;    ;             ;
+; Enable Recovery/Removal analysis                      ; Off                ;      ;    ;             ;
+; Enable Clock Latency                                  ; Off                ;      ;    ;             ;
++-------------------------------------------------------+--------------------+------+----+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Settings Summary                                                                                                                                                             ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; Clock Node Name ; Clock Setting Name ; Type     ; Fmax Requirement ; Early Latency ; Late Latency ; Based on ; Multiply Base Fmax by ; Divide Base Fmax by ; Offset ; Phase offset ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; clockx4         ;                    ; User Pin ; None             ; 0.000 ns      ; 0.000 ns     ; --       ; N/A                   ; N/A                 ; N/A    ;              ;
+; input_clock     ;                    ; User Pin ; None             ; 0.000 ns      ; 0.000 ns     ; --       ; N/A                   ; N/A                 ; N/A    ;              ;
+; input_strobe    ;                    ; User Pin ; None             ; 0.000 ns      ; 0.000 ns     ; --       ; N/A                   ; N/A                 ; N/A    ;              ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'clockx4'                                                                                                                                                                                                                                                                        ;
++-----------------------------------------+-----------------------------------------------------+-----------------------------------------+-----------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack                                   ; Actual fmax (period)                                ; From                                    ; To                                      ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-----------------------------------------+-----------------------------------------------------+-----------------------------------------+-----------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A                                     ; 56.65 MHz ( period = 17.652 ns )                    ; shift_in_out64:inst1|shift_out[10]~339  ; shift_in_out64:inst1|shift_out[11]~7065 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.194 ns                ;
+; N/A                                     ; 56.70 MHz ( period = 17.638 ns )                    ; shift_in_out64:inst1|shift_out[28]~123  ; shift_in_out64:inst1|shift_out[29]~7011 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.179 ns                ;
+; N/A                                     ; 61.71 MHz ( period = 16.204 ns )                    ; shift_in_out64:inst1|shift_out[2]~435   ; shift_in_out64:inst1|shift_out[3]~7089  ; clockx4    ; clockx4  ; None                        ; None                      ; 2.439 ns                ;
+; N/A                                     ; 61.90 MHz ( period = 16.156 ns )                    ; shift_in_out64:inst1|shift_out[30]~99   ; shift_in_out64:inst1|shift_out[31]~7006 ; clockx4    ; clockx4  ; None                        ; None                      ; 2.437 ns                ;
+; N/A                                     ; 62.07 MHz ( period = 16.110 ns )                    ; shift_in_out64:inst1|shift_out[4]~411   ; shift_in_out64:inst1|shift_out[5]~7083  ; clockx4    ; clockx4  ; None                        ; None                      ; 2.390 ns                ;
+; N/A                                     ; 62.31 MHz ( period = 16.048 ns )                    ; shift_in_out64:inst1|shift_out[29]~111  ; shift_in_out64:inst1|shift_out[30]~7008 ; clockx4    ; clockx4  ; None                        ; None                      ; 2.383 ns                ;
+; N/A                                     ; 63.78 MHz ( period = 15.678 ns )                    ; shift_in_out64:inst1|shift_out[24]~171  ; shift_in_out64:inst1|shift_out[25]~7023 ; clockx4    ; clockx4  ; None                        ; None                      ; 2.165 ns                ;
+; N/A                                     ; 64.38 MHz ( period = 15.532 ns )                    ; shift_in_out64:inst1|shift_out[23]~183  ; shift_in_out64:inst1|shift_out[24]~7026 ; clockx4    ; clockx4  ; None                        ; None                      ; 2.092 ns                ;
+; N/A                                     ; 64.76 MHz ( period = 15.442 ns )                    ; shift_in_out64:inst1|shift_out[19]~231  ; shift_in_out64:inst1|shift_out[20]~7038 ; clockx4    ; clockx4  ; None                        ; None                      ; 2.091 ns                ;
+; N/A                                     ; 64.85 MHz ( period = 15.420 ns )                    ; shift_in_out64:inst1|shift_out[22]~195  ; shift_in_out64:inst1|shift_out[23]~7029 ; clockx4    ; clockx4  ; None                        ; None                      ; 2.037 ns                ;
+; N/A                                     ; 64.91 MHz ( period = 15.406 ns )                    ; shift_in_out64:inst1|shift_out[1]~447   ; shift_in_out64:inst1|shift_out[2]~7092  ; clockx4    ; clockx4  ; None                        ; None                      ; 2.039 ns                ;
+; N/A                                     ; 64.91 MHz ( period = 15.406 ns )                    ; shift_in_out64:inst1|shift_out[13]~303  ; shift_in_out64:inst1|shift_out[14]~7056 ; clockx4    ; clockx4  ; None                        ; None                      ; 2.067 ns                ;
+; N/A                                     ; 65.17 MHz ( period = 15.344 ns )                    ; shift_in_out64:inst1|shift_out[8]~363   ; shift_in_out64:inst1|shift_out[9]~7071  ; clockx4    ; clockx4  ; None                        ; None                      ; 2.036 ns                ;
+; N/A                                     ; 65.21 MHz ( period = 15.334 ns )                    ; shift_in_out64:inst1|shift_out[3]~423   ; shift_in_out64:inst1|shift_out[4]~7086  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.998 ns                ;
+; N/A                                     ; 65.21 MHz ( period = 15.334 ns )                    ; shift_in_out64:inst1|shift_out[26]~147  ; shift_in_out64:inst1|shift_out[27]~7017 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.995 ns                ;
+; N/A                                     ; 65.22 MHz ( period = 15.332 ns )                    ; shift_in_out64:inst1|shift_out[9]~351   ; shift_in_out64:inst1|shift_out[10]~7068 ; clockx4    ; clockx4  ; None                        ; None                      ; 2.031 ns                ;
+; N/A                                     ; 65.25 MHz ( period = 15.326 ns )                    ; shift_in_out64:inst1|shift_out[5]~399   ; shift_in_out64:inst1|shift_out[6]~7080  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.996 ns                ;
+; N/A                                     ; 65.27 MHz ( period = 15.320 ns )                    ; shift_in_out64:inst1|shift_out[25]~159  ; shift_in_out64:inst1|shift_out[26]~7020 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.986 ns                ;
+; N/A                                     ; 65.50 MHz ( period = 15.268 ns )                    ; shift_in_out64:inst1|shift_out[14]~291  ; shift_in_out64:inst1|shift_out[15]~7053 ; clockx4    ; clockx4  ; None                        ; None                      ; 2.001 ns                ;
+; N/A                                     ; 65.52 MHz ( period = 15.262 ns )                    ; shift_in_out64:inst1|shift_out[15]~279  ; shift_in_out64:inst1|shift_out[16]~7050 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.995 ns                ;
+; N/A                                     ; 65.55 MHz ( period = 15.256 ns )                    ; shift_in_out64:inst1|shift_out[27]~135  ; shift_in_out64:inst1|shift_out[28]~7014 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.988 ns                ;
+; N/A                                     ; 65.66 MHz ( period = 15.230 ns )                    ; shift_in_out64:inst1|shift_out[12]~315  ; shift_in_out64:inst1|shift_out[13]~7059 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.978 ns                ;
+; N/A                                     ; 65.66 MHz ( period = 15.230 ns )                    ; shift_in_out64:inst1|shift_out[17]~255  ; shift_in_out64:inst1|shift_out[18]~7044 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.981 ns                ;
+; N/A                                     ; 66.41 MHz ( period = 15.058 ns )                    ; shift_in_out64:inst1|shift_out[2]~435   ; shift_in_out64:inst1|shift_out[2]~7092  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.866 ns                ;
+; N/A                                     ; 66.83 MHz ( period = 14.964 ns )                    ; shift_in_out64:inst1|shift_out[4]~411   ; shift_in_out64:inst1|shift_out[4]~7086  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.817 ns                ;
+; N/A                                     ; 66.85 MHz ( period = 14.958 ns )                    ; shift_in_out64:inst1|shift_out[16]~267  ; shift_in_out64:inst1|shift_out[16]~7050 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.855 ns                ;
+; N/A                                     ; 66.95 MHz ( period = 14.936 ns )                    ; shift_in_out64:inst1|shift_out[3]~423   ; shift_in_out64:inst1|shift_out[3]~7089  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.799 ns                ;
+; N/A                                     ; 67.05 MHz ( period = 14.914 ns )                    ; shift_in_out64:inst1|shift_out[31]~87   ; shift_in_out64:inst1|shift_out[31]~7006 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.818 ns                ;
+; N/A                                     ; 67.06 MHz ( period = 14.912 ns )                    ; shift_in_out64:inst1|shift_out[31]~87   ; pwm_mod:inst|sel                        ; clockx4    ; clockx4  ; None                        ; None                      ; 1.817 ns                ;
+; N/A                                     ; 67.59 MHz ( period = 14.796 ns )                    ; shift_in_out64:inst1|shift_out[16]~267  ; shift_in_out64:inst1|shift_out[17]~7047 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.765 ns                ;
+; N/A                                     ; 67.61 MHz ( period = 14.790 ns )                    ; shift_in_out64:inst1|shift_out[20]~219  ; shift_in_out64:inst1|shift_out[21]~7035 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.763 ns                ;
+; N/A                                     ; 67.77 MHz ( period = 14.756 ns )                    ; shift_in_out64:inst1|shift_out[7]~375   ; shift_in_out64:inst1|shift_out[8]~7074  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.742 ns                ;
+; N/A                                     ; 67.88 MHz ( period = 14.732 ns )                    ; shift_in_out64:inst1|shift_out[6]~387   ; shift_in_out64:inst1|shift_out[7]~7077  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.730 ns                ;
+; N/A                                     ; 69.17 MHz ( period = 14.458 ns )                    ; shift_in_out64:inst1|shift_out[21]~207  ; shift_in_out64:inst1|shift_out[21]~7035 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.558 ns                ;
+; N/A                                     ; 69.48 MHz ( period = 14.392 ns )                    ; shift_in_out64:inst1|shift_out[18]~243  ; shift_in_out64:inst1|shift_out[19]~7041 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.562 ns                ;
+; N/A                                     ; 69.59 MHz ( period = 14.370 ns )                    ; shift_in_out64:inst1|shift_out[5]~399   ; shift_in_out64:inst1|shift_out[5]~7083  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.517 ns                ;
+; N/A                                     ; 69.71 MHz ( period = 14.346 ns )                    ; shift_in_out64:inst1|shift_out[26]~147  ; shift_in_out64:inst1|shift_out[26]~7020 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.500 ns                ;
+; N/A                                     ; 69.93 MHz ( period = 14.300 ns )                    ; shift_in_out64:inst1|shift_out[19]~231  ; shift_in_out64:inst1|shift_out[19]~7041 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.520 ns                ;
+; N/A                                     ; 69.94 MHz ( period = 14.298 ns )                    ; shift_in_out64:inst1|shift_out[23]~183  ; shift_in_out64:inst1|shift_out[23]~7029 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.475 ns                ;
+; N/A                                     ; 69.97 MHz ( period = 14.292 ns )                    ; shift_in_out64:inst1|shift_out[22]~195  ; shift_in_out64:inst1|shift_out[22]~7032 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.473 ns                ;
+; N/A                                     ; 70.13 MHz ( period = 14.260 ns )                    ; shift_in_out64:inst1|shift_out[1]~447   ; shift_in_out64:inst1|shift_out[1]~7095  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.466 ns                ;
+; N/A                                     ; 70.15 MHz ( period = 14.256 ns )                    ; shift_in_out64:inst1|shift_out[20]~219  ; shift_in_out64:inst1|shift_out[20]~7038 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.496 ns                ;
+; N/A                                     ; 70.34 MHz ( period = 14.216 ns )                    ; shift_in_out64:inst1|shift_out[21]~207  ; shift_in_out64:inst1|shift_out[22]~7032 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.435 ns                ;
+; N/A                                     ; 70.37 MHz ( period = 14.210 ns )                    ; shift_in_out64:inst1|shift_out[28]~123  ; shift_in_out64:inst1|shift_out[28]~7014 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.465 ns                ;
+; N/A                                     ; 70.48 MHz ( period = 14.188 ns )                    ; shift_in_out64:inst1|shift_out[0]~459   ; shift_in_out64:inst1|shift_out[1]~7095  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.426 ns                ;
+; N/A                                     ; 70.62 MHz ( period = 14.160 ns )                    ; shift_in_out64:inst1|shift_out[25]~159  ; shift_in_out64:inst1|shift_out[25]~7023 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.406 ns                ;
+; N/A                                     ; 70.80 MHz ( period = 14.124 ns )                    ; shift_in_out64:inst1|shift_out[11]~327  ; shift_in_out64:inst1|shift_out[12]~7062 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.430 ns                ;
+; N/A                                     ; 70.85 MHz ( period = 14.114 ns )                    ; shift_in_out64:inst1|shift_out[7]~375   ; shift_in_out64:inst1|shift_out[7]~7077  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.421 ns                ;
+; N/A                                     ; 70.87 MHz ( period = 14.110 ns )                    ; shift_in_out64:inst1|shift_out[27]~135  ; shift_in_out64:inst1|shift_out[27]~7017 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.415 ns                ;
+; N/A                                     ; 70.91 MHz ( period = 14.102 ns )                    ; shift_in_out64:inst1|shift_out[18]~243  ; shift_in_out64:inst1|shift_out[18]~7044 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.417 ns                ;
+; N/A                                     ; 71.68 MHz ( period = 13.950 ns )                    ; shift_in_out64:inst1|shift_out[29]~111  ; shift_in_out64:inst1|shift_out[29]~7011 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.334 ns                ;
+; N/A                                     ; 73.21 MHz ( period = 13.660 ns )                    ; shift_in_out64:inst1|shift_out[13]~303  ; shift_in_out64:inst1|shift_out[13]~7059 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.194 ns                ;
+; N/A                                     ; 73.23 MHz ( period = 13.656 ns )                    ; shift_in_out64:inst1|shift_out[10]~339  ; shift_in_out64:inst1|shift_out[10]~7068 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.191 ns                ;
+; N/A                                     ; 73.35 MHz ( period = 13.634 ns )                    ; shift_in_out64:inst1|shift_out[12]~315  ; shift_in_out64:inst1|shift_out[12]~7062 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.180 ns                ;
+; N/A                                     ; 73.39 MHz ( period = 13.626 ns )                    ; shift_in_out64:inst1|shift_out[14]~291  ; shift_in_out64:inst1|shift_out[14]~7056 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.180 ns                ;
+; N/A                                     ; 73.43 MHz ( period = 13.618 ns )                    ; shift_in_out64:inst1|shift_out[30]~99   ; shift_in_out64:inst1|shift_out[30]~7008 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.168 ns                ;
+; N/A                                     ; 73.49 MHz ( period = 13.608 ns )                    ; shift_in_out64:inst1|shift_out[17]~255  ; shift_in_out64:inst1|shift_out[17]~7047 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.170 ns                ;
+; N/A                                     ; 73.52 MHz ( period = 13.602 ns )                    ; shift_in_out64:inst1|shift_out[8]~363   ; shift_in_out64:inst1|shift_out[8]~7074  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.165 ns                ;
+; N/A                                     ; 73.94 MHz ( period = 13.524 ns )                    ; shift_in_out64:inst1|shift_out[6]~387   ; shift_in_out64:inst1|shift_out[6]~7080  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.126 ns                ;
+; N/A                                     ; 76.80 MHz ( period = 13.020 ns )                    ; shift_in_out64:inst1|shift_out[15]~279  ; shift_in_out64:inst1|shift_out[15]~7053 ; clockx4    ; clockx4  ; None                        ; None                      ; 0.874 ns                ;
+; N/A                                     ; 76.83 MHz ( period = 13.016 ns )                    ; shift_in_out64:inst1|shift_out[9]~351   ; shift_in_out64:inst1|shift_out[9]~7071  ; clockx4    ; clockx4  ; None                        ; None                      ; 0.873 ns                ;
+; N/A                                     ; 76.95 MHz ( period = 12.996 ns )                    ; shift_in_out64:inst1|shift_out[11]~327  ; shift_in_out64:inst1|shift_out[11]~7065 ; clockx4    ; clockx4  ; None                        ; None                      ; 0.866 ns                ;
+; N/A                                     ; 78.53 MHz ( period = 12.734 ns )                    ; shift_in_out64:inst1|shift_out[24]~171  ; shift_in_out64:inst1|shift_out[24]~7026 ; clockx4    ; clockx4  ; None                        ; None                      ; 0.693 ns                ;
+; N/A                                     ; 86.57 MHz ( period = 11.552 ns )                    ; shift_in_out64:inst1|shift_out[0]~459   ; shift_in_out64:inst1|shift_out[0]~7098  ; clockx4    ; clockx4  ; None                        ; None                      ; 0.108 ns                ;
+; N/A                                     ; 108.97 MHz ( period = 9.177 ns )                    ; shift_in_out64:inst1|shift_out[21]~7035 ; shift_in_out64:inst1|shift_out[22]~7032 ; clockx4    ; clockx4  ; None                        ; None                      ; 2.811 ns                ;
+; N/A                                     ; 109.13 MHz ( period = 9.163 ns )                    ; shift_in_out64:inst1|shift_out[0]~7098  ; shift_in_out64:inst1|shift_out[1]~7095  ; clockx4    ; clockx4  ; None                        ; None                      ; 2.799 ns                ;
+; N/A                                     ; 109.75 MHz ( period = 9.112 ns )                    ; shift_in_out64:inst1|shift_out[10]~7068 ; shift_in_out64:inst1|shift_out[11]~7065 ; clockx4    ; clockx4  ; None                        ; None                      ; 2.753 ns                ;
+; N/A                                     ; 113.28 MHz ( period = 8.828 ns )                    ; shift_in_out64:inst1|shift_out[28]~7014 ; shift_in_out64:inst1|shift_out[29]~7011 ; clockx4    ; clockx4  ; None                        ; None                      ; 2.464 ns                ;
+; N/A                                     ; 119.06 MHz ( period = 8.399 ns )                    ; shift_in_out64:inst1|shift_out[16]~7050 ; shift_in_out64:inst1|shift_out[17]~7047 ; clockx4    ; clockx4  ; None                        ; None                      ; 2.026 ns                ;
+; N/A                                     ; 119.96 MHz ( period = 8.336 ns )                    ; shift_in_out64:inst1|shift_out[23]~7029 ; shift_in_out64:inst1|shift_out[24]~7026 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.972 ns                ;
+; N/A                                     ; 120.11 MHz ( period = 8.326 ns )                    ; shift_in_out64:inst1|shift_out[6]~7080  ; shift_in_out64:inst1|shift_out[7]~7077  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.962 ns                ;
+; N/A                                     ; 122.55 MHz ( period = 8.160 ns )                    ; shift_in_out64:inst1|shift_out[24]~7026 ; shift_in_out64:inst1|shift_out[25]~7023 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.796 ns                ;
+; N/A                                     ; 123.11 MHz ( period = 8.123 ns )                    ; shift_in_out64:inst1|shift_out[18]~7044 ; shift_in_out64:inst1|shift_out[19]~7041 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.759 ns                ;
+; N/A                                     ; 123.30 MHz ( period = 8.110 ns )                    ; shift_in_out64:inst1|shift_out[30]~7008 ; shift_in_out64:inst1|shift_out[31]~7006 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.746 ns                ;
+; N/A                                     ; 125.16 MHz ( period = 7.990 ns )                    ; shift_in_out64:inst1|shift_out[5]~7083  ; shift_in_out64:inst1|shift_out[6]~7080  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.627 ns                ;
+; N/A                                     ; 126.58 MHz ( period = 7.900 ns )                    ; shift_in_out64:inst1|shift_out[26]~7020 ; shift_in_out64:inst1|shift_out[27]~7017 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.537 ns                ;
+; N/A                                     ; 127.05 MHz ( period = 7.871 ns )                    ; shift_in_out64:inst1|shift_out[8]~7074  ; shift_in_out64:inst1|shift_out[9]~7071  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.507 ns                ;
+; N/A                                     ; 127.10 MHz ( period = 7.868 ns )                    ; shift_in_out64:inst1|shift_out[13]~7059 ; shift_in_out64:inst1|shift_out[14]~7056 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.504 ns                ;
+; N/A                                     ; 127.16 MHz ( period = 7.864 ns )                    ; shift_in_out64:inst1|shift_out[14]~7056 ; shift_in_out64:inst1|shift_out[15]~7053 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.500 ns                ;
+; N/A                                     ; 130.06 MHz ( period = 7.689 ns )                    ; shift_in_out64:inst1|shift_out[12]~7062 ; shift_in_out64:inst1|shift_out[13]~7059 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.325 ns                ;
+; N/A                                     ; 130.07 MHz ( period = 7.688 ns )                    ; shift_in_out64:inst1|shift_out[25]~7023 ; shift_in_out64:inst1|shift_out[26]~7020 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.324 ns                ;
+; N/A                                     ; 130.09 MHz ( period = 7.687 ns )                    ; shift_in_out64:inst1|shift_out[4]~7086  ; shift_in_out64:inst1|shift_out[5]~7083  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.323 ns                ;
+; N/A                                     ; 130.12 MHz ( period = 7.685 ns )                    ; shift_in_out64:inst1|shift_out[2]~7092  ; shift_in_out64:inst1|shift_out[3]~7089  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.321 ns                ;
+; N/A                                     ; 130.12 MHz ( period = 7.685 ns )                    ; shift_in_out64:inst1|shift_out[7]~7077  ; shift_in_out64:inst1|shift_out[8]~7074  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.321 ns                ;
+; N/A                                     ; 130.12 MHz ( period = 7.685 ns )                    ; shift_in_out64:inst1|shift_out[29]~7011 ; shift_in_out64:inst1|shift_out[30]~7008 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.321 ns                ;
+; N/A                                     ; 130.16 MHz ( period = 7.683 ns )                    ; shift_in_out64:inst1|shift_out[1]~7095  ; shift_in_out64:inst1|shift_out[2]~7092  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.319 ns                ;
+; N/A                                     ; 130.16 MHz ( period = 7.683 ns )                    ; shift_in_out64:inst1|shift_out[9]~7071  ; shift_in_out64:inst1|shift_out[10]~7068 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.319 ns                ;
+; N/A                                     ; 130.16 MHz ( period = 7.683 ns )                    ; shift_in_out64:inst1|shift_out[27]~7017 ; shift_in_out64:inst1|shift_out[28]~7014 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.319 ns                ;
+; N/A                                     ; 130.17 MHz ( period = 7.682 ns )                    ; shift_in_out64:inst1|shift_out[17]~7047 ; shift_in_out64:inst1|shift_out[18]~7044 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.318 ns                ;
+; N/A                                     ; 130.17 MHz ( period = 7.682 ns )                    ; shift_in_out64:inst1|shift_out[19]~7041 ; shift_in_out64:inst1|shift_out[20]~7038 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.318 ns                ;
+; N/A                                     ; 130.17 MHz ( period = 7.682 ns )                    ; shift_in_out64:inst1|shift_out[20]~7038 ; shift_in_out64:inst1|shift_out[21]~7035 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.318 ns                ;
+; N/A                                     ; 130.23 MHz ( period = 7.679 ns )                    ; shift_in_out64:inst1|shift_out[11]~7065 ; shift_in_out64:inst1|shift_out[12]~7062 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.315 ns                ;
+; N/A                                     ; 130.23 MHz ( period = 7.679 ns )                    ; shift_in_out64:inst1|shift_out[15]~7053 ; shift_in_out64:inst1|shift_out[16]~7050 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.315 ns                ;
+; N/A                                     ; 130.23 MHz ( period = 7.679 ns )                    ; shift_in_out64:inst1|shift_out[22]~7032 ; shift_in_out64:inst1|shift_out[23]~7029 ; clockx4    ; clockx4  ; None                        ; None                      ; 1.315 ns                ;
+; N/A                                     ; 130.43 MHz ( period = 7.667 ns )                    ; shift_in_out64:inst1|shift_out[3]~7089  ; shift_in_out64:inst1|shift_out[4]~7086  ; clockx4    ; clockx4  ; None                        ; None                      ; 1.303 ns                ;
+; N/A                                     ; 140.61 MHz ( period = 7.112 ns )                    ; shift_in_out64:inst1|shift_out[31]~7006 ; pwm_mod:inst|sel                        ; clockx4    ; clockx4  ; None                        ; None                      ; 0.748 ns                ;
+; N/A                                     ; 201.17 MHz ( period = 4.971 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[1]~7095  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.525 ns                ;
+; N/A                                     ; 201.17 MHz ( period = 4.971 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[3]~7089  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.525 ns                ;
+; N/A                                     ; 201.25 MHz ( period = 4.969 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[26]~7020 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.518 ns                ;
+; N/A                                     ; 201.29 MHz ( period = 4.968 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[23]~7029 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.517 ns                ;
+; N/A                                     ; 201.33 MHz ( period = 4.967 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[22]~7032 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.516 ns                ;
+; N/A                                     ; 202.72 MHz ( period = 4.933 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[27]~7017 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.483 ns                ;
+; N/A                                     ; 205.00 MHz ( period = 4.878 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[8]~7074  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.433 ns                ;
+; N/A                                     ; 205.00 MHz ( period = 4.878 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[9]~7071  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.433 ns                ;
+; N/A                                     ; 205.00 MHz ( period = 4.878 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[10]~7068 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.433 ns                ;
+; N/A                                     ; 205.04 MHz ( period = 4.877 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[7]~7077  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.432 ns                ;
+; N/A                                     ; 208.42 MHz ( period = 4.798 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[2]~7092  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.352 ns                ;
+; N/A                                     ; 208.42 MHz ( period = 4.798 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[4]~7086  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.352 ns                ;
+; N/A                                     ; 208.42 MHz ( period = 4.798 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[5]~7083  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.352 ns                ;
+; N/A                                     ; 214.22 MHz ( period = 4.668 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[24]~7026 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.217 ns                ;
+; N/A                                     ; 215.70 MHz ( period = 4.636 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[28]~7014 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.186 ns                ;
+; N/A                                     ; 215.70 MHz ( period = 4.636 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[29]~7011 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.186 ns                ;
+; N/A                                     ; 215.70 MHz ( period = 4.636 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; pwm_mod:inst|sel                        ; clockx4    ; clockx4  ; None                        ; None                      ; 4.186 ns                ;
+; N/A                                     ; 215.75 MHz ( period = 4.635 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[31]~7006 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.185 ns                ;
+; N/A                                     ; 215.89 MHz ( period = 4.632 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[30]~7008 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.182 ns                ;
+; N/A                                     ; 216.92 MHz ( period = 4.610 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[1]~7095  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.164 ns                ;
+; N/A                                     ; 216.92 MHz ( period = 4.610 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[3]~7089  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.164 ns                ;
+; N/A                                     ; 217.01 MHz ( period = 4.608 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[26]~7020 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.157 ns                ;
+; N/A                                     ; 217.06 MHz ( period = 4.607 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[23]~7029 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.156 ns                ;
+; N/A                                     ; 217.11 MHz ( period = 4.606 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[22]~7032 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.155 ns                ;
+; N/A                                     ; 217.20 MHz ( period = 4.604 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[1]~7095  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.158 ns                ;
+; N/A                                     ; 217.20 MHz ( period = 4.604 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[3]~7089  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.158 ns                ;
+; N/A                                     ; 217.25 MHz ( period = 4.603 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[14]~7056 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.163 ns                ;
+; N/A                                     ; 217.30 MHz ( period = 4.602 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[11]~7065 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.162 ns                ;
+; N/A                                     ; 217.30 MHz ( period = 4.602 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[16]~7050 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.162 ns                ;
+; N/A                                     ; 217.30 MHz ( period = 4.602 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[26]~7020 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.151 ns                ;
+; N/A                                     ; 217.34 MHz ( period = 4.601 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[23]~7029 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.150 ns                ;
+; N/A                                     ; 217.39 MHz ( period = 4.600 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[22]~7032 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.149 ns                ;
+; N/A                                     ; 217.44 MHz ( period = 4.599 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[13]~7059 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.159 ns                ;
+; N/A                                     ; 217.44 MHz ( period = 4.599 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[15]~7053 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.159 ns                ;
+; N/A                                     ; 218.58 MHz ( period = 4.575 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[6]~7080  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.130 ns                ;
+; N/A                                     ; 218.72 MHz ( period = 4.572 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[27]~7017 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.122 ns                ;
+; N/A                                     ; 219.01 MHz ( period = 4.566 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[27]~7017 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.116 ns                ;
+; N/A                                     ; 220.12 MHz ( period = 4.543 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[25]~7023 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.092 ns                ;
+; N/A                                     ; 221.39 MHz ( period = 4.517 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[8]~7074  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.072 ns                ;
+; N/A                                     ; 221.39 MHz ( period = 4.517 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[9]~7071  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.072 ns                ;
+; N/A                                     ; 221.39 MHz ( period = 4.517 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[10]~7068 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.072 ns                ;
+; N/A                                     ; 221.43 MHz ( period = 4.516 ns )                    ; pwm_control:inst2|pulse_counter[1]      ; shift_in_out64:inst1|shift_out[1]~7095  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.070 ns                ;
+; N/A                                     ; 221.43 MHz ( period = 4.516 ns )                    ; pwm_control:inst2|pulse_counter[1]      ; shift_in_out64:inst1|shift_out[3]~7089  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.070 ns                ;
+; N/A                                     ; 221.43 MHz ( period = 4.516 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[7]~7077  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.071 ns                ;
+; N/A                                     ; 221.53 MHz ( period = 4.514 ns )                    ; pwm_control:inst2|pulse_counter[1]      ; shift_in_out64:inst1|shift_out[26]~7020 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.063 ns                ;
+; N/A                                     ; 221.58 MHz ( period = 4.513 ns )                    ; pwm_control:inst2|pulse_counter[1]      ; shift_in_out64:inst1|shift_out[23]~7029 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.062 ns                ;
+; N/A                                     ; 221.63 MHz ( period = 4.512 ns )                    ; pwm_control:inst2|pulse_counter[1]      ; shift_in_out64:inst1|shift_out[22]~7032 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.061 ns                ;
+; N/A                                     ; 221.68 MHz ( period = 4.511 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[8]~7074  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.066 ns                ;
+; N/A                                     ; 221.68 MHz ( period = 4.511 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[9]~7071  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.066 ns                ;
+; N/A                                     ; 221.68 MHz ( period = 4.511 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[10]~7068 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.066 ns                ;
+; N/A                                     ; 221.73 MHz ( period = 4.510 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[7]~7077  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.065 ns                ;
+; N/A                                     ; 222.72 MHz ( period = 4.490 ns )                    ; pwm_control:inst2|pulse_counter[5]      ; shift_in_out64:inst1|shift_out[1]~7095  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.044 ns                ;
+; N/A                                     ; 222.72 MHz ( period = 4.490 ns )                    ; pwm_control:inst2|pulse_counter[5]      ; shift_in_out64:inst1|shift_out[3]~7089  ; clockx4    ; clockx4  ; None                        ; None                      ; 4.044 ns                ;
+; N/A                                     ; 222.82 MHz ( period = 4.488 ns )                    ; pwm_control:inst2|pulse_counter[5]      ; shift_in_out64:inst1|shift_out[26]~7020 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.037 ns                ;
+; N/A                                     ; 222.87 MHz ( period = 4.487 ns )                    ; pwm_control:inst2|pulse_counter[5]      ; shift_in_out64:inst1|shift_out[23]~7029 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.036 ns                ;
+; N/A                                     ; 222.92 MHz ( period = 4.486 ns )                    ; pwm_control:inst2|pulse_counter[5]      ; shift_in_out64:inst1|shift_out[22]~7032 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.035 ns                ;
+; N/A                                     ; 223.31 MHz ( period = 4.478 ns )                    ; pwm_control:inst2|pulse_counter[1]      ; shift_in_out64:inst1|shift_out[27]~7017 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.028 ns                ;
+; N/A                                     ; 224.62 MHz ( period = 4.452 ns )                    ; pwm_control:inst2|pulse_counter[5]      ; shift_in_out64:inst1|shift_out[27]~7017 ; clockx4    ; clockx4  ; None                        ; None                      ; 4.002 ns                ;
+; N/A                                     ; 225.38 MHz ( period = 4.437 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[2]~7092  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.991 ns                ;
+; N/A                                     ; 225.38 MHz ( period = 4.437 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[4]~7086  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.991 ns                ;
+; N/A                                     ; 225.38 MHz ( period = 4.437 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[5]~7083  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.991 ns                ;
+; N/A                                     ; 225.68 MHz ( period = 4.431 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[2]~7092  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.985 ns                ;
+; N/A                                     ; 225.68 MHz ( period = 4.431 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[4]~7086  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.985 ns                ;
+; N/A                                     ; 225.68 MHz ( period = 4.431 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[5]~7083  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.985 ns                ;
+; N/A                                     ; 226.09 MHz ( period = 4.423 ns )                    ; pwm_control:inst2|pulse_counter[1]      ; shift_in_out64:inst1|shift_out[8]~7074  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.978 ns                ;
+; N/A                                     ; 226.09 MHz ( period = 4.423 ns )                    ; pwm_control:inst2|pulse_counter[1]      ; shift_in_out64:inst1|shift_out[9]~7071  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.978 ns                ;
+; N/A                                     ; 226.09 MHz ( period = 4.423 ns )                    ; pwm_control:inst2|pulse_counter[1]      ; shift_in_out64:inst1|shift_out[10]~7068 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.978 ns                ;
+; N/A                                     ; 226.14 MHz ( period = 4.422 ns )                    ; pwm_control:inst2|pulse_counter[1]      ; shift_in_out64:inst1|shift_out[7]~7077  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.977 ns                ;
+; N/A                                     ; 227.43 MHz ( period = 4.397 ns )                    ; pwm_control:inst2|pulse_counter[5]      ; shift_in_out64:inst1|shift_out[8]~7074  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.952 ns                ;
+; N/A                                     ; 227.43 MHz ( period = 4.397 ns )                    ; pwm_control:inst2|pulse_counter[5]      ; shift_in_out64:inst1|shift_out[9]~7071  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.952 ns                ;
+; N/A                                     ; 227.43 MHz ( period = 4.397 ns )                    ; pwm_control:inst2|pulse_counter[5]      ; shift_in_out64:inst1|shift_out[10]~7068 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.952 ns                ;
+; N/A                                     ; 227.48 MHz ( period = 4.396 ns )                    ; pwm_control:inst2|pulse_counter[5]      ; shift_in_out64:inst1|shift_out[7]~7077  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.951 ns                ;
+; N/A                                     ; 230.26 MHz ( period = 4.343 ns )                    ; pwm_control:inst2|pulse_counter[1]      ; shift_in_out64:inst1|shift_out[2]~7092  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.897 ns                ;
+; N/A                                     ; 230.26 MHz ( period = 4.343 ns )                    ; pwm_control:inst2|pulse_counter[1]      ; shift_in_out64:inst1|shift_out[4]~7086  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.897 ns                ;
+; N/A                                     ; 230.26 MHz ( period = 4.343 ns )                    ; pwm_control:inst2|pulse_counter[1]      ; shift_in_out64:inst1|shift_out[5]~7083  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.897 ns                ;
+; N/A                                     ; 231.64 MHz ( period = 4.317 ns )                    ; pwm_control:inst2|pulse_counter[5]      ; shift_in_out64:inst1|shift_out[2]~7092  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.871 ns                ;
+; N/A                                     ; 231.64 MHz ( period = 4.317 ns )                    ; pwm_control:inst2|pulse_counter[5]      ; shift_in_out64:inst1|shift_out[4]~7086  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.871 ns                ;
+; N/A                                     ; 231.64 MHz ( period = 4.317 ns )                    ; pwm_control:inst2|pulse_counter[5]      ; shift_in_out64:inst1|shift_out[5]~7083  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.871 ns                ;
+; N/A                                     ; 232.13 MHz ( period = 4.308 ns )                    ; pwm_control:inst2|pulse_counter[6]      ; shift_in_out64:inst1|shift_out[1]~7095  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.862 ns                ;
+; N/A                                     ; 232.13 MHz ( period = 4.308 ns )                    ; pwm_control:inst2|pulse_counter[6]      ; shift_in_out64:inst1|shift_out[3]~7089  ; clockx4    ; clockx4  ; None                        ; None                      ; 3.862 ns                ;
+; N/A                                     ; 232.18 MHz ( period = 4.307 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[24]~7026 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.856 ns                ;
+; N/A                                     ; 232.23 MHz ( period = 4.306 ns )                    ; pwm_control:inst2|pulse_counter[6]      ; shift_in_out64:inst1|shift_out[26]~7020 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.855 ns                ;
+; N/A                                     ; 232.29 MHz ( period = 4.305 ns )                    ; pwm_control:inst2|pulse_counter[6]      ; shift_in_out64:inst1|shift_out[23]~7029 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.854 ns                ;
+; N/A                                     ; 232.34 MHz ( period = 4.304 ns )                    ; pwm_control:inst2|pulse_counter[6]      ; shift_in_out64:inst1|shift_out[22]~7032 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.853 ns                ;
+; N/A                                     ; 232.50 MHz ( period = 4.301 ns )                    ; pwm_control:inst2|pulse_counter[2]      ; shift_in_out64:inst1|shift_out[12]~7062 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.861 ns                ;
+; N/A                                     ; 232.50 MHz ( period = 4.301 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[24]~7026 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.850 ns                ;
+; N/A                                     ; 233.92 MHz ( period = 4.275 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[28]~7014 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.825 ns                ;
+; N/A                                     ; 233.92 MHz ( period = 4.275 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[29]~7011 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.825 ns                ;
+; N/A                                     ; 233.92 MHz ( period = 4.275 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; pwm_mod:inst|sel                        ; clockx4    ; clockx4  ; None                        ; None                      ; 3.825 ns                ;
+; N/A                                     ; 233.97 MHz ( period = 4.274 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[31]~7006 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.824 ns                ;
+; N/A                                     ; 234.14 MHz ( period = 4.271 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[30]~7008 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.821 ns                ;
+; N/A                                     ; 234.19 MHz ( period = 4.270 ns )                    ; pwm_control:inst2|pulse_counter[6]      ; shift_in_out64:inst1|shift_out[27]~7017 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.820 ns                ;
+; N/A                                     ; 234.25 MHz ( period = 4.269 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[28]~7014 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.819 ns                ;
+; N/A                                     ; 234.25 MHz ( period = 4.269 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[29]~7011 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.819 ns                ;
+; N/A                                     ; 234.25 MHz ( period = 4.269 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; pwm_mod:inst|sel                        ; clockx4    ; clockx4  ; None                        ; None                      ; 3.819 ns                ;
+; N/A                                     ; 234.30 MHz ( period = 4.268 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[31]~7006 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.818 ns                ;
+; N/A                                     ; 234.47 MHz ( period = 4.265 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[30]~7008 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.815 ns                ;
+; N/A                                     ; 235.74 MHz ( period = 4.242 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[14]~7056 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.802 ns                ;
+; N/A                                     ; 235.79 MHz ( period = 4.241 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[11]~7065 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.801 ns                ;
+; N/A                                     ; 235.79 MHz ( period = 4.241 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[16]~7050 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.801 ns                ;
+; N/A                                     ; 235.96 MHz ( period = 4.238 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[13]~7059 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.798 ns                ;
+; N/A                                     ; 235.96 MHz ( period = 4.238 ns )                    ; pwm_control:inst2|pulse_counter[4]      ; shift_in_out64:inst1|shift_out[15]~7053 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.798 ns                ;
+; N/A                                     ; 236.07 MHz ( period = 4.236 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[14]~7056 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.796 ns                ;
+; N/A                                     ; 236.13 MHz ( period = 4.235 ns )                    ; pwm_control:inst2|pulse_counter[0]      ; shift_in_out64:inst1|shift_out[11]~7065 ; clockx4    ; clockx4  ; None                        ; None                      ; 3.795 ns                ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu) ;                                         ;                                         ;            ;          ;                             ;                           ;                         ;
++-----------------------------------------+-----------------------------------------------------+-----------------------------------------+-----------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'input_clock'                                                                                                                                                                                                                     ;
++-------+------------------------------------------------+-----------------------------------+-----------------------------------+-------------+-------------+-----------------------------+---------------------------+-------------------------+
+; Slack ; Actual fmax (period)                           ; From                              ; To                                ; From Clock  ; To Clock    ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-------+------------------------------------------------+-----------------------------------+-----------------------------------+-------------+-------------+-----------------------------+---------------------------+-------------------------+
+; N/A   ; 327.23 MHz ( period = 3.056 ns )               ; shift_in_out64:inst1|shift_in[15] ; shift_in_out64:inst1|shift_in[16] ; input_clock ; input_clock ; None                        ; None                      ; 2.792 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[23] ; shift_in_out64:inst1|shift_in[24] ; input_clock ; input_clock ; None                        ; None                      ; 2.435 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[24] ; shift_in_out64:inst1|shift_in[25] ; input_clock ; input_clock ; None                        ; None                      ; 2.404 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[19] ; shift_in_out64:inst1|shift_in[20] ; input_clock ; input_clock ; None                        ; None                      ; 1.996 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[14] ; shift_in_out64:inst1|shift_in[15] ; input_clock ; input_clock ; None                        ; None                      ; 1.954 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[46] ; shift_in_out64:inst1|shift_in[47] ; input_clock ; input_clock ; None                        ; None                      ; 1.809 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[7]  ; shift_in_out64:inst1|shift_in[8]  ; input_clock ; input_clock ; None                        ; None                      ; 1.570 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[30] ; shift_in_out64:inst1|shift_in[31] ; input_clock ; input_clock ; None                        ; None                      ; 1.576 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[9]  ; shift_in_out64:inst1|shift_in[10] ; input_clock ; input_clock ; None                        ; None                      ; 1.559 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[28] ; shift_in_out64:inst1|shift_in[29] ; input_clock ; input_clock ; None                        ; None                      ; 1.556 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[21] ; shift_in_out64:inst1|shift_in[22] ; input_clock ; input_clock ; None                        ; None                      ; 1.552 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[29] ; shift_in_out64:inst1|shift_in[30] ; input_clock ; input_clock ; None                        ; None                      ; 1.546 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[62] ; shift_in_out64:inst1|shift_in[63] ; input_clock ; input_clock ; None                        ; None                      ; 1.528 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[52] ; shift_in_out64:inst1|shift_in[53] ; input_clock ; input_clock ; None                        ; None                      ; 1.512 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[31] ; shift_in_out64:inst1|shift_in[32] ; input_clock ; input_clock ; None                        ; None                      ; 1.412 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[22] ; shift_in_out64:inst1|shift_in[23] ; input_clock ; input_clock ; None                        ; None                      ; 1.209 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[4]  ; shift_in_out64:inst1|shift_in[5]  ; input_clock ; input_clock ; None                        ; None                      ; 1.206 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[26] ; shift_in_out64:inst1|shift_in[27] ; input_clock ; input_clock ; None                        ; None                      ; 1.206 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[16] ; shift_in_out64:inst1|shift_in[17] ; input_clock ; input_clock ; None                        ; None                      ; 1.205 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[12] ; shift_in_out64:inst1|shift_in[13] ; input_clock ; input_clock ; None                        ; None                      ; 1.203 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[60] ; shift_in_out64:inst1|shift_in[61] ; input_clock ; input_clock ; None                        ; None                      ; 1.203 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[1]  ; shift_in_out64:inst1|shift_in[2]  ; input_clock ; input_clock ; None                        ; None                      ; 1.202 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[6]  ; shift_in_out64:inst1|shift_in[7]  ; input_clock ; input_clock ; None                        ; None                      ; 1.201 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[10] ; shift_in_out64:inst1|shift_in[11] ; input_clock ; input_clock ; None                        ; None                      ; 1.201 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[11] ; shift_in_out64:inst1|shift_in[12] ; input_clock ; input_clock ; None                        ; None                      ; 1.201 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[18] ; shift_in_out64:inst1|shift_in[19] ; input_clock ; input_clock ; None                        ; None                      ; 1.201 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[27] ; shift_in_out64:inst1|shift_in[28] ; input_clock ; input_clock ; None                        ; None                      ; 1.201 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[13] ; shift_in_out64:inst1|shift_in[14] ; input_clock ; input_clock ; None                        ; None                      ; 1.199 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[0]  ; shift_in_out64:inst1|shift_in[1]  ; input_clock ; input_clock ; None                        ; None                      ; 1.195 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[25] ; shift_in_out64:inst1|shift_in[26] ; input_clock ; input_clock ; None                        ; None                      ; 1.195 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[51] ; shift_in_out64:inst1|shift_in[52] ; input_clock ; input_clock ; None                        ; None                      ; 1.044 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[47] ; shift_in_out64:inst1|shift_in[48] ; input_clock ; input_clock ; None                        ; None                      ; 1.038 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[20] ; shift_in_out64:inst1|shift_in[21] ; input_clock ; input_clock ; None                        ; None                      ; 0.908 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[34] ; shift_in_out64:inst1|shift_in[35] ; input_clock ; input_clock ; None                        ; None                      ; 0.906 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[3]  ; shift_in_out64:inst1|shift_in[4]  ; input_clock ; input_clock ; None                        ; None                      ; 0.906 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[32] ; shift_in_out64:inst1|shift_in[33] ; input_clock ; input_clock ; None                        ; None                      ; 0.905 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[5]  ; shift_in_out64:inst1|shift_in[6]  ; input_clock ; input_clock ; None                        ; None                      ; 0.905 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[8]  ; shift_in_out64:inst1|shift_in[9]  ; input_clock ; input_clock ; None                        ; None                      ; 0.905 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[33] ; shift_in_out64:inst1|shift_in[34] ; input_clock ; input_clock ; None                        ; None                      ; 0.904 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[37] ; shift_in_out64:inst1|shift_in[38] ; input_clock ; input_clock ; None                        ; None                      ; 0.904 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[2]  ; shift_in_out64:inst1|shift_in[3]  ; input_clock ; input_clock ; None                        ; None                      ; 0.904 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[17] ; shift_in_out64:inst1|shift_in[18] ; input_clock ; input_clock ; None                        ; None                      ; 0.904 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[61] ; shift_in_out64:inst1|shift_in[62] ; input_clock ; input_clock ; None                        ; None                      ; 0.902 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[35] ; shift_in_out64:inst1|shift_in[36] ; input_clock ; input_clock ; None                        ; None                      ; 0.900 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[50] ; shift_in_out64:inst1|shift_in[51] ; input_clock ; input_clock ; None                        ; None                      ; 0.899 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[48] ; shift_in_out64:inst1|shift_in[49] ; input_clock ; input_clock ; None                        ; None                      ; 0.892 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[40] ; shift_in_out64:inst1|shift_in[41] ; input_clock ; input_clock ; None                        ; None                      ; 0.752 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[53] ; shift_in_out64:inst1|shift_in[54] ; input_clock ; input_clock ; None                        ; None                      ; 0.752 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[38] ; shift_in_out64:inst1|shift_in[39] ; input_clock ; input_clock ; None                        ; None                      ; 0.751 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[49] ; shift_in_out64:inst1|shift_in[50] ; input_clock ; input_clock ; None                        ; None                      ; 0.751 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[59] ; shift_in_out64:inst1|shift_in[60] ; input_clock ; input_clock ; None                        ; None                      ; 0.751 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[44] ; shift_in_out64:inst1|shift_in[45] ; input_clock ; input_clock ; None                        ; None                      ; 0.750 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[54] ; shift_in_out64:inst1|shift_in[55] ; input_clock ; input_clock ; None                        ; None                      ; 0.750 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[56] ; shift_in_out64:inst1|shift_in[57] ; input_clock ; input_clock ; None                        ; None                      ; 0.750 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[36] ; shift_in_out64:inst1|shift_in[37] ; input_clock ; input_clock ; None                        ; None                      ; 0.749 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[39] ; shift_in_out64:inst1|shift_in[40] ; input_clock ; input_clock ; None                        ; None                      ; 0.748 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[41] ; shift_in_out64:inst1|shift_in[42] ; input_clock ; input_clock ; None                        ; None                      ; 0.748 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[43] ; shift_in_out64:inst1|shift_in[44] ; input_clock ; input_clock ; None                        ; None                      ; 0.748 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[45] ; shift_in_out64:inst1|shift_in[46] ; input_clock ; input_clock ; None                        ; None                      ; 0.748 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[55] ; shift_in_out64:inst1|shift_in[56] ; input_clock ; input_clock ; None                        ; None                      ; 0.748 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[58] ; shift_in_out64:inst1|shift_in[59] ; input_clock ; input_clock ; None                        ; None                      ; 0.744 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[57] ; shift_in_out64:inst1|shift_in[58] ; input_clock ; input_clock ; None                        ; None                      ; 0.743 ns                ;
+; N/A   ; Restricted to 340.02 MHz ( period = 2.941 ns ) ; shift_in_out64:inst1|shift_in[42] ; shift_in_out64:inst1|shift_in[43] ; input_clock ; input_clock ; None                        ; None                      ; 0.737 ns                ;
++-------+------------------------------------------------+-----------------------------------+-----------------------------------+-------------+-------------+-----------------------------+---------------------------+-------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Hold: 'clockx4'                                                                                                                                                                                                                                 ;
++------------------------------------------+-----------------------------------------------------+-----------------------------------------+------------+----------+----------------------------+----------------------------+--------------------------+
+; Minimum Slack                            ; From                                                ; To                                      ; From Clock ; To Clock ; Required Hold Relationship ; Required Shortest P2P Time ; Actual Shortest P2P Time ;
++------------------------------------------+-----------------------------------------------------+-----------------------------------------+------------+----------+----------------------------+----------------------------+--------------------------+
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[31]~7006             ; pwm_mod:inst|sel                        ; clockx4    ; clockx4  ; None                       ; None                       ; 0.748 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[3]~7089              ; shift_in_out64:inst1|shift_out[4]~7086  ; clockx4    ; clockx4  ; None                       ; None                       ; 1.303 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[11]~7065             ; shift_in_out64:inst1|shift_out[12]~7062 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.315 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[15]~7053             ; shift_in_out64:inst1|shift_out[16]~7050 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.315 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[22]~7032             ; shift_in_out64:inst1|shift_out[23]~7029 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.315 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[17]~7047             ; shift_in_out64:inst1|shift_out[18]~7044 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.318 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[19]~7041             ; shift_in_out64:inst1|shift_out[20]~7038 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.318 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[20]~7038             ; shift_in_out64:inst1|shift_out[21]~7035 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.318 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[1]~7095              ; shift_in_out64:inst1|shift_out[2]~7092  ; clockx4    ; clockx4  ; None                       ; None                       ; 1.319 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[9]~7071              ; shift_in_out64:inst1|shift_out[10]~7068 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.319 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[27]~7017             ; shift_in_out64:inst1|shift_out[28]~7014 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.319 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[2]~7092              ; shift_in_out64:inst1|shift_out[3]~7089  ; clockx4    ; clockx4  ; None                       ; None                       ; 1.321 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[7]~7077              ; shift_in_out64:inst1|shift_out[8]~7074  ; clockx4    ; clockx4  ; None                       ; None                       ; 1.321 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[29]~7011             ; shift_in_out64:inst1|shift_out[30]~7008 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.321 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[4]~7086              ; shift_in_out64:inst1|shift_out[5]~7083  ; clockx4    ; clockx4  ; None                       ; None                       ; 1.323 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[25]~7023             ; shift_in_out64:inst1|shift_out[26]~7020 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.324 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[12]~7062             ; shift_in_out64:inst1|shift_out[13]~7059 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.325 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[14]~7056             ; shift_in_out64:inst1|shift_out[15]~7053 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.500 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[13]~7059             ; shift_in_out64:inst1|shift_out[14]~7056 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.504 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[8]~7074              ; shift_in_out64:inst1|shift_out[9]~7071  ; clockx4    ; clockx4  ; None                       ; None                       ; 1.507 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[26]~7020             ; shift_in_out64:inst1|shift_out[27]~7017 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.537 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[5]~7083              ; shift_in_out64:inst1|shift_out[6]~7080  ; clockx4    ; clockx4  ; None                       ; None                       ; 1.627 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[30]~7008             ; shift_in_out64:inst1|shift_out[31]~7006 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.746 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[18]~7044             ; shift_in_out64:inst1|shift_out[19]~7041 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.759 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[24]~7026             ; shift_in_out64:inst1|shift_out[25]~7023 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.796 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[6]~7080              ; shift_in_out64:inst1|shift_out[7]~7077  ; clockx4    ; clockx4  ; None                       ; None                       ; 1.962 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[23]~7029             ; shift_in_out64:inst1|shift_out[24]~7026 ; clockx4    ; clockx4  ; None                       ; None                       ; 1.972 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[17]~7047 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.029 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[18]~7044 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.029 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[20]~7038 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.032 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[16]~7050             ; shift_in_out64:inst1|shift_out[17]~7047 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.026 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[19]~7041 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.280 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[17]~7047 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.418 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[18]~7044 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.418 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[20]~7038 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.421 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[28]~7014             ; shift_in_out64:inst1|shift_out[29]~7011 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.464 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[17]~7047 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.600 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[18]~7044 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.600 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[20]~7038 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.603 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[17]~7047 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.626 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[18]~7044 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.626 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[21]~7035 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.628 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[20]~7038 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.629 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[19]~7041 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.669 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[17]~7047 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.714 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[18]~7044 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.714 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[20]~7038 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.717 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[17]~7047 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.720 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[18]~7044 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.720 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[20]~7038 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.723 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[10]~7068             ; shift_in_out64:inst1|shift_out[11]~7065 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.753 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[0]~7098              ; shift_in_out64:inst1|shift_out[1]~7095  ; clockx4    ; clockx4  ; None                       ; None                       ; 2.799 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[12]~7062 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.809 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_out[21]~7035             ; shift_in_out64:inst1|shift_out[22]~7032 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.811 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[19]~7041 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.851 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[19]~7041 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.877 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[19]~7041 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.965 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[19]~7041 ; clockx4    ; clockx4  ; None                       ; None                       ; 2.971 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[21]~7035 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.017 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[25]~7023 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.040 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[6]~7080  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.078 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[2]                  ; shift_in_out64:inst1|shift_out[17]~7047 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.081 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[2]                  ; shift_in_out64:inst1|shift_out[18]~7044 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.081 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[2]                  ; shift_in_out64:inst1|shift_out[20]~7038 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.084 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[13]~7059 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.107 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[15]~7053 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.107 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[11]~7065 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.110 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[16]~7050 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.110 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[14]~7056 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.111 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[30]~7008 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.130 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[31]~7006 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.133 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[28]~7014 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.134 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[29]~7011 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.134 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; pwm_mod:inst|sel                        ; clockx4    ; clockx4  ; None                       ; None                       ; 3.134 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[24]~7026 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.165 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[12]~7062 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.198 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[21]~7035 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.199 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[21]~7035 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.225 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[2]~7092  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.300 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[4]~7086  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.300 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[5]~7083  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.300 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[21]~7035 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.313 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[21]~7035 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.319 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[2]                  ; shift_in_out64:inst1|shift_out[19]~7041 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.332 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[12]~7062 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.380 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[7]~7077  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.380 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[8]~7074  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.381 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[9]~7071  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.381 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[10]~7068 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.381 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[12]~7062 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.406 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[25]~7023 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.429 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[27]~7017 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.431 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[6]~7080  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.467 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[22]~7032 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.464 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[23]~7029 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.465 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[26]~7020 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.466 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[1]~7095  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.473 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[3]                  ; shift_in_out64:inst1|shift_out[3]~7089  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.473 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[12]~7062 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.494 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[13]~7059 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.496 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[15]~7053 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.496 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[11]~7065 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.499 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[16]~7050 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.499 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[12]~7062 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.500 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[14]~7056 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.500 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[30]~7008 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.519 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[31]~7006 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.522 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[28]~7014 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.523 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[29]~7011 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.523 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; pwm_mod:inst|sel                        ; clockx4    ; clockx4  ; None                       ; None                       ; 3.523 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[24]~7026 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.554 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[25]~7023 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.611 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[25]~7023 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.637 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[6]~7080  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.649 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[13]~7059 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.678 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[15]~7053 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.678 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[6]~7080  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.675 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[11]~7065 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.681 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[16]~7050 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.681 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[14]~7056 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.682 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[2]                  ; shift_in_out64:inst1|shift_out[21]~7035 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.680 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[2]~7092  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.689 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[4]~7086  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.689 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[5]~7083  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.689 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[13]~7059 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.704 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[15]~7053 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.704 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[11]~7065 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.707 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[16]~7050 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.707 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[14]~7056 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.708 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[30]~7008 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.701 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[31]~7006 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.704 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[28]~7014 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.705 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[29]~7011 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.705 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; pwm_mod:inst|sel                        ; clockx4    ; clockx4  ; None                       ; None                       ; 3.705 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[25]~7023 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.725 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[30]~7008 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.727 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[31]~7006 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.730 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[28]~7014 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.731 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[29]~7011 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.731 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; pwm_mod:inst|sel                        ; clockx4    ; clockx4  ; None                       ; None                       ; 3.731 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[25]~7023 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.731 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[24]~7026 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.736 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[6]~7080  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.763 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[24]~7026 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.762 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[6]~7080  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.769 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[7]~7077  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.769 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[8]~7074  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.770 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[9]~7071  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.770 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[10]~7068 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.770 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[13]~7059 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.792 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[15]~7053 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.792 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[11]~7065 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.795 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[16]~7050 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.795 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[14]~7056 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.796 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[13]~7059 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.798 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[15]~7053 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.798 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[11]~7065 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.801 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[16]~7050 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.801 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[14]~7056 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.802 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[30]~7008 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.815 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[31]~7006 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.818 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[28]~7014 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.819 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[29]~7011 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.819 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; pwm_mod:inst|sel                        ; clockx4    ; clockx4  ; None                       ; None                       ; 3.819 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[27]~7017 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.820 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[30]~7008 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.821 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[31]~7006 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.824 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[28]~7014 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.825 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[29]~7011 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.825 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; pwm_mod:inst|sel                        ; clockx4    ; clockx4  ; None                       ; None                       ; 3.825 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[2]                  ; shift_in_out64:inst1|shift_out[12]~7062 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.861 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[24]~7026 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.850 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[22]~7032 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.853 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[23]~7029 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.854 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[26]~7020 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.855 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[24]~7026 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.856 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[1]~7095  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.862 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[6]                  ; shift_in_out64:inst1|shift_out[3]~7089  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.862 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[2]~7092  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.871 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[4]~7086  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.871 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[5]~7083  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.871 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[2]~7092  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.897 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[4]~7086  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.897 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[5]~7083  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.897 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[7]~7077  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.951 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[8]~7074  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.952 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[9]~7071  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.952 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[10]~7068 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.952 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[7]~7077  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.977 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[8]~7074  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.978 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[9]~7071  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.978 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[10]~7068 ; clockx4    ; clockx4  ; None                       ; None                       ; 3.978 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[2]~7092  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.985 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[4]~7086  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.985 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[0]                  ; shift_in_out64:inst1|shift_out[5]~7083  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.985 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[2]~7092  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.991 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[4]~7086  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.991 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[4]                  ; shift_in_out64:inst1|shift_out[5]~7083  ; clockx4    ; clockx4  ; None                       ; None                       ; 3.991 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[5]                  ; shift_in_out64:inst1|shift_out[27]~7017 ; clockx4    ; clockx4  ; None                       ; None                       ; 4.002 ns                 ;
+; Not operational: Clock Skew > Data Delay ; pwm_control:inst2|pulse_counter[1]                  ; shift_in_out64:inst1|shift_out[27]~7017 ; clockx4    ; clockx4  ; None                       ; None                       ; 4.028 ns                 ;
+; Timing analysis restricted to 200 rows.  ; To change the limit use Settings (Assignments menu) ;                                         ;            ;          ;                            ;                            ;                          ;
++------------------------------------------+-----------------------------------------------------+-----------------------------------------+------------+----------+----------------------------+----------------------------+--------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Hold: 'input_clock'                                                                                                                                                                                                      ;
++------------------------------------------+-----------------------------------+--------------------------------+-------------+-------------+----------------------------+----------------------------+--------------------------+
+; Minimum Slack                            ; From                              ; To                             ; From Clock  ; To Clock    ; Required Hold Relationship ; Required Shortest P2P Time ; Actual Shortest P2P Time ;
++------------------------------------------+-----------------------------------+--------------------------------+-------------+-------------+----------------------------+----------------------------+--------------------------+
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[5]  ; shift_in_out64:inst1|data1[5]  ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[6]  ; shift_in_out64:inst1|data1[6]  ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[11] ; shift_in_out64:inst1|data1[11] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[12] ; shift_in_out64:inst1|data1[12] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[14] ; shift_in_out64:inst1|data1[14] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[9]  ; shift_in_out64:inst1|data1[9]  ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[10] ; shift_in_out64:inst1|data1[10] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[13] ; shift_in_out64:inst1|data1[13] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[8]  ; shift_in_out64:inst1|data1[8]  ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[20] ; shift_in_out64:inst1|data1[20] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[7]  ; shift_in_out64:inst1|data1[7]  ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[18] ; shift_in_out64:inst1|data1[18] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[25] ; shift_in_out64:inst1|data1[25] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[22] ; shift_in_out64:inst1|data1[22] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[27] ; shift_in_out64:inst1|data1[27] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[19] ; shift_in_out64:inst1|data1[19] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[23] ; shift_in_out64:inst1|data1[23] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[29] ; shift_in_out64:inst1|data1[29] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[21] ; shift_in_out64:inst1|data1[21] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[26] ; shift_in_out64:inst1|data1[26] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[17] ; shift_in_out64:inst1|data1[17] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[30] ; shift_in_out64:inst1|data1[30] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[15] ; shift_in_out64:inst1|data1[15] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[16] ; shift_in_out64:inst1|data1[16] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[24] ; shift_in_out64:inst1|data1[24] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[28] ; shift_in_out64:inst1|data1[28] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[0]  ; shift_in_out64:inst1|data1[0]  ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[2]  ; shift_in_out64:inst1|data1[2]  ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[3]  ; shift_in_out64:inst1|data1[3]  ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[1]  ; shift_in_out64:inst1|data1[1]  ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[4]  ; shift_in_out64:inst1|data1[4]  ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
+; Not operational: Clock Skew > Data Delay ; shift_in_out64:inst1|shift_in[31] ; shift_in_out64:inst1|data1[31] ; input_clock ; input_clock ; None                       ; None                       ; 0.393 ns                 ;
++------------------------------------------+-----------------------------------+--------------------------------+-------------+-------------+----------------------------+----------------------------+--------------------------+
+
+
++-------------------------------------------------------------------------------------------------+
+; tsu                                                                                             ;
++-------+--------------+------------+------------+----------------------------------+-------------+
+; Slack ; Required tsu ; Actual tsu ; From       ; To                               ; To Clock    ;
++-------+--------------+------------+------------+----------------------------------+-------------+
+; N/A   ; None         ; 0.830 ns   ; input_data ; shift_in_out64:inst1|shift_in[0] ; input_clock ;
++-------+--------------+------------+------------+----------------------------------+-------------+
+
+
++------------------------------------------------------------------------------------------------------+
+; tco                                                                                                  ;
++-------+--------------+------------+-----------------------------------------+---------+--------------+
+; Slack ; Required tco ; Actual tco ; From                                    ; To      ; From Clock   ;
++-------+--------------+------------+-----------------------------------------+---------+--------------+
+; N/A   ; None         ; 18.910 ns  ; pwm_mod:inst|sel                        ; mod_out ; clockx4      ;
+; N/A   ; None         ; 18.289 ns  ; shift_in_out64:inst1|shift_out[31]~87   ; test6   ; clockx4      ;
+; N/A   ; None         ; 17.945 ns  ; shift_in_out64:inst1|shift_out[31]~7006 ; test6   ; clockx4      ;
+; N/A   ; None         ; 15.469 ns  ; pwm_control:inst2|pulse_counter[2]      ; test6   ; clockx4      ;
+; N/A   ; None         ; 15.108 ns  ; pwm_control:inst2|pulse_counter[4]      ; test6   ; clockx4      ;
+; N/A   ; None         ; 15.102 ns  ; pwm_control:inst2|pulse_counter[0]      ; test6   ; clockx4      ;
+; N/A   ; None         ; 15.058 ns  ; pwm_control:inst2|pulse_counter[4]      ; mod_out ; clockx4      ;
+; N/A   ; None         ; 15.014 ns  ; pwm_control:inst2|pulse_counter[1]      ; test6   ; clockx4      ;
+; N/A   ; None         ; 14.988 ns  ; pwm_control:inst2|pulse_counter[5]      ; test6   ; clockx4      ;
+; N/A   ; None         ; 14.943 ns  ; pwm_control:inst2|pulse_counter[2]      ; mod_out ; clockx4      ;
+; N/A   ; None         ; 14.938 ns  ; pwm_control:inst2|pulse_counter[5]      ; mod_out ; clockx4      ;
+; N/A   ; None         ; 14.828 ns  ; pwm_control:inst2|pulse_counter[4]      ; test4   ; clockx4      ;
+; N/A   ; None         ; 14.806 ns  ; pwm_control:inst2|pulse_counter[6]      ; test6   ; clockx4      ;
+; N/A   ; None         ; 14.756 ns  ; pwm_control:inst2|pulse_counter[6]      ; mod_out ; clockx4      ;
+; N/A   ; None         ; 14.713 ns  ; pwm_control:inst2|pulse_counter[2]      ; test4   ; clockx4      ;
+; N/A   ; None         ; 14.708 ns  ; pwm_control:inst2|pulse_counter[5]      ; test4   ; clockx4      ;
+; N/A   ; None         ; 14.576 ns  ; pwm_control:inst2|pulse_counter[0]      ; mod_out ; clockx4      ;
+; N/A   ; None         ; 14.548 ns  ; pwm_control:inst2|pulse_counter[4]      ; test3   ; clockx4      ;
+; N/A   ; None         ; 14.526 ns  ; pwm_control:inst2|pulse_counter[6]      ; test4   ; clockx4      ;
+; N/A   ; None         ; 14.485 ns  ; pwm_control:inst2|pulse_counter[3]      ; mod_out ; clockx4      ;
+; N/A   ; None         ; 14.433 ns  ; pwm_control:inst2|pulse_counter[2]      ; test3   ; clockx4      ;
+; N/A   ; None         ; 14.428 ns  ; pwm_control:inst2|pulse_counter[5]      ; test3   ; clockx4      ;
+; N/A   ; None         ; 14.423 ns  ; pwm_control:inst2|pulse_counter[1]      ; mod_out ; clockx4      ;
+; N/A   ; None         ; 14.417 ns  ; pwm_control:inst2|pulse_counter[3]      ; test6   ; clockx4      ;
+; N/A   ; None         ; 14.346 ns  ; pwm_control:inst2|pulse_counter[0]      ; test4   ; clockx4      ;
+; N/A   ; None         ; 14.255 ns  ; pwm_control:inst2|pulse_counter[3]      ; test4   ; clockx4      ;
+; N/A   ; None         ; 14.246 ns  ; pwm_control:inst2|pulse_counter[6]      ; test3   ; clockx4      ;
+; N/A   ; None         ; 14.193 ns  ; pwm_control:inst2|pulse_counter[1]      ; test4   ; clockx4      ;
+; N/A   ; None         ; 14.066 ns  ; pwm_control:inst2|pulse_counter[0]      ; test3   ; clockx4      ;
+; N/A   ; None         ; 13.975 ns  ; pwm_control:inst2|pulse_counter[3]      ; test3   ; clockx4      ;
+; N/A   ; None         ; 13.913 ns  ; pwm_control:inst2|pulse_counter[1]      ; test3   ; clockx4      ;
+; N/A   ; None         ; 13.863 ns  ; pwm_control:inst2|pulse_counter[2]      ; test5   ; clockx4      ;
+; N/A   ; None         ; 13.502 ns  ; pwm_control:inst2|pulse_counter[4]      ; test5   ; clockx4      ;
+; N/A   ; None         ; 13.496 ns  ; pwm_control:inst2|pulse_counter[0]      ; test5   ; clockx4      ;
+; N/A   ; None         ; 13.408 ns  ; pwm_control:inst2|pulse_counter[1]      ; test5   ; clockx4      ;
+; N/A   ; None         ; 13.382 ns  ; pwm_control:inst2|pulse_counter[5]      ; test5   ; clockx4      ;
+; N/A   ; None         ; 13.200 ns  ; pwm_control:inst2|pulse_counter[6]      ; test5   ; clockx4      ;
+; N/A   ; None         ; 12.968 ns  ; shift_in_out64:inst1|data1[31]          ; test6   ; input_clock  ;
+; N/A   ; None         ; 12.811 ns  ; pwm_control:inst2|pulse_counter[3]      ; test5   ; clockx4      ;
+; N/A   ; None         ; 12.228 ns  ; shift_in_out64:inst1|data1[31]          ; test6   ; input_strobe ;
+; N/A   ; None         ; 11.900 ns  ; pwm_control:inst2|sel_counter[0]        ; test1   ; clockx4      ;
+; N/A   ; None         ; 11.703 ns  ; pwm_control:inst2|sel_counter[1]        ; test2   ; clockx4      ;
+; N/A   ; None         ; 9.252 ns   ; pwm_control:inst2|counter[0]            ; mod_out ; clockx4      ;
+; N/A   ; None         ; 9.051 ns   ; pwm_control:inst2|counter[1]            ; mod_out ; clockx4      ;
+; N/A   ; None         ; 8.824 ns   ; pwm_control:inst2|counter[1]            ; test4   ; clockx4      ;
+; N/A   ; None         ; 8.642 ns   ; pwm_control:inst2|counter[0]            ; test4   ; clockx4      ;
+; N/A   ; None         ; 8.632 ns   ; pwm_control:inst2|counter[1]            ; test3   ; clockx4      ;
+; N/A   ; None         ; 8.448 ns   ; pwm_control:inst2|counter[0]            ; test3   ; clockx4      ;
++-------+--------------+------------+-----------------------------------------+---------+--------------+
+
+
++--------------------------------------------------------------------+
+; tpd                                                                ;
++-------+-------------------+-----------------+--------------+-------+
+; Slack ; Required P2P Time ; Actual P2P Time ; From         ; To    ;
++-------+-------------------+-----------------+--------------+-------+
+; N/A   ; None              ; 6.349 ns        ; input_strobe ; test9 ;
+; N/A   ; None              ; 5.412 ns        ; input_clock  ; test8 ;
+; N/A   ; None              ; 5.088 ns        ; input_data   ; test7 ;
++-------+-------------------+-----------------+--------------+-------+
+
+
++-------------------------------------------------------------------------------------------------------+
+; th                                                                                                    ;
++---------------+-------------+-----------+------------+----------------------------------+-------------+
+; Minimum Slack ; Required th ; Actual th ; From       ; To                               ; To Clock    ;
++---------------+-------------+-----------+------------+----------------------------------+-------------+
+; N/A           ; None        ; -0.564 ns ; input_data ; shift_in_out64:inst1|shift_in[0] ; input_clock ;
++---------------+-------------+-----------+------------+----------------------------------+-------------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Timing Analyzer
+    Info: Version 5.1 Build 176 10/26/2005 Service Pack 0.15 SJ Web Edition
+    Info: Processing started: Thu Aug 31 12:02:36 2006
+Info: Command: quartus_tan --read_settings_files=off --write_settings_files=off pwm_template -c pwm_template --timing_analysis_only
+Warning: Timing Analysis is analyzing one or more combinational loops as latches
+    Warning: Node "shift_in_out64:inst1|shift_out[31]~87" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[31]" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[30]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[30]~99" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[29]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[29]~111" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[28]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[28]~123" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[27]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[27]~135" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[26]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[26]~147" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[25]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[25]~159" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[24]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[24]~171" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[23]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[23]~183" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[22]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[22]~195" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[21]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[21]~207" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[20]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[20]~219" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[19]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[19]~231" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[18]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[18]~243" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[17]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[17]~255" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[16]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[16]~267" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[15]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[15]~279" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[14]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[14]~291" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[13]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[13]~303" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[12]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[12]~315" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[11]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[11]~327" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[10]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[10]~339" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[9]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[9]~351" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[8]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[8]~363" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[7]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[7]~375" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[6]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[6]~387" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[5]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[5]~399" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[4]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[4]~411" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[3]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[3]~423" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[2]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[2]~435" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[1]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[1]~447" is a latch
+    Warning: Node "shift_in_out64:inst1|data1[0]" is a latch
+    Warning: Node "shift_in_out64:inst1|shift_out[0]~459" is a latch
+Warning: Found pins functioning as undefined clocks and/or memory enables
+    Info: Assuming node "clockx4" is an undefined clock
+    Info: Assuming node "input_clock" is an undefined clock
+    Info: Assuming node "input_strobe" is a latch enable and/or memory write/read enable. Will not compute fmax for this pin.
+Warning: Found 21 node(s) in clock paths which may be acting as ripple and/or gated clocks -- node(s) analyzed as buffer(s) resulting in clock skew
+    Info: Detected ripple clock "shift_in_out64:inst1|shift_in[60]" as buffer
+    Info: Detected ripple clock "shift_in_out64:inst1|shift_in[61]" as buffer
+    Info: Detected gated clock "shift_in_out64:inst1|process0~47" as buffer
+    Info: Detected ripple clock "shift_in_out64:inst1|shift_in[63]" as buffer
+    Info: Detected ripple clock "shift_in_out64:inst1|shift_in[62]" as buffer
+    Info: Detected gated clock "shift_in_out64:inst1|process0~48" as buffer
+    Info: Detected gated clock "pwm_control:inst2|output_strobe~252" as buffer
+    Info: Detected gated clock "pwm_control:inst2|output_clock0~289" as buffer
+    Info: Detected gated clock "pwm_control:inst2|output_clock0~288" as buffer
+    Info: Detected gated clock "pwm_control:inst2|output_strobe~251" as buffer
+    Info: Detected gated clock "pwm_control:inst2|output_strobe~250" as buffer
+    Info: Detected ripple clock "pwm_control:inst2|pulse_counter[0]" as buffer
+    Info: Detected ripple clock "pwm_control:inst2|pulse_counter[1]" as buffer
+    Info: Detected ripple clock "pwm_control:inst2|pulse_counter[2]" as buffer
+    Info: Detected ripple clock "pwm_control:inst2|pulse_counter[5]" as buffer
+    Info: Detected ripple clock "pwm_control:inst2|pulse_counter[3]" as buffer
+    Info: Detected ripple clock "pwm_control:inst2|pulse_counter[6]" as buffer
+    Info: Detected ripple clock "pwm_control:inst2|pulse_counter[4]" as buffer
+    Info: Detected ripple clock "pwm_control:inst2|counter[0]" as buffer
+    Info: Detected ripple clock "pwm_control:inst2|counter[1]" as buffer
+    Info: Detected gated clock "pwm_control:inst2|pwm_template0~11" as buffer
+Info: Clock "clockx4" has Internal fmax of 56.65 MHz between source register "shift_in_out64:inst1|shift_out[10]~339" and destination register "shift_in_out64:inst1|shift_out[11]~7065" (period= 17.652 ns)
+    Info: + Longest register to register delay is 3.194 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCCOMB_X18_Y5_N22; Fanout = 2; REG Node = 'shift_in_out64:inst1|shift_out[10]~339'
+        Info: 2: + IC(0.711 ns) + CELL(0.370 ns) = 1.081 ns; Loc. = LCCOMB_X18_Y5_N20; Fanout = 1; COMB Node = 'shift_in_out64:inst1|shift_out[10]~7069'
+        Info: 3: + IC(1.381 ns) + CELL(0.624 ns) = 3.086 ns; Loc. = LCCOMB_X20_Y5_N28; Fanout = 1; COMB Node = 'shift_in_out64:inst1|shift_out[11]~7070'
+        Info: 4: + IC(0.000 ns) + CELL(0.108 ns) = 3.194 ns; Loc. = LCFF_X20_Y5_N29; Fanout = 1; REG Node = 'shift_in_out64:inst1|shift_out[11]~7065'
+        Info: Total cell delay = 1.102 ns ( 34.50 % )
+        Info: Total interconnect delay = 2.092 ns ( 65.50 % )
+    Info: - Smallest clock skew is -5.672 ns
+        Info: + Shortest clock path from clock "clockx4" to destination register is 6.591 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.090 ns) = 1.090 ns; Loc. = PIN_18; Fanout = 1; CLK Node = 'clockx4'
+            Info: 2: + IC(0.143 ns) + CELL(0.000 ns) = 1.233 ns; Loc. = CLKCTRL_G1; Fanout = 2; COMB Node = 'clockx4~clkctrl'
+            Info: 3: + IC(0.825 ns) + CELL(0.970 ns) = 3.028 ns; Loc. = LCFF_X21_Y7_N27; Fanout = 6; REG Node = 'pwm_control:inst2|counter[0]'
+            Info: 4: + IC(0.449 ns) + CELL(0.202 ns) = 3.679 ns; Loc. = LCCOMB_X21_Y7_N2; Fanout = 2; COMB Node = 'pwm_control:inst2|output_clock0~289'
+            Info: 5: + IC(1.408 ns) + CELL(0.000 ns) = 5.087 ns; Loc. = CLKCTRL_G4; Fanout = 33; COMB Node = 'pwm_control:inst2|output_clock0~289clkctrl'
+            Info: 6: + IC(0.838 ns) + CELL(0.666 ns) = 6.591 ns; Loc. = LCFF_X20_Y5_N29; Fanout = 1; REG Node = 'shift_in_out64:inst1|shift_out[11]~7065'
+            Info: Total cell delay = 2.928 ns ( 44.42 % )
+            Info: Total interconnect delay = 3.663 ns ( 55.58 % )
+        Info: - Longest clock path from clock "clockx4" to source register is 12.263 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.090 ns) = 1.090 ns; Loc. = PIN_18; Fanout = 1; CLK Node = 'clockx4'
+            Info: 2: + IC(0.143 ns) + CELL(0.000 ns) = 1.233 ns; Loc. = CLKCTRL_G1; Fanout = 2; COMB Node = 'clockx4~clkctrl'
+            Info: 3: + IC(0.825 ns) + CELL(0.970 ns) = 3.028 ns; Loc. = LCFF_X21_Y7_N21; Fanout = 5; REG Node = 'pwm_control:inst2|counter[1]'
+            Info: 4: + IC(0.462 ns) + CELL(0.370 ns) = 3.860 ns; Loc. = LCCOMB_X21_Y7_N28; Fanout = 1; COMB Node = 'pwm_control:inst2|pwm_template0~11'
+            Info: 5: + IC(1.411 ns) + CELL(0.000 ns) = 5.271 ns; Loc. = CLKCTRL_G5; Fanout = 9; COMB Node = 'pwm_control:inst2|pwm_template0~11clkctrl'
+            Info: 6: + IC(0.830 ns) + CELL(0.970 ns) = 7.071 ns; Loc. = LCFF_X21_Y7_N11; Fanout = 3; REG Node = 'pwm_control:inst2|pulse_counter[2]'
+            Info: 7: + IC(0.475 ns) + CELL(0.537 ns) = 8.083 ns; Loc. = LCCOMB_X21_Y7_N30; Fanout = 2; COMB Node = 'pwm_control:inst2|output_strobe~250'
+            Info: 8: + IC(0.597 ns) + CELL(0.577 ns) = 9.257 ns; Loc. = LCCOMB_X20_Y7_N8; Fanout = 34; COMB Node = 'pwm_control:inst2|output_strobe~252'
+            Info: 9: + IC(1.436 ns) + CELL(0.000 ns) = 10.693 ns; Loc. = CLKCTRL_G6; Fanout = 64; COMB Node = 'pwm_control:inst2|output_strobe~252clkctrl'
+            Info: 10: + IC(1.364 ns) + CELL(0.206 ns) = 12.263 ns; Loc. = LCCOMB_X18_Y5_N22; Fanout = 2; REG Node = 'shift_in_out64:inst1|shift_out[10]~339'
+            Info: Total cell delay = 4.720 ns ( 38.49 % )
+            Info: Total interconnect delay = 7.543 ns ( 61.51 % )
+    Info: + Micro clock to output delay of source is 0.000 ns
+    Info: + Micro setup delay of destination is -0.040 ns
+    Info: Delay path is controlled by inverted clocks -- if clock duty cycle is 50, fmax is divided by two
+Info: Clock "input_clock" has Internal fmax of 327.23 MHz between source register "shift_in_out64:inst1|shift_in[15]" and destination register "shift_in_out64:inst1|shift_in[16]" (period= 3.056 ns)
+    Info: + Longest register to register delay is 2.792 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCFF_X20_Y6_N15; Fanout = 2; REG Node = 'shift_in_out64:inst1|shift_in[15]'
+        Info: 2: + IC(2.332 ns) + CELL(0.460 ns) = 2.792 ns; Loc. = LCFF_X20_Y6_N29; Fanout = 2; REG Node = 'shift_in_out64:inst1|shift_in[16]'
+        Info: Total cell delay = 0.460 ns ( 16.48 % )
+        Info: Total interconnect delay = 2.332 ns ( 83.52 % )
+    Info: - Smallest clock skew is 0.000 ns
+        Info: + Shortest clock path from clock "input_clock" to destination register is 2.719 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.090 ns) = 1.090 ns; Loc. = PIN_17; Fanout = 2; CLK Node = 'input_clock'
+            Info: 2: + IC(0.143 ns) + CELL(0.000 ns) = 1.233 ns; Loc. = CLKCTRL_G2; Fanout = 64; COMB Node = 'input_clock~clkctrl'
+            Info: 3: + IC(0.820 ns) + CELL(0.666 ns) = 2.719 ns; Loc. = LCFF_X20_Y6_N29; Fanout = 2; REG Node = 'shift_in_out64:inst1|shift_in[16]'
+            Info: Total cell delay = 1.756 ns ( 64.58 % )
+            Info: Total interconnect delay = 0.963 ns ( 35.42 % )
+        Info: - Longest clock path from clock "input_clock" to source register is 2.719 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.090 ns) = 1.090 ns; Loc. = PIN_17; Fanout = 2; CLK Node = 'input_clock'
+            Info: 2: + IC(0.143 ns) + CELL(0.000 ns) = 1.233 ns; Loc. = CLKCTRL_G2; Fanout = 64; COMB Node = 'input_clock~clkctrl'
+            Info: 3: + IC(0.820 ns) + CELL(0.666 ns) = 2.719 ns; Loc. = LCFF_X20_Y6_N15; Fanout = 2; REG Node = 'shift_in_out64:inst1|shift_in[15]'
+            Info: Total cell delay = 1.756 ns ( 64.58 % )
+            Info: Total interconnect delay = 0.963 ns ( 35.42 % )
+    Info: + Micro clock to output delay of source is 0.304 ns
+    Info: + Micro setup delay of destination is -0.040 ns
+Warning: Circuit may not operate. Detected 201 non-operational path(s) clocked by clock "clockx4" with clock skew larger than data delay. See Compilation Report for details.
+Info: Found hold time violation between source  pin or register "shift_in_out64:inst1|shift_out[31]~7006" and destination pin or register "pwm_mod:inst|sel" for clock "clockx4" (Hold time is 5.354 ns)
+    Info: + Largest clock skew is 6.100 ns
+        Info: + Longest clock path from clock "clockx4" to destination register is 12.681 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.090 ns) = 1.090 ns; Loc. = PIN_18; Fanout = 1; CLK Node = 'clockx4'
+            Info: 2: + IC(0.143 ns) + CELL(0.000 ns) = 1.233 ns; Loc. = CLKCTRL_G1; Fanout = 2; COMB Node = 'clockx4~clkctrl'
+            Info: 3: + IC(0.825 ns) + CELL(0.970 ns) = 3.028 ns; Loc. = LCFF_X21_Y7_N21; Fanout = 5; REG Node = 'pwm_control:inst2|counter[1]'
+            Info: 4: + IC(0.462 ns) + CELL(0.370 ns) = 3.860 ns; Loc. = LCCOMB_X21_Y7_N28; Fanout = 1; COMB Node = 'pwm_control:inst2|pwm_template0~11'
+            Info: 5: + IC(1.411 ns) + CELL(0.000 ns) = 5.271 ns; Loc. = CLKCTRL_G5; Fanout = 9; COMB Node = 'pwm_control:inst2|pwm_template0~11clkctrl'
+            Info: 6: + IC(0.830 ns) + CELL(0.970 ns) = 7.071 ns; Loc. = LCFF_X21_Y7_N15; Fanout = 4; REG Node = 'pwm_control:inst2|pulse_counter[4]'
+            Info: 7: + IC(0.450 ns) + CELL(0.497 ns) = 8.018 ns; Loc. = LCCOMB_X21_Y7_N24; Fanout = 2; COMB Node = 'pwm_control:inst2|output_strobe~251'
+            Info: 8: + IC(0.390 ns) + CELL(0.370 ns) = 8.778 ns; Loc. = LCCOMB_X21_Y7_N4; Fanout = 3; COMB Node = 'pwm_control:inst2|output_clock0~288'
+            Info: 9: + IC(0.378 ns) + CELL(0.623 ns) = 9.779 ns; Loc. = LCCOMB_X21_Y7_N2; Fanout = 2; COMB Node = 'pwm_control:inst2|output_clock0~289'
+            Info: 10: + IC(1.408 ns) + CELL(0.000 ns) = 11.187 ns; Loc. = CLKCTRL_G4; Fanout = 33; COMB Node = 'pwm_control:inst2|output_clock0~289clkctrl'
+            Info: 11: + IC(0.828 ns) + CELL(0.666 ns) = 12.681 ns; Loc. = LCFF_X22_Y6_N5; Fanout = 1; REG Node = 'pwm_mod:inst|sel'
+            Info: Total cell delay = 5.556 ns ( 43.81 % )
+            Info: Total interconnect delay = 7.125 ns ( 56.19 % )
+        Info: - Shortest clock path from clock "clockx4" to source register is 6.581 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.090 ns) = 1.090 ns; Loc. = PIN_18; Fanout = 1; CLK Node = 'clockx4'
+            Info: 2: + IC(0.143 ns) + CELL(0.000 ns) = 1.233 ns; Loc. = CLKCTRL_G1; Fanout = 2; COMB Node = 'clockx4~clkctrl'
+            Info: 3: + IC(0.825 ns) + CELL(0.970 ns) = 3.028 ns; Loc. = LCFF_X21_Y7_N27; Fanout = 6; REG Node = 'pwm_control:inst2|counter[0]'
+            Info: 4: + IC(0.449 ns) + CELL(0.202 ns) = 3.679 ns; Loc. = LCCOMB_X21_Y7_N2; Fanout = 2; COMB Node = 'pwm_control:inst2|output_clock0~289'
+            Info: 5: + IC(1.408 ns) + CELL(0.000 ns) = 5.087 ns; Loc. = CLKCTRL_G4; Fanout = 33; COMB Node = 'pwm_control:inst2|output_clock0~289clkctrl'
+            Info: 6: + IC(0.828 ns) + CELL(0.666 ns) = 6.581 ns; Loc. = LCFF_X22_Y6_N11; Fanout = 1; REG Node = 'shift_in_out64:inst1|shift_out[31]~7006'
+            Info: Total cell delay = 2.928 ns ( 44.49 % )
+            Info: Total interconnect delay = 3.653 ns ( 55.51 % )
+    Info: - Micro clock to output delay of source is 0.304 ns
+    Info: - Shortest register to register delay is 0.748 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCFF_X22_Y6_N11; Fanout = 1; REG Node = 'shift_in_out64:inst1|shift_out[31]~7006'
+        Info: 2: + IC(0.434 ns) + CELL(0.206 ns) = 0.640 ns; Loc. = LCCOMB_X22_Y6_N4; Fanout = 2; COMB Node = 'shift_in_out64:inst1|shift_out[31]~7007'
+        Info: 3: + IC(0.000 ns) + CELL(0.108 ns) = 0.748 ns; Loc. = LCFF_X22_Y6_N5; Fanout = 1; REG Node = 'pwm_mod:inst|sel'
+        Info: Total cell delay = 0.314 ns ( 41.98 % )
+        Info: Total interconnect delay = 0.434 ns ( 58.02 % )
+    Info: + Micro hold delay of destination is 0.306 ns
+Warning: Circuit may not operate. Detected 32 non-operational path(s) clocked by clock "input_clock" with clock skew larger than data delay. See Compilation Report for details.
+Info: Found hold time violation between source  pin or register "shift_in_out64:inst1|shift_in[5]" and destination pin or register "shift_in_out64:inst1|data1[5]" for clock "input_clock" (Hold time is 3.649 ns)
+    Info: + Largest clock skew is 4.346 ns
+        Info: + Longest clock path from clock "input_clock" to destination register is 7.075 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.090 ns) = 1.090 ns; Loc. = PIN_17; Fanout = 2; CLK Node = 'input_clock'
+            Info: 2: + IC(0.143 ns) + CELL(0.000 ns) = 1.233 ns; Loc. = CLKCTRL_G2; Fanout = 64; COMB Node = 'input_clock~clkctrl'
+            Info: 3: + IC(0.842 ns) + CELL(0.970 ns) = 3.045 ns; Loc. = LCFF_X26_Y8_N1; Fanout = 2; REG Node = 'shift_in_out64:inst1|shift_in[60]'
+            Info: 4: + IC(0.433 ns) + CELL(0.206 ns) = 3.684 ns; Loc. = LCCOMB_X26_Y8_N14; Fanout = 1; COMB Node = 'shift_in_out64:inst1|process0~47'
+            Info: 5: + IC(0.571 ns) + CELL(0.206 ns) = 4.461 ns; Loc. = LCCOMB_X27_Y8_N16; Fanout = 1; COMB Node = 'shift_in_out64:inst1|process0~48'
+            Info: 6: + IC(0.978 ns) + CELL(0.000 ns) = 5.439 ns; Loc. = CLKCTRL_G7; Fanout = 32; COMB Node = 'shift_in_out64:inst1|process0~48clkctrl'
+            Info: 7: + IC(1.430 ns) + CELL(0.206 ns) = 7.075 ns; Loc. = LCCOMB_X19_Y5_N16; Fanout = 2; REG Node = 'shift_in_out64:inst1|data1[5]'
+            Info: Total cell delay = 2.678 ns ( 37.85 % )
+            Info: Total interconnect delay = 4.397 ns ( 62.15 % )
+        Info: - Shortest clock path from clock "input_clock" to source register is 2.729 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.090 ns) = 1.090 ns; Loc. = PIN_17; Fanout = 2; CLK Node = 'input_clock'
+            Info: 2: + IC(0.143 ns) + CELL(0.000 ns) = 1.233 ns; Loc. = CLKCTRL_G2; Fanout = 64; COMB Node = 'input_clock~clkctrl'
+            Info: 3: + IC(0.830 ns) + CELL(0.666 ns) = 2.729 ns; Loc. = LCFF_X19_Y5_N17; Fanout = 2; REG Node = 'shift_in_out64:inst1|shift_in[5]'
+            Info: Total cell delay = 1.756 ns ( 64.35 % )
+            Info: Total interconnect delay = 0.973 ns ( 35.65 % )
+    Info: - Micro clock to output delay of source is 0.304 ns
+    Info: - Shortest register to register delay is 0.393 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCFF_X19_Y5_N17; Fanout = 2; REG Node = 'shift_in_out64:inst1|shift_in[5]'
+        Info: 2: + IC(0.000 ns) + CELL(0.393 ns) = 0.393 ns; Loc. = LCCOMB_X19_Y5_N16; Fanout = 2; REG Node = 'shift_in_out64:inst1|data1[5]'
+        Info: Total cell delay = 0.393 ns ( 100.00 % )
+    Info: + Micro hold delay of destination is 0.000 ns
+Info: tsu for register "shift_in_out64:inst1|shift_in[0]" (data pin = "input_data", clock pin = "input_clock") is 0.830 ns
+    Info: + Longest pin to register delay is 3.599 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.090 ns) = 1.090 ns; Loc. = PIN_21; Fanout = 2; PIN Node = 'input_data'
+        Info: 2: + IC(2.049 ns) + CELL(0.460 ns) = 3.599 ns; Loc. = LCFF_X19_Y5_N19; Fanout = 2; REG Node = 'shift_in_out64:inst1|shift_in[0]'
+        Info: Total cell delay = 1.550 ns ( 43.07 % )
+        Info: Total interconnect delay = 2.049 ns ( 56.93 % )
+    Info: + Micro setup delay of destination is -0.040 ns
+    Info: - Shortest clock path from clock "input_clock" to destination register is 2.729 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.090 ns) = 1.090 ns; Loc. = PIN_17; Fanout = 2; CLK Node = 'input_clock'
+        Info: 2: + IC(0.143 ns) + CELL(0.000 ns) = 1.233 ns; Loc. = CLKCTRL_G2; Fanout = 64; COMB Node = 'input_clock~clkctrl'
+        Info: 3: + IC(0.830 ns) + CELL(0.666 ns) = 2.729 ns; Loc. = LCFF_X19_Y5_N19; Fanout = 2; REG Node = 'shift_in_out64:inst1|shift_in[0]'
+        Info: Total cell delay = 1.756 ns ( 64.35 % )
+        Info: Total interconnect delay = 0.973 ns ( 35.65 % )
+Info: tco from clock "clockx4" to destination pin "mod_out" through register "pwm_mod:inst|sel" is 18.910 ns
+    Info: + Longest clock path from clock "clockx4" to source register is 12.681 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.090 ns) = 1.090 ns; Loc. = PIN_18; Fanout = 1; CLK Node = 'clockx4'
+        Info: 2: + IC(0.143 ns) + CELL(0.000 ns) = 1.233 ns; Loc. = CLKCTRL_G1; Fanout = 2; COMB Node = 'clockx4~clkctrl'
+        Info: 3: + IC(0.825 ns) + CELL(0.970 ns) = 3.028 ns; Loc. = LCFF_X21_Y7_N21; Fanout = 5; REG Node = 'pwm_control:inst2|counter[1]'
+        Info: 4: + IC(0.462 ns) + CELL(0.370 ns) = 3.860 ns; Loc. = LCCOMB_X21_Y7_N28; Fanout = 1; COMB Node = 'pwm_control:inst2|pwm_template0~11'
+        Info: 5: + IC(1.411 ns) + CELL(0.000 ns) = 5.271 ns; Loc. = CLKCTRL_G5; Fanout = 9; COMB Node = 'pwm_control:inst2|pwm_template0~11clkctrl'
+        Info: 6: + IC(0.830 ns) + CELL(0.970 ns) = 7.071 ns; Loc. = LCFF_X21_Y7_N15; Fanout = 4; REG Node = 'pwm_control:inst2|pulse_counter[4]'
+        Info: 7: + IC(0.450 ns) + CELL(0.497 ns) = 8.018 ns; Loc. = LCCOMB_X21_Y7_N24; Fanout = 2; COMB Node = 'pwm_control:inst2|output_strobe~251'
+        Info: 8: + IC(0.390 ns) + CELL(0.370 ns) = 8.778 ns; Loc. = LCCOMB_X21_Y7_N4; Fanout = 3; COMB Node = 'pwm_control:inst2|output_clock0~288'
+        Info: 9: + IC(0.378 ns) + CELL(0.623 ns) = 9.779 ns; Loc. = LCCOMB_X21_Y7_N2; Fanout = 2; COMB Node = 'pwm_control:inst2|output_clock0~289'
+        Info: 10: + IC(1.408 ns) + CELL(0.000 ns) = 11.187 ns; Loc. = CLKCTRL_G4; Fanout = 33; COMB Node = 'pwm_control:inst2|output_clock0~289clkctrl'
+        Info: 11: + IC(0.828 ns) + CELL(0.666 ns) = 12.681 ns; Loc. = LCFF_X22_Y6_N5; Fanout = 1; REG Node = 'pwm_mod:inst|sel'
+        Info: Total cell delay = 5.556 ns ( 43.81 % )
+        Info: Total interconnect delay = 7.125 ns ( 56.19 % )
+    Info: + Micro clock to output delay of source is 0.304 ns
+    Info: + Longest register to pin delay is 5.925 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCFF_X22_Y6_N5; Fanout = 1; REG Node = 'pwm_mod:inst|sel'
+        Info: 2: + IC(1.159 ns) + CELL(0.206 ns) = 1.365 ns; Loc. = LCCOMB_X21_Y7_N22; Fanout = 1; COMB Node = 'pwm_mod:inst|output_data~194'
+        Info: 3: + IC(1.334 ns) + CELL(3.226 ns) = 5.925 ns; Loc. = PIN_121; Fanout = 0; PIN Node = 'mod_out'
+        Info: Total cell delay = 3.432 ns ( 57.92 % )
+        Info: Total interconnect delay = 2.493 ns ( 42.08 % )
+Info: Longest tpd from source pin "input_strobe" to destination pin "test9" is 6.349 ns
+    Info: 1: + IC(0.000 ns) + CELL(1.090 ns) = 1.090 ns; Loc. = PIN_22; Fanout = 2; CLK Node = 'input_strobe'
+    Info: 2: + IC(2.223 ns) + CELL(3.036 ns) = 6.349 ns; Loc. = PIN_93; Fanout = 0; PIN Node = 'test9'
+    Info: Total cell delay = 4.126 ns ( 64.99 % )
+    Info: Total interconnect delay = 2.223 ns ( 35.01 % )
+Info: th for register "shift_in_out64:inst1|shift_in[0]" (data pin = "input_data", clock pin = "input_clock") is -0.564 ns
+    Info: + Longest clock path from clock "input_clock" to destination register is 2.729 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.090 ns) = 1.090 ns; Loc. = PIN_17; Fanout = 2; CLK Node = 'input_clock'
+        Info: 2: + IC(0.143 ns) + CELL(0.000 ns) = 1.233 ns; Loc. = CLKCTRL_G2; Fanout = 64; COMB Node = 'input_clock~clkctrl'
+        Info: 3: + IC(0.830 ns) + CELL(0.666 ns) = 2.729 ns; Loc. = LCFF_X19_Y5_N19; Fanout = 2; REG Node = 'shift_in_out64:inst1|shift_in[0]'
+        Info: Total cell delay = 1.756 ns ( 64.35 % )
+        Info: Total interconnect delay = 0.973 ns ( 35.65 % )
+    Info: + Micro hold delay of destination is 0.306 ns
+    Info: - Shortest pin to register delay is 3.599 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.090 ns) = 1.090 ns; Loc. = PIN_21; Fanout = 2; PIN Node = 'input_data'
+        Info: 2: + IC(2.049 ns) + CELL(0.460 ns) = 3.599 ns; Loc. = LCFF_X19_Y5_N19; Fanout = 2; REG Node = 'shift_in_out64:inst1|shift_in[0]'
+        Info: Total cell delay = 1.550 ns ( 43.07 % )
+        Info: Total interconnect delay = 2.049 ns ( 56.93 % )
+Info: Quartus II Timing Analyzer was successful. 0 errors, 69 warnings
+    Info: Processing ended: Thu Aug 31 12:02:43 2006
+    Info: Elapsed time: 00:00:07
+
+

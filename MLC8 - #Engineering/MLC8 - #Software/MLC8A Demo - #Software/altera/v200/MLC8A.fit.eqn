@@ -1,0 +1,4309 @@
+-- Copyright (C) 1991-2005 Altera Corporation
+-- Your use of Altera Corporation's design tools, logic functions 
+-- and other software and tools, and its AMPP partner logic 
+-- functions, and any output files any of the foregoing 
+-- (including device programming or simulation files), and any 
+-- associated documentation or information are expressly subject 
+-- to the terms and conditions of the Altera Program License 
+-- Subscription Agreement, Altera MegaCore Function License 
+-- Agreement, or other applicable license agreement, including, 
+-- without limitation, that your use is for the sole purpose of 
+-- programming logic devices manufactured by Altera and sold by 
+-- Altera or its authorized distributors.  Please refer to the 
+-- applicable agreement for further details.
+--E1_counter[0] is blanking_pulse:inst12|counter[0] at LCFF_X13_Y8_N3
+E1_counter[0] = DFFEAS(E1L3, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--E1_counter[1] is blanking_pulse:inst12|counter[1] at LCFF_X13_Y8_N5
+E1_counter[1] = DFFEAS(E1L6, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--E1_counter[2] is blanking_pulse:inst12|counter[2] at LCFF_X13_Y8_N7
+E1_counter[2] = DFFEAS(E1L9, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--E1_counter[3] is blanking_pulse:inst12|counter[3] at LCFF_X13_Y8_N9
+E1_counter[3] = DFFEAS(E1L12, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--A1L35 is rtl~162 at LCCOMB_X13_Y8_N26
+A1L35 = !E1_counter[2] & !E1_counter[3] & !E1_counter[1] & !E1_counter[0];
+
+
+--E1_counter[7] is blanking_pulse:inst12|counter[7] at LCFF_X13_Y8_N17
+E1_counter[7] = DFFEAS(E1L24, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--E1_counter[4] is blanking_pulse:inst12|counter[4] at LCFF_X13_Y8_N11
+E1_counter[4] = DFFEAS(E1L15, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--E1_counter[5] is blanking_pulse:inst12|counter[5] at LCFF_X13_Y8_N13
+E1_counter[5] = DFFEAS(E1L18, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--E1_counter[6] is blanking_pulse:inst12|counter[6] at LCFF_X13_Y8_N15
+E1_counter[6] = DFFEAS(E1L21, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--A1L36 is rtl~163 at LCCOMB_X13_Y8_N0
+A1L36 = !E1_counter[5] & !E1_counter[6] & E1_counter[7] & !E1_counter[4];
+
+
+--E1_counter[8] is blanking_pulse:inst12|counter[8] at LCFF_X13_Y8_N19
+E1_counter[8] = DFFEAS(E1L27, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--E1_counter[9] is blanking_pulse:inst12|counter[9] at LCFF_X13_Y8_N21
+E1_counter[9] = DFFEAS(E1L30, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--E1_counter[10] is blanking_pulse:inst12|counter[10] at LCFF_X13_Y8_N23
+E1_counter[10] = DFFEAS(E1L33, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--E1_counter[11] is blanking_pulse:inst12|counter[11] at LCFF_X13_Y8_N25
+E1_counter[11] = DFFEAS(E1L36, osc_in, !strb,  , A1L38,  ,  ,  ,  );
+
+
+--A1L37 is rtl~164 at LCCOMB_X13_Y8_N30
+A1L37 = !E1_counter[11] & !E1_counter[10] & !E1_counter[9] & !E1_counter[8];
+
+
+--A1L38 is rtl~165 at LCCOMB_X13_Y8_N28
+A1L38 = !A1L35 # !A1L37 # !A1L36;
+
+
+--F1_sel is pwn_top:inst9|pwm_mod:inst|sel at LCFF_X19_Y9_N1
+F1_sel = DFFEAS(G1L594, GLOBAL(H1L10),  ,  ,  ,  ,  ,  ,  );
+
+
+--H1_counter[1] is pwn_top:inst9|pwm_control:inst2|counter[1] at LCFF_X15_Y11_N1
+H1_counter[1] = DFFEAS(H1L5, GLOBAL(C1L23),  ,  ,  ,  ,  ,  ,  );
+
+
+--H1_counter[0] is pwn_top:inst9|pwm_control:inst2|counter[0] at LCFF_X15_Y11_N9
+H1_counter[0] = DFFEAS(H1L3, GLOBAL(C1L23),  ,  ,  ,  ,  ,  ,  );
+
+
+--H1_pulse_counter[6] is pwn_top:inst9|pwm_control:inst2|pulse_counter[6] at LCFF_X17_Y9_N23
+H1_pulse_counter[6] = DFFEAS(H1L35, GLOBAL(H1L38),  ,  ,  ,  ,  , H1L6,  );
+
+
+--H1_pulse_counter[0] is pwn_top:inst9|pwm_control:inst2|pulse_counter[0] at LCFF_X17_Y9_N11
+H1_pulse_counter[0] = DFFEAS(H1L17, GLOBAL(H1L38),  ,  ,  ,  ,  , H1L6,  );
+
+
+--H1_pulse_counter[1] is pwn_top:inst9|pwm_control:inst2|pulse_counter[1] at LCFF_X17_Y9_N13
+H1_pulse_counter[1] = DFFEAS(H1L20, GLOBAL(H1L38),  ,  ,  ,  ,  , H1L6,  );
+
+
+--H1_pulse_counter[2] is pwn_top:inst9|pwm_control:inst2|pulse_counter[2] at LCFF_X17_Y9_N15
+H1_pulse_counter[2] = DFFEAS(H1L23, GLOBAL(H1L38),  ,  ,  ,  ,  , H1L6,  );
+
+
+--H1_pulse_counter[3] is pwn_top:inst9|pwm_control:inst2|pulse_counter[3] at LCFF_X17_Y9_N17
+H1_pulse_counter[3] = DFFEAS(H1L26, GLOBAL(H1L38),  ,  ,  ,  ,  , H1L6,  );
+
+
+--H1L7 is pwn_top:inst9|pwm_control:inst2|output_clock0~297 at LCCOMB_X18_Y9_N26
+H1L7 = H1_pulse_counter[3] & (H1_pulse_counter[0] # H1_pulse_counter[1] # H1_pulse_counter[2]);
+
+
+--H1_pulse_counter[4] is pwn_top:inst9|pwm_control:inst2|pulse_counter[4] at LCFF_X17_Y9_N19
+H1_pulse_counter[4] = DFFEAS(H1L29, GLOBAL(H1L38),  ,  ,  ,  ,  , H1L6,  );
+
+
+--H1_pulse_counter[5] is pwn_top:inst9|pwm_control:inst2|pulse_counter[5] at LCFF_X17_Y9_N21
+H1_pulse_counter[5] = DFFEAS(H1L32, GLOBAL(H1L38),  ,  ,  ,  ,  , H1L6,  );
+
+
+--H1L8 is pwn_top:inst9|pwm_control:inst2|output_clock0~298 at LCCOMB_X17_Y11_N2
+H1L8 = !H1L7 & !H1_pulse_counter[5] & !H1_pulse_counter[4] & H1_pulse_counter[6];
+
+
+--F1L1 is pwn_top:inst9|pwm_mod:inst|output_data~152 at LCCOMB_X17_Y11_N0
+F1L1 = !H1L8 & (F1_sel & (!H1_counter[0] # !H1_counter[1]) # !F1_sel & !H1_counter[1] & !H1_counter[0]);
+
+
+--D1_latch_counter[9] is pwm_demod:inst11|latch_counter[9] at LCFF_X17_Y11_N25
+D1_latch_counter[9] = DFFEAS(D1L30, osc_in, !F1L1,  ,  ,  ,  ,  ,  );
+
+
+--D1_latch_counter[11] is pwm_demod:inst11|latch_counter[11] at LCFF_X17_Y11_N29
+D1_latch_counter[11] = DFFEAS(D1L36, osc_in, !F1L1,  ,  ,  ,  ,  ,  );
+
+
+--D1_latch_counter[12] is pwm_demod:inst11|latch_counter[12] at LCFF_X17_Y11_N31
+D1_latch_counter[12] = DFFEAS(D1L39, osc_in, !F1L1,  ,  ,  ,  ,  ,  );
+
+
+--D1_latch_counter[10] is pwm_demod:inst11|latch_counter[10] at LCFF_X17_Y11_N27
+D1_latch_counter[10] = DFFEAS(D1L33, osc_in, !F1L1,  ,  ,  ,  ,  ,  );
+
+
+--D1L41 is pwm_demod:inst11|output_strobe~22 at LCCOMB_X17_Y11_N4
+D1L41 = D1_latch_counter[11] # D1_latch_counter[9] # D1_latch_counter[12] # !D1_latch_counter[10];
+
+
+--H1L11 is pwn_top:inst9|pwm_control:inst2|output_strobe~377 at LCCOMB_X17_Y9_N2
+H1L11 = !H1_pulse_counter[0] & !H1_pulse_counter[4] & !H1_pulse_counter[5] & H1_pulse_counter[6];
+
+
+--H1L12 is pwn_top:inst9|pwm_control:inst2|output_strobe~378 at LCCOMB_X17_Y9_N26
+H1L12 = !H1_pulse_counter[3] & H1L11 & !H1_pulse_counter[2] & H1_pulse_counter[1];
+
+
+--D1_sample_clk_enable is pwm_demod:inst11|sample_clk_enable at LCFF_X18_Y11_N29
+D1_sample_clk_enable = DFFEAS(D1L81, D1_sample_clk_edge, !A1L42,  ,  ,  ,  ,  ,  );
+
+
+--H1_sel_counter[0] is pwn_top:inst9|pwm_control:inst2|sel_counter[0] at LCFF_X17_Y9_N1
+H1_sel_counter[0] = DFFEAS(H1L41, GLOBAL(H1L38),  ,  ,  ,  ,  ,  ,  );
+
+
+--H1_sel_counter[1] is pwn_top:inst9|pwm_control:inst2|sel_counter[1] at LCFF_X18_Y9_N31
+H1_sel_counter[1] = DFFEAS(H1L43, GLOBAL(H1L38),  ,  ,  ,  ,  ,  ,  );
+
+
+--G1L589 is pwn_top:inst9|shift_in_out64:inst1|shift_out[63]~16839 at LCCOMB_X18_Y8_N24
+G1L589 = !H1_sel_counter[1] & H1L12 & (G1_data2[63] # !H1_sel_counter[0]);
+
+
+--G1L590Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[63]~16840 at LCFF_X19_Y9_N13
+G1L590Q = DFFEAS(G1L595, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L591 is pwn_top:inst9|shift_in_out64:inst1|shift_out[63]~16841 at LCCOMB_X19_Y9_N18
+G1L591 = !H1L12 & (G1L588 $ G1L590Q);
+
+
+--H1L14 is pwn_top:inst9|pwm_control:inst2|output_strobe~379 at LCCOMB_X17_Y9_N30
+H1L14 = !H1_pulse_counter[2] & !H1_pulse_counter[3];
+
+
+--G1L596 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16842 at LCCOMB_X17_Y9_N28
+G1L596 = H1_pulse_counter[1] & H1L14 & H1L11 & H1_sel_counter[0];
+
+
+--G1L592 is pwn_top:inst9|shift_in_out64:inst1|shift_out[63]~16843 at LCCOMB_X18_Y10_N18
+G1L592 = G1L596 & (G1_data4[63]) # !G1L596 & G1_data3[63];
+
+
+--G1L593 is pwn_top:inst9|shift_in_out64:inst1|shift_out[63]~16844 at LCCOMB_X18_Y8_N2
+G1L593 = H1_sel_counter[1] & H1L12;
+
+
+--G1L594 is pwn_top:inst9|shift_in_out64:inst1|shift_out[63]~16845 at LCCOMB_X19_Y9_N0
+G1L594 = G1L591 # G1L589 # G1L593 & G1L592;
+
+
+--E1L3 is blanking_pulse:inst12|counter[0]~132 at LCCOMB_X13_Y8_N2
+E1L3 = E1_counter[0] $ VCC;
+
+--E1L4 is blanking_pulse:inst12|counter[0]~133 at LCCOMB_X13_Y8_N2
+E1L4 = CARRY(E1_counter[0]);
+
+
+--E1L6 is blanking_pulse:inst12|counter[1]~134 at LCCOMB_X13_Y8_N4
+E1L6 = E1_counter[1] & E1L4 & VCC # !E1_counter[1] & !E1L4;
+
+--E1L7 is blanking_pulse:inst12|counter[1]~135 at LCCOMB_X13_Y8_N4
+E1L7 = CARRY(!E1_counter[1] & !E1L4);
+
+
+--E1L9 is blanking_pulse:inst12|counter[2]~136 at LCCOMB_X13_Y8_N6
+E1L9 = E1_counter[2] & (GND # !E1L7) # !E1_counter[2] & (E1L7 $ GND);
+
+--E1L10 is blanking_pulse:inst12|counter[2]~137 at LCCOMB_X13_Y8_N6
+E1L10 = CARRY(E1_counter[2] # !E1L7);
+
+
+--E1L12 is blanking_pulse:inst12|counter[3]~138 at LCCOMB_X13_Y8_N8
+E1L12 = E1_counter[3] & E1L10 & VCC # !E1_counter[3] & !E1L10;
+
+--E1L13 is blanking_pulse:inst12|counter[3]~139 at LCCOMB_X13_Y8_N8
+E1L13 = CARRY(!E1_counter[3] & !E1L10);
+
+
+--E1L15 is blanking_pulse:inst12|counter[4]~140 at LCCOMB_X13_Y8_N10
+E1L15 = E1_counter[4] & (GND # !E1L13) # !E1_counter[4] & (E1L13 $ GND);
+
+--E1L16 is blanking_pulse:inst12|counter[4]~141 at LCCOMB_X13_Y8_N10
+E1L16 = CARRY(E1_counter[4] # !E1L13);
+
+
+--E1L18 is blanking_pulse:inst12|counter[5]~142 at LCCOMB_X13_Y8_N12
+E1L18 = E1_counter[5] & E1L16 & VCC # !E1_counter[5] & !E1L16;
+
+--E1L19 is blanking_pulse:inst12|counter[5]~143 at LCCOMB_X13_Y8_N12
+E1L19 = CARRY(!E1_counter[5] & !E1L16);
+
+
+--E1L21 is blanking_pulse:inst12|counter[6]~144 at LCCOMB_X13_Y8_N14
+E1L21 = E1_counter[6] & (GND # !E1L19) # !E1_counter[6] & (E1L19 $ GND);
+
+--E1L22 is blanking_pulse:inst12|counter[6]~145 at LCCOMB_X13_Y8_N14
+E1L22 = CARRY(E1_counter[6] # !E1L19);
+
+
+--E1L24 is blanking_pulse:inst12|counter[7]~146 at LCCOMB_X13_Y8_N16
+E1L24 = E1_counter[7] & (E1L22 $ GND) # !E1_counter[7] & !E1L22 & VCC;
+
+--E1L25 is blanking_pulse:inst12|counter[7]~147 at LCCOMB_X13_Y8_N16
+E1L25 = CARRY(E1_counter[7] & !E1L22);
+
+
+--E1L27 is blanking_pulse:inst12|counter[8]~148 at LCCOMB_X13_Y8_N18
+E1L27 = E1_counter[8] & (GND # !E1L25) # !E1_counter[8] & (E1L25 $ GND);
+
+--E1L28 is blanking_pulse:inst12|counter[8]~149 at LCCOMB_X13_Y8_N18
+E1L28 = CARRY(E1_counter[8] # !E1L25);
+
+
+--E1L30 is blanking_pulse:inst12|counter[9]~150 at LCCOMB_X13_Y8_N20
+E1L30 = E1_counter[9] & E1L28 & VCC # !E1_counter[9] & !E1L28;
+
+--E1L31 is blanking_pulse:inst12|counter[9]~151 at LCCOMB_X13_Y8_N20
+E1L31 = CARRY(!E1_counter[9] & !E1L28);
+
+
+--E1L33 is blanking_pulse:inst12|counter[10]~152 at LCCOMB_X13_Y8_N22
+E1L33 = E1_counter[10] & (GND # !E1L31) # !E1_counter[10] & (E1L31 $ GND);
+
+--E1L34 is blanking_pulse:inst12|counter[10]~153 at LCCOMB_X13_Y8_N22
+E1L34 = CARRY(E1_counter[10] # !E1L31);
+
+
+--E1L36 is blanking_pulse:inst12|counter[11]~154 at LCCOMB_X13_Y8_N24
+E1L36 = E1_counter[11] $ !E1L34;
+
+
+--H1L9 is pwn_top:inst9|pwm_control:inst2|output_clock0~299 at LCCOMB_X15_Y11_N16
+H1L9 = !H1_counter[0] & !H1L8 & !H1_counter[1];
+
+
+--H1L5 is pwn_top:inst9|pwm_control:inst2|counter[1]~37 at LCCOMB_X15_Y11_N0
+H1L5 = H1_counter[1] $ H1_counter[0];
+
+
+--C1_counter[6] is mclk_divider:inst10|counter[6] at LCFF_X1_Y6_N31
+C1_counter[6] = DFFEAS(C1L21, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L37 is pwn_top:inst9|pwm_control:inst2|pwm_template1~11 at LCCOMB_X15_Y11_N6
+H1L37 = H1_counter[0] & H1_counter[1];
+
+
+--H1L17 is pwn_top:inst9|pwm_control:inst2|pulse_counter[0]~123 at LCCOMB_X17_Y9_N10
+H1L17 = H1_pulse_counter[0] $ VCC;
+
+--H1L18 is pwn_top:inst9|pwm_control:inst2|pulse_counter[0]~124 at LCCOMB_X17_Y9_N10
+H1L18 = CARRY(H1_pulse_counter[0]);
+
+
+--H1L20 is pwn_top:inst9|pwm_control:inst2|pulse_counter[1]~125 at LCCOMB_X17_Y9_N12
+H1L20 = H1_pulse_counter[1] & !H1L18 # !H1_pulse_counter[1] & (H1L18 # GND);
+
+--H1L21 is pwn_top:inst9|pwm_control:inst2|pulse_counter[1]~126 at LCCOMB_X17_Y9_N12
+H1L21 = CARRY(!H1L18 # !H1_pulse_counter[1]);
+
+
+--H1L23 is pwn_top:inst9|pwm_control:inst2|pulse_counter[2]~127 at LCCOMB_X17_Y9_N14
+H1L23 = H1_pulse_counter[2] & (H1L21 $ GND) # !H1_pulse_counter[2] & !H1L21 & VCC;
+
+--H1L24 is pwn_top:inst9|pwm_control:inst2|pulse_counter[2]~128 at LCCOMB_X17_Y9_N14
+H1L24 = CARRY(H1_pulse_counter[2] & !H1L21);
+
+
+--H1L26 is pwn_top:inst9|pwm_control:inst2|pulse_counter[3]~129 at LCCOMB_X17_Y9_N16
+H1L26 = H1_pulse_counter[3] & !H1L24 # !H1_pulse_counter[3] & (H1L24 # GND);
+
+--H1L27 is pwn_top:inst9|pwm_control:inst2|pulse_counter[3]~130 at LCCOMB_X17_Y9_N16
+H1L27 = CARRY(!H1L24 # !H1_pulse_counter[3]);
+
+
+--H1L29 is pwn_top:inst9|pwm_control:inst2|pulse_counter[4]~131 at LCCOMB_X17_Y9_N18
+H1L29 = H1_pulse_counter[4] & (H1L27 $ GND) # !H1_pulse_counter[4] & !H1L27 & VCC;
+
+--H1L30 is pwn_top:inst9|pwm_control:inst2|pulse_counter[4]~132 at LCCOMB_X17_Y9_N18
+H1L30 = CARRY(H1_pulse_counter[4] & !H1L27);
+
+
+--H1L32 is pwn_top:inst9|pwm_control:inst2|pulse_counter[5]~133 at LCCOMB_X17_Y9_N20
+H1L32 = H1_pulse_counter[5] & !H1L30 # !H1_pulse_counter[5] & (H1L30 # GND);
+
+--H1L33 is pwn_top:inst9|pwm_control:inst2|pulse_counter[5]~134 at LCCOMB_X17_Y9_N20
+H1L33 = CARRY(!H1L30 # !H1_pulse_counter[5]);
+
+
+--H1L35 is pwn_top:inst9|pwm_control:inst2|pulse_counter[6]~135 at LCCOMB_X17_Y9_N22
+H1L35 = H1_pulse_counter[6] $ !H1L33;
+
+
+--H1L6 is pwn_top:inst9|pwm_control:inst2|LessThan~62 at LCCOMB_X17_Y10_N16
+H1L6 = H1_pulse_counter[6] & (H1_pulse_counter[3] # H1_pulse_counter[5] # H1_pulse_counter[4]);
+
+
+--D1_latch_counter[8] is pwm_demod:inst11|latch_counter[8] at LCFF_X17_Y11_N23
+D1_latch_counter[8] = DFFEAS(D1L27, osc_in, !F1L1,  ,  ,  ,  ,  ,  );
+
+
+--D1_latch_counter[7] is pwm_demod:inst11|latch_counter[7] at LCFF_X17_Y11_N21
+D1_latch_counter[7] = DFFEAS(D1L24, osc_in, !F1L1,  ,  ,  ,  ,  ,  );
+
+
+--D1_latch_counter[6] is pwm_demod:inst11|latch_counter[6] at LCFF_X17_Y11_N19
+D1_latch_counter[6] = DFFEAS(D1L21, osc_in, !F1L1,  ,  ,  ,  ,  ,  );
+
+
+--D1_latch_counter[5] is pwm_demod:inst11|latch_counter[5] at LCFF_X17_Y11_N17
+D1_latch_counter[5] = DFFEAS(D1L18, osc_in, !F1L1,  ,  ,  ,  ,  ,  );
+
+
+--D1_latch_counter[4] is pwm_demod:inst11|latch_counter[4] at LCFF_X17_Y11_N15
+D1_latch_counter[4] = DFFEAS(D1L15, osc_in, !F1L1,  ,  ,  ,  ,  ,  );
+
+
+--D1_latch_counter[3] is pwm_demod:inst11|latch_counter[3] at LCFF_X17_Y11_N13
+D1_latch_counter[3] = DFFEAS(D1L12, osc_in, !F1L1,  ,  ,  ,  ,  ,  );
+
+
+--D1_latch_counter[2] is pwm_demod:inst11|latch_counter[2] at LCFF_X17_Y11_N11
+D1_latch_counter[2] = DFFEAS(D1L9, osc_in, !F1L1,  ,  ,  ,  ,  ,  );
+
+
+--D1_latch_counter[1] is pwm_demod:inst11|latch_counter[1] at LCFF_X17_Y11_N9
+D1_latch_counter[1] = DFFEAS(D1L6, osc_in, !F1L1,  ,  ,  ,  ,  ,  );
+
+
+--D1_latch_counter[0] is pwm_demod:inst11|latch_counter[0] at LCFF_X17_Y11_N7
+D1_latch_counter[0] = DFFEAS(D1L3, osc_in, !F1L1,  ,  ,  ,  ,  ,  );
+
+
+--D1L3 is pwm_demod:inst11|latch_counter[0]~132 at LCCOMB_X17_Y11_N6
+D1L3 = D1_latch_counter[0] $ VCC;
+
+--D1L4 is pwm_demod:inst11|latch_counter[0]~133 at LCCOMB_X17_Y11_N6
+D1L4 = CARRY(D1_latch_counter[0]);
+
+
+--D1L6 is pwm_demod:inst11|latch_counter[1]~134 at LCCOMB_X17_Y11_N8
+D1L6 = D1_latch_counter[1] & !D1L4 # !D1_latch_counter[1] & (D1L4 # GND);
+
+--D1L7 is pwm_demod:inst11|latch_counter[1]~135 at LCCOMB_X17_Y11_N8
+D1L7 = CARRY(!D1L4 # !D1_latch_counter[1]);
+
+
+--D1L9 is pwm_demod:inst11|latch_counter[2]~136 at LCCOMB_X17_Y11_N10
+D1L9 = D1_latch_counter[2] & (D1L7 $ GND) # !D1_latch_counter[2] & !D1L7 & VCC;
+
+--D1L10 is pwm_demod:inst11|latch_counter[2]~137 at LCCOMB_X17_Y11_N10
+D1L10 = CARRY(D1_latch_counter[2] & !D1L7);
+
+
+--D1L12 is pwm_demod:inst11|latch_counter[3]~138 at LCCOMB_X17_Y11_N12
+D1L12 = D1_latch_counter[3] & !D1L10 # !D1_latch_counter[3] & (D1L10 # GND);
+
+--D1L13 is pwm_demod:inst11|latch_counter[3]~139 at LCCOMB_X17_Y11_N12
+D1L13 = CARRY(!D1L10 # !D1_latch_counter[3]);
+
+
+--D1L15 is pwm_demod:inst11|latch_counter[4]~140 at LCCOMB_X17_Y11_N14
+D1L15 = D1_latch_counter[4] & (D1L13 $ GND) # !D1_latch_counter[4] & !D1L13 & VCC;
+
+--D1L16 is pwm_demod:inst11|latch_counter[4]~141 at LCCOMB_X17_Y11_N14
+D1L16 = CARRY(D1_latch_counter[4] & !D1L13);
+
+
+--D1L18 is pwm_demod:inst11|latch_counter[5]~142 at LCCOMB_X17_Y11_N16
+D1L18 = D1_latch_counter[5] & !D1L16 # !D1_latch_counter[5] & (D1L16 # GND);
+
+--D1L19 is pwm_demod:inst11|latch_counter[5]~143 at LCCOMB_X17_Y11_N16
+D1L19 = CARRY(!D1L16 # !D1_latch_counter[5]);
+
+
+--D1L21 is pwm_demod:inst11|latch_counter[6]~144 at LCCOMB_X17_Y11_N18
+D1L21 = D1_latch_counter[6] & (D1L19 $ GND) # !D1_latch_counter[6] & !D1L19 & VCC;
+
+--D1L22 is pwm_demod:inst11|latch_counter[6]~145 at LCCOMB_X17_Y11_N18
+D1L22 = CARRY(D1_latch_counter[6] & !D1L19);
+
+
+--D1L24 is pwm_demod:inst11|latch_counter[7]~146 at LCCOMB_X17_Y11_N20
+D1L24 = D1_latch_counter[7] & !D1L22 # !D1_latch_counter[7] & (D1L22 # GND);
+
+--D1L25 is pwm_demod:inst11|latch_counter[7]~147 at LCCOMB_X17_Y11_N20
+D1L25 = CARRY(!D1L22 # !D1_latch_counter[7]);
+
+
+--D1L27 is pwm_demod:inst11|latch_counter[8]~148 at LCCOMB_X17_Y11_N22
+D1L27 = D1_latch_counter[8] & (D1L25 $ GND) # !D1_latch_counter[8] & !D1L25 & VCC;
+
+--D1L28 is pwm_demod:inst11|latch_counter[8]~149 at LCCOMB_X17_Y11_N22
+D1L28 = CARRY(D1_latch_counter[8] & !D1L25);
+
+
+--D1L30 is pwm_demod:inst11|latch_counter[9]~150 at LCCOMB_X17_Y11_N24
+D1L30 = D1_latch_counter[9] & !D1L28 # !D1_latch_counter[9] & (D1L28 # GND);
+
+--D1L31 is pwm_demod:inst11|latch_counter[9]~151 at LCCOMB_X17_Y11_N24
+D1L31 = CARRY(!D1L28 # !D1_latch_counter[9]);
+
+
+--D1L33 is pwm_demod:inst11|latch_counter[10]~152 at LCCOMB_X17_Y11_N26
+D1L33 = D1_latch_counter[10] & (D1L31 $ GND) # !D1_latch_counter[10] & !D1L31 & VCC;
+
+--D1L34 is pwm_demod:inst11|latch_counter[10]~153 at LCCOMB_X17_Y11_N26
+D1L34 = CARRY(D1_latch_counter[10] & !D1L31);
+
+
+--D1L36 is pwm_demod:inst11|latch_counter[11]~154 at LCCOMB_X17_Y11_N28
+D1L36 = D1_latch_counter[11] & !D1L34 # !D1_latch_counter[11] & (D1L34 # GND);
+
+--D1L37 is pwm_demod:inst11|latch_counter[11]~155 at LCCOMB_X17_Y11_N28
+D1L37 = CARRY(!D1L34 # !D1_latch_counter[11]);
+
+
+--D1L39 is pwm_demod:inst11|latch_counter[12]~156 at LCCOMB_X17_Y11_N30
+D1L39 = D1L37 $ !D1_latch_counter[12];
+
+
+--D1_sample_clk_edge is pwm_demod:inst11|sample_clk_edge at LCFF_X17_Y11_N1
+D1_sample_clk_edge = DFFEAS(F1L1, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--D1_sample_clk_counter[0] is pwm_demod:inst11|sample_clk_counter[0] at LCFF_X18_Y11_N3
+D1_sample_clk_counter[0] = DFFEAS(D1L44, osc_in,  ,  ,  ,  ,  , !D1_sample_clk_enable,  );
+
+
+--D1_sample_clk_counter[1] is pwm_demod:inst11|sample_clk_counter[1] at LCFF_X18_Y11_N5
+D1_sample_clk_counter[1] = DFFEAS(D1L47, osc_in,  ,  ,  ,  ,  , !D1_sample_clk_enable,  );
+
+
+--D1_sample_clk_counter[2] is pwm_demod:inst11|sample_clk_counter[2] at LCFF_X18_Y11_N7
+D1_sample_clk_counter[2] = DFFEAS(D1L50, osc_in,  ,  ,  ,  ,  , !D1_sample_clk_enable,  );
+
+
+--D1_sample_clk_counter[3] is pwm_demod:inst11|sample_clk_counter[3] at LCFF_X18_Y11_N9
+D1_sample_clk_counter[3] = DFFEAS(D1L53, osc_in,  ,  ,  ,  ,  , !D1_sample_clk_enable,  );
+
+
+--A1L39 is rtl~166 at LCCOMB_X18_Y11_N0
+A1L39 = D1_sample_clk_counter[2] & !D1_sample_clk_counter[3] & D1_sample_clk_counter[1] & D1_sample_clk_counter[0];
+
+
+--D1_sample_clk_counter[4] is pwm_demod:inst11|sample_clk_counter[4] at LCFF_X18_Y11_N11
+D1_sample_clk_counter[4] = DFFEAS(D1L56, osc_in,  ,  ,  ,  ,  , !D1_sample_clk_enable,  );
+
+
+--D1_sample_clk_counter[5] is pwm_demod:inst11|sample_clk_counter[5] at LCFF_X18_Y11_N13
+D1_sample_clk_counter[5] = DFFEAS(D1L59, osc_in,  ,  ,  ,  ,  , !D1_sample_clk_enable,  );
+
+
+--D1_sample_clk_counter[6] is pwm_demod:inst11|sample_clk_counter[6] at LCFF_X18_Y11_N15
+D1_sample_clk_counter[6] = DFFEAS(D1L62, osc_in,  ,  ,  ,  ,  , !D1_sample_clk_enable,  );
+
+
+--D1_sample_clk_counter[7] is pwm_demod:inst11|sample_clk_counter[7] at LCFF_X18_Y11_N17
+D1_sample_clk_counter[7] = DFFEAS(D1L65, osc_in,  ,  ,  ,  ,  , !D1_sample_clk_enable,  );
+
+
+--A1L40 is rtl~167 at LCCOMB_X18_Y11_N30
+A1L40 = !D1_sample_clk_counter[5] & !D1_sample_clk_counter[6] & !D1_sample_clk_counter[7] & !D1_sample_clk_counter[4];
+
+
+--D1_sample_clk_counter[8] is pwm_demod:inst11|sample_clk_counter[8] at LCFF_X18_Y11_N19
+D1_sample_clk_counter[8] = DFFEAS(D1L68, osc_in,  ,  ,  ,  ,  , !D1_sample_clk_enable,  );
+
+
+--D1_sample_clk_counter[9] is pwm_demod:inst11|sample_clk_counter[9] at LCFF_X18_Y11_N21
+D1_sample_clk_counter[9] = DFFEAS(D1L71, osc_in,  ,  ,  ,  ,  , !D1_sample_clk_enable,  );
+
+
+--D1_sample_clk_counter[10] is pwm_demod:inst11|sample_clk_counter[10] at LCFF_X18_Y11_N23
+D1_sample_clk_counter[10] = DFFEAS(D1L74, osc_in,  ,  ,  ,  ,  , !D1_sample_clk_enable,  );
+
+
+--D1_sample_clk_counter[11] is pwm_demod:inst11|sample_clk_counter[11] at LCFF_X18_Y11_N25
+D1_sample_clk_counter[11] = DFFEAS(D1L77, osc_in,  ,  ,  ,  ,  , !D1_sample_clk_enable,  );
+
+
+--A1L41 is rtl~168 at LCCOMB_X18_Y11_N26
+A1L41 = !D1_sample_clk_counter[11] & !D1_sample_clk_counter[10] & !D1_sample_clk_counter[9] & D1_sample_clk_counter[8];
+
+
+--A1L42 is rtl~169 at LCCOMB_X19_Y11_N14
+A1L42 = A1L39 & A1L41 & A1L40;
+
+
+--G1_shift_in[63] is pwn_top:inst9|shift_in_out64:inst1|shift_in[63] at LCFF_X25_Y10_N17
+G1_shift_in[63] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[62],  ,  , VCC);
+
+
+--G1_shift_in[62] is pwn_top:inst9|shift_in_out64:inst1|shift_in[62] at LCFF_X25_Y10_N21
+G1_shift_in[62] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[61],  ,  , VCC);
+
+
+--G1L259 is pwn_top:inst9|shift_in_out64:inst1|process0~1 at LCCOMB_X25_Y10_N20
+G1L259 = G1_shift_in[62] & data_in5;
+
+
+--H1L41 is pwn_top:inst9|pwm_control:inst2|sel_counter[0]~191 at LCCOMB_X17_Y9_N0
+H1L41 = H1_sel_counter[0] $ H1L6;
+
+
+--H1L43 is pwn_top:inst9|pwm_control:inst2|sel_counter[1]~192 at LCCOMB_X18_Y9_N30
+H1L43 = H1_sel_counter[1] $ (H1_sel_counter[0] & H1L6);
+
+
+--G1L579 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16846 at LCCOMB_X18_Y8_N16
+G1L579 = G1L593 & (G1L596 & (G1_data4[62]) # !G1L596 & G1_data3[62]);
+
+
+--G1L580 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16847 at LCCOMB_X18_Y8_N0
+G1L580 = !H1_sel_counter[1] & G1L596;
+
+
+--G1L581 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16848 at LCCOMB_X18_Y8_N4
+G1L581 = !H1_sel_counter[1] & !H1_sel_counter[0] & H1L12 & G1_data1[62];
+
+
+--G1L582Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16849 at LCFF_X19_Y9_N29
+G1L582Q = DFFEAS(G1L587, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L583 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16850 at LCCOMB_X19_Y9_N26
+G1L583 = G1L581 # !H1L12 & (G1L578 $ G1L582Q);
+
+
+--G1L595 is pwn_top:inst9|shift_in_out64:inst1|shift_out[63]~16851 at LCCOMB_X19_Y9_N12
+G1L595 = G1L588 $ (G1L580 # G1L579 # G1L583);
+
+
+--G1L597 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16852 at LCCOMB_X18_Y9_N10
+G1L597 = H1_sel_counter[1] & (G1_data3[63] & !H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data2[63] # !H1_sel_counter[0]);
+
+
+--G1L598 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16853 at LCCOMB_X18_Y9_N24
+G1L598 = G1L597 # H1_sel_counter[1] & G1_data4[63] & H1_sel_counter[0];
+
+
+--G1_shift_in[60] is pwn_top:inst9|shift_in_out64:inst1|shift_in[60] at LCFF_X25_Y10_N11
+G1_shift_in[60] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[59],  ,  , VCC);
+
+
+--G1L263 is pwn_top:inst9|shift_in_out64:inst1|process0~3 at LCCOMB_X25_Y10_N10
+G1L263 = G1_shift_in[60] & data_in5;
+
+
+--G1_shift_in[61] is pwn_top:inst9|shift_in_out64:inst1|shift_in[61] at LCFF_X25_Y10_N15
+G1_shift_in[61] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[60],  ,  , VCC);
+
+
+--G1L261 is pwn_top:inst9|shift_in_out64:inst1|process0~2 at LCCOMB_X25_Y10_N14
+G1L261 = G1_shift_in[61] & data_in5;
+
+
+--C1_counter[5] is mclk_divider:inst10|counter[5] at LCFF_X1_Y6_N29
+C1_counter[5] = DFFEAS(C1L18, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_counter[4] is mclk_divider:inst10|counter[4] at LCFF_X1_Y6_N27
+C1_counter[4] = DFFEAS(C1L15, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_counter[3] is mclk_divider:inst10|counter[3] at LCFF_X1_Y6_N25
+C1_counter[3] = DFFEAS(C1L12, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_counter[2] is mclk_divider:inst10|counter[2] at LCFF_X1_Y6_N23
+C1_counter[2] = DFFEAS(C1L9, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_counter[1] is mclk_divider:inst10|counter[1] at LCFF_X1_Y6_N21
+C1_counter[1] = DFFEAS(C1L6, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_counter[0] is mclk_divider:inst10|counter[0] at LCFF_X1_Y6_N19
+C1_counter[0] = DFFEAS(C1L3, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L3 is mclk_divider:inst10|counter[0]~56 at LCCOMB_X1_Y6_N18
+C1L3 = C1_counter[0] $ VCC;
+
+--C1L4 is mclk_divider:inst10|counter[0]~57 at LCCOMB_X1_Y6_N18
+C1L4 = CARRY(C1_counter[0]);
+
+
+--C1L6 is mclk_divider:inst10|counter[1]~58 at LCCOMB_X1_Y6_N20
+C1L6 = C1_counter[1] & !C1L4 # !C1_counter[1] & (C1L4 # GND);
+
+--C1L7 is mclk_divider:inst10|counter[1]~59 at LCCOMB_X1_Y6_N20
+C1L7 = CARRY(!C1L4 # !C1_counter[1]);
+
+
+--C1L9 is mclk_divider:inst10|counter[2]~60 at LCCOMB_X1_Y6_N22
+C1L9 = C1_counter[2] & (C1L7 $ GND) # !C1_counter[2] & !C1L7 & VCC;
+
+--C1L10 is mclk_divider:inst10|counter[2]~61 at LCCOMB_X1_Y6_N22
+C1L10 = CARRY(C1_counter[2] & !C1L7);
+
+
+--C1L12 is mclk_divider:inst10|counter[3]~62 at LCCOMB_X1_Y6_N24
+C1L12 = C1_counter[3] & !C1L10 # !C1_counter[3] & (C1L10 # GND);
+
+--C1L13 is mclk_divider:inst10|counter[3]~63 at LCCOMB_X1_Y6_N24
+C1L13 = CARRY(!C1L10 # !C1_counter[3]);
+
+
+--C1L15 is mclk_divider:inst10|counter[4]~64 at LCCOMB_X1_Y6_N26
+C1L15 = C1_counter[4] & (C1L13 $ GND) # !C1_counter[4] & !C1L13 & VCC;
+
+--C1L16 is mclk_divider:inst10|counter[4]~65 at LCCOMB_X1_Y6_N26
+C1L16 = CARRY(C1_counter[4] & !C1L13);
+
+
+--C1L18 is mclk_divider:inst10|counter[5]~66 at LCCOMB_X1_Y6_N28
+C1L18 = C1_counter[5] & !C1L16 # !C1_counter[5] & (C1L16 # GND);
+
+--C1L19 is mclk_divider:inst10|counter[5]~67 at LCCOMB_X1_Y6_N28
+C1L19 = CARRY(!C1L16 # !C1_counter[5]);
+
+
+--C1L21 is mclk_divider:inst10|counter[6]~68 at LCCOMB_X1_Y6_N30
+C1L21 = C1L19 $ !C1_counter[6];
+
+
+--D1L44 is pwm_demod:inst11|sample_clk_counter[0]~146 at LCCOMB_X18_Y11_N2
+D1L44 = D1_sample_clk_counter[0] $ VCC;
+
+--D1L45 is pwm_demod:inst11|sample_clk_counter[0]~147 at LCCOMB_X18_Y11_N2
+D1L45 = CARRY(D1_sample_clk_counter[0]);
+
+
+--D1L47 is pwm_demod:inst11|sample_clk_counter[1]~148 at LCCOMB_X18_Y11_N4
+D1L47 = D1_sample_clk_counter[1] & !D1L45 # !D1_sample_clk_counter[1] & (D1L45 # GND);
+
+--D1L48 is pwm_demod:inst11|sample_clk_counter[1]~149 at LCCOMB_X18_Y11_N4
+D1L48 = CARRY(!D1L45 # !D1_sample_clk_counter[1]);
+
+
+--D1L50 is pwm_demod:inst11|sample_clk_counter[2]~150 at LCCOMB_X18_Y11_N6
+D1L50 = D1_sample_clk_counter[2] & (D1L48 $ GND) # !D1_sample_clk_counter[2] & !D1L48 & VCC;
+
+--D1L51 is pwm_demod:inst11|sample_clk_counter[2]~151 at LCCOMB_X18_Y11_N6
+D1L51 = CARRY(D1_sample_clk_counter[2] & !D1L48);
+
+
+--D1L53 is pwm_demod:inst11|sample_clk_counter[3]~152 at LCCOMB_X18_Y11_N8
+D1L53 = D1_sample_clk_counter[3] & !D1L51 # !D1_sample_clk_counter[3] & (D1L51 # GND);
+
+--D1L54 is pwm_demod:inst11|sample_clk_counter[3]~153 at LCCOMB_X18_Y11_N8
+D1L54 = CARRY(!D1L51 # !D1_sample_clk_counter[3]);
+
+
+--D1L56 is pwm_demod:inst11|sample_clk_counter[4]~154 at LCCOMB_X18_Y11_N10
+D1L56 = D1_sample_clk_counter[4] & (D1L54 $ GND) # !D1_sample_clk_counter[4] & !D1L54 & VCC;
+
+--D1L57 is pwm_demod:inst11|sample_clk_counter[4]~155 at LCCOMB_X18_Y11_N10
+D1L57 = CARRY(D1_sample_clk_counter[4] & !D1L54);
+
+
+--D1L59 is pwm_demod:inst11|sample_clk_counter[5]~156 at LCCOMB_X18_Y11_N12
+D1L59 = D1_sample_clk_counter[5] & !D1L57 # !D1_sample_clk_counter[5] & (D1L57 # GND);
+
+--D1L60 is pwm_demod:inst11|sample_clk_counter[5]~157 at LCCOMB_X18_Y11_N12
+D1L60 = CARRY(!D1L57 # !D1_sample_clk_counter[5]);
+
+
+--D1L62 is pwm_demod:inst11|sample_clk_counter[6]~158 at LCCOMB_X18_Y11_N14
+D1L62 = D1_sample_clk_counter[6] & (D1L60 $ GND) # !D1_sample_clk_counter[6] & !D1L60 & VCC;
+
+--D1L63 is pwm_demod:inst11|sample_clk_counter[6]~159 at LCCOMB_X18_Y11_N14
+D1L63 = CARRY(D1_sample_clk_counter[6] & !D1L60);
+
+
+--D1L65 is pwm_demod:inst11|sample_clk_counter[7]~160 at LCCOMB_X18_Y11_N16
+D1L65 = D1_sample_clk_counter[7] & !D1L63 # !D1_sample_clk_counter[7] & (D1L63 # GND);
+
+--D1L66 is pwm_demod:inst11|sample_clk_counter[7]~161 at LCCOMB_X18_Y11_N16
+D1L66 = CARRY(!D1L63 # !D1_sample_clk_counter[7]);
+
+
+--D1L68 is pwm_demod:inst11|sample_clk_counter[8]~162 at LCCOMB_X18_Y11_N18
+D1L68 = D1_sample_clk_counter[8] & (D1L66 $ GND) # !D1_sample_clk_counter[8] & !D1L66 & VCC;
+
+--D1L69 is pwm_demod:inst11|sample_clk_counter[8]~163 at LCCOMB_X18_Y11_N18
+D1L69 = CARRY(D1_sample_clk_counter[8] & !D1L66);
+
+
+--D1L71 is pwm_demod:inst11|sample_clk_counter[9]~164 at LCCOMB_X18_Y11_N20
+D1L71 = D1_sample_clk_counter[9] & !D1L69 # !D1_sample_clk_counter[9] & (D1L69 # GND);
+
+--D1L72 is pwm_demod:inst11|sample_clk_counter[9]~165 at LCCOMB_X18_Y11_N20
+D1L72 = CARRY(!D1L69 # !D1_sample_clk_counter[9]);
+
+
+--D1L74 is pwm_demod:inst11|sample_clk_counter[10]~166 at LCCOMB_X18_Y11_N22
+D1L74 = D1_sample_clk_counter[10] & (D1L72 $ GND) # !D1_sample_clk_counter[10] & !D1L72 & VCC;
+
+--D1L75 is pwm_demod:inst11|sample_clk_counter[10]~167 at LCCOMB_X18_Y11_N22
+D1L75 = CARRY(D1_sample_clk_counter[10] & !D1L72);
+
+
+--D1L77 is pwm_demod:inst11|sample_clk_counter[11]~168 at LCCOMB_X18_Y11_N24
+D1L77 = D1_sample_clk_counter[11] $ D1L75;
+
+
+--G1L257 is pwn_top:inst9|shift_in_out64:inst1|process0~0 at LCCOMB_X25_Y10_N16
+G1L257 = G1_shift_in[63] & data_in5;
+
+
+--G1L584 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16854 at LCCOMB_X18_Y8_N12
+G1L584 = H1_sel_counter[0] & G1_data2[61] # !H1_sel_counter[0] & (G1_data1[61]);
+
+
+--G1L585 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16855 at LCCOMB_X18_Y8_N8
+G1L585 = H1_sel_counter[1] & (G1_data4[61] # !H1_sel_counter[0]) # !H1_sel_counter[1] & (G1L584);
+
+
+--G1L573Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[61]~16856 at LCFF_X19_Y9_N3
+G1L573Q = DFFEAS(G1L577, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L586 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16857 at LCCOMB_X19_Y9_N16
+G1L586 = G1L572 $ G1L573Q;
+
+
+--G1L587 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16858 at LCCOMB_X19_Y9_N28
+G1L587 = G1L578 $ (H1L12 & G1L585 # !H1L12 & (G1L586));
+
+
+--G1L599 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16859 at LCCOMB_X18_Y9_N16
+G1L599 = H1_sel_counter[1] & (G1_data4[62] & H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[62] # H1_sel_counter[0]);
+
+
+--G1L600 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16860 at LCCOMB_X18_Y9_N18
+G1L600 = G1L599 # G1_data3[62] & H1_sel_counter[1] & !H1_sel_counter[0];
+
+
+--G1_shift_in[59] is pwn_top:inst9|shift_in_out64:inst1|shift_in[59] at LCFF_X25_Y10_N31
+G1_shift_in[59] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[58],  ,  , VCC);
+
+
+--G1L570Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[60]~16861 at LCFF_X19_Y9_N11
+G1L570Q = DFFEAS(G1L571, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L574 is pwn_top:inst9|shift_in_out64:inst1|shift_out[61]~16862 at LCCOMB_X19_Y9_N6
+G1L574 = G1L569 $ G1L570Q;
+
+
+--G1L575 is pwn_top:inst9|shift_in_out64:inst1|shift_out[61]~16863 at LCCOMB_X18_Y8_N10
+G1L575 = H1_sel_counter[1] & (G1_data3[60]) # !H1_sel_counter[1] & G1_data2[60];
+
+
+--G1L576 is pwn_top:inst9|shift_in_out64:inst1|shift_out[61]~16864 at LCCOMB_X18_Y8_N28
+G1L576 = H1_sel_counter[0] & (G1L575 # H1_sel_counter[1]) # !H1_sel_counter[0] & (H1_sel_counter[1] & G1L575 # !H1_sel_counter[1] & (G1_data1[60]));
+
+
+--G1L577 is pwn_top:inst9|shift_in_out64:inst1|shift_out[61]~16865 at LCCOMB_X19_Y9_N2
+G1L577 = G1L572 $ (H1L12 & (G1L576) # !H1L12 & G1L574);
+
+
+--G1L601 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16866 at LCCOMB_X18_Y9_N8
+G1L601 = H1_sel_counter[0] & (G1_data4[61] & H1_sel_counter[1]) # !H1_sel_counter[0] & (G1_data1[61] # H1_sel_counter[1]);
+
+
+--G1L602 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16867 at LCCOMB_X18_Y9_N14
+G1L602 = G1L601 # G1_data2[61] & !H1_sel_counter[1] & H1_sel_counter[0];
+
+
+--G1_shift_in[58] is pwn_top:inst9|shift_in_out64:inst1|shift_in[58] at LCFF_X25_Y10_N9
+G1_shift_in[58] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[57],  ,  , VCC);
+
+
+--G1L566Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[59]~16868 at LCFF_X19_Y9_N31
+G1L566Q = DFFEAS(G1L568, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L567 is pwn_top:inst9|shift_in_out64:inst1|shift_out[59]~16869 at LCCOMB_X19_Y9_N22
+G1L567 = G1L565 $ G1L566Q;
+
+
+--G1L603 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16870 at LCCOMB_X18_Y9_N0
+G1L603 = !H1_sel_counter[1] # !H1_pulse_counter[1] # !H1L11 # !H1L14;
+
+
+--G1L604 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16871 at LCCOMB_X24_Y10_N18
+G1L604 = G1L596 & (G1_data4[59] # G1L603) # !G1L596 & G1_data3[59] & (!G1L603);
+
+
+--G1L605 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16872 at LCCOMB_X24_Y10_N28
+G1L605 = G1L604 & (G1_data2[59] # !G1L603) # !G1L604 & (G1_data1[59] & G1L603);
+
+
+--G1L571 is pwn_top:inst9|shift_in_out64:inst1|shift_out[60]~16873 at LCCOMB_X19_Y9_N10
+G1L571 = G1L569 $ (H1L12 & (G1L605) # !H1L12 & G1L567);
+
+
+--G1L606 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16874 at LCCOMB_X18_Y9_N6
+G1L606 = H1_sel_counter[1] & (H1_sel_counter[0]) # !H1_sel_counter[1] & (H1_sel_counter[0] & G1_data2[60] # !H1_sel_counter[0] & (G1_data1[60]));
+
+
+--G1L607 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16875 at LCCOMB_X18_Y9_N28
+G1L607 = G1L606 # G1_data3[60] & H1_sel_counter[1];
+
+
+--G1_shift_in[57] is pwn_top:inst9|shift_in_out64:inst1|shift_in[57] at LCFF_X25_Y10_N25
+G1_shift_in[57] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[56],  ,  , VCC);
+
+
+--G1L562Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[58]~16876 at LCFF_X20_Y10_N3
+G1L562Q = DFFEAS(G1L564, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L563 is pwn_top:inst9|shift_in_out64:inst1|shift_out[58]~16877 at LCCOMB_X20_Y10_N16
+G1L563 = G1L561 $ G1L562Q;
+
+
+--G1L608 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16878 at LCCOMB_X24_Y10_N30
+G1L608 = G1L596 & (G1L603) # !G1L596 & (G1L603 & (G1_data1[58]) # !G1L603 & G1_data3[58]);
+
+
+--G1L609 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16879 at LCCOMB_X24_Y10_N2
+G1L609 = G1L608 & (G1_data2[58] # !G1L596) # !G1L608 & (G1L596 & G1_data4[58]);
+
+
+--G1L568 is pwn_top:inst9|shift_in_out64:inst1|shift_out[59]~16880 at LCCOMB_X19_Y9_N30
+G1L568 = G1L565 $ (H1L12 & (G1L609) # !H1L12 & G1L563);
+
+
+--G1L610 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16881 at LCCOMB_X24_Y10_N10
+G1L610 = H1_sel_counter[1] & (H1_sel_counter[0] & G1_data4[59] # !H1_sel_counter[0] & (G1_data3[59])) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L611 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16882 at LCCOMB_X24_Y10_N16
+G1L611 = G1L610 & (G1_data2[59] # H1_sel_counter[1]) # !G1L610 & G1_data1[59] & (!H1_sel_counter[1]);
+
+
+--G1_shift_in[56] is pwn_top:inst9|shift_in_out64:inst1|shift_in[56] at LCFF_X25_Y10_N7
+G1_shift_in[56] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[55],  ,  , VCC);
+
+
+--G1L558Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[57]~16883 at LCFF_X20_Y10_N11
+G1L558Q = DFFEAS(G1L560, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L559 is pwn_top:inst9|shift_in_out64:inst1|shift_out[57]~16884 at LCCOMB_X20_Y10_N22
+G1L559 = G1L557 $ G1L558Q;
+
+
+--G1L612 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16885 at LCCOMB_X19_Y10_N24
+G1L612 = G1L596 & (G1_data4[57] # G1L603) # !G1L596 & G1_data3[57] & (!G1L603);
+
+
+--G1L613 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16886 at LCCOMB_X19_Y10_N30
+G1L613 = G1L612 & (G1_data2[57] # !G1L603) # !G1L612 & G1_data1[57] & (G1L603);
+
+
+--G1L564 is pwn_top:inst9|shift_in_out64:inst1|shift_out[58]~16887 at LCCOMB_X20_Y10_N2
+G1L564 = G1L561 $ (H1L12 & G1L613 # !H1L12 & (G1L559));
+
+
+--G1L614 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16888 at LCCOMB_X18_Y9_N4
+G1L614 = H1_sel_counter[1] & G1_data3[58] & (!H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[58] # H1_sel_counter[0]);
+
+
+--G1L615 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16889 at LCCOMB_X18_Y9_N2
+G1L615 = G1L614 & (G1_data2[58] # !H1_sel_counter[0]) # !G1L614 & (G1_data4[58] & H1_sel_counter[0]);
+
+
+--G1_shift_in[55] is pwn_top:inst9|shift_in_out64:inst1|shift_in[55] at LCFF_X25_Y10_N5
+G1_shift_in[55] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[54],  ,  , VCC);
+
+
+--G1L554Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[56]~16890 at LCFF_X20_Y10_N13
+G1L554Q = DFFEAS(G1L556, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L555 is pwn_top:inst9|shift_in_out64:inst1|shift_out[56]~16891 at LCCOMB_X20_Y10_N6
+G1L555 = G1L553 $ G1L554Q;
+
+
+--G1L616 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16892 at LCCOMB_X19_Y10_N10
+G1L616 = G1L596 & (G1L603) # !G1L596 & (G1L603 & G1_data1[56] # !G1L603 & (G1_data3[56]));
+
+
+--G1L617 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16893 at LCCOMB_X19_Y10_N12
+G1L617 = G1L616 & (G1_data2[56] # !G1L596) # !G1L616 & (G1L596 & G1_data4[56]);
+
+
+--G1L560 is pwn_top:inst9|shift_in_out64:inst1|shift_out[57]~16894 at LCCOMB_X20_Y10_N10
+G1L560 = G1L557 $ (H1L12 & G1L617 # !H1L12 & (G1L555));
+
+
+--G1L618 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16895 at LCCOMB_X19_Y10_N18
+G1L618 = H1_sel_counter[1] & (H1_sel_counter[0] & (G1_data4[57]) # !H1_sel_counter[0] & G1_data3[57]) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L619 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16896 at LCCOMB_X20_Y10_N18
+G1L619 = G1L618 & (G1_data2[57] # H1_sel_counter[1]) # !G1L618 & (G1_data1[57] & !H1_sel_counter[1]);
+
+
+--G1_shift_in[54] is pwn_top:inst9|shift_in_out64:inst1|shift_in[54] at LCFF_X25_Y10_N1
+G1_shift_in[54] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[53],  ,  , VCC);
+
+
+--G1L550Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[55]~16897 at LCFF_X20_Y10_N27
+G1L550Q = DFFEAS(G1L552, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L551 is pwn_top:inst9|shift_in_out64:inst1|shift_out[55]~16898 at LCCOMB_X20_Y10_N0
+G1L551 = G1L549 $ G1L550Q;
+
+
+--G1L620 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16899 at LCCOMB_X21_Y10_N26
+G1L620 = G1L596 & (G1_data4[55] # G1L603) # !G1L596 & G1_data3[55] & (!G1L603);
+
+
+--G1L621 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16900 at LCCOMB_X21_Y10_N12
+G1L621 = G1L620 & (G1_data2[55] # !G1L603) # !G1L620 & (G1_data1[55] & G1L603);
+
+
+--G1L556 is pwn_top:inst9|shift_in_out64:inst1|shift_out[56]~16901 at LCCOMB_X20_Y10_N12
+G1L556 = G1L553 $ (H1L12 & G1L621 # !H1L12 & (G1L551));
+
+
+--G1L622 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16902 at LCCOMB_X18_Y9_N20
+G1L622 = H1_sel_counter[1] & G1_data3[56] & (!H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[56] # H1_sel_counter[0]);
+
+
+--G1L623 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16903 at LCCOMB_X18_Y9_N12
+G1L623 = G1L622 & (G1_data2[56] # !H1_sel_counter[0]) # !G1L622 & (G1_data4[56] & H1_sel_counter[0]);
+
+
+--G1_shift_in[53] is pwn_top:inst9|shift_in_out64:inst1|shift_in[53] at LCFF_X25_Y10_N29
+G1_shift_in[53] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[52],  ,  , VCC);
+
+
+--G1L546Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[54]~16904 at LCFF_X21_Y11_N17
+G1L546Q = DFFEAS(G1L548, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L547 is pwn_top:inst9|shift_in_out64:inst1|shift_out[54]~16905 at LCCOMB_X20_Y10_N30
+G1L547 = G1L545 $ G1L546Q;
+
+
+--G1L624 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16906 at LCCOMB_X24_Y10_N26
+G1L624 = G1L596 & (G1L603) # !G1L596 & (G1L603 & G1_data1[54] # !G1L603 & (G1_data3[54]));
+
+
+--G1L625 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16907 at LCCOMB_X24_Y10_N6
+G1L625 = G1L596 & (G1L624 & G1_data2[54] # !G1L624 & (G1_data4[54])) # !G1L596 & (G1L624);
+
+
+--G1L552 is pwn_top:inst9|shift_in_out64:inst1|shift_out[55]~16908 at LCCOMB_X20_Y10_N26
+G1L552 = G1L549 $ (H1L12 & G1L625 # !H1L12 & (G1L547));
+
+
+--G1L626 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16909 at LCCOMB_X21_Y10_N28
+G1L626 = H1_sel_counter[1] & (H1_sel_counter[0] & (G1_data4[55]) # !H1_sel_counter[0] & G1_data3[55]) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L627 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16910 at LCCOMB_X20_Y10_N28
+G1L627 = H1_sel_counter[1] & (G1L626) # !H1_sel_counter[1] & (G1L626 & (G1_data2[55]) # !G1L626 & G1_data1[55]);
+
+
+--G1_shift_in[52] is pwn_top:inst9|shift_in_out64:inst1|shift_in[52] at LCFF_X25_Y10_N23
+G1_shift_in[52] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[51],  ,  , VCC);
+
+
+--G1L542Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[53]~16911 at LCFF_X21_Y11_N7
+G1L542Q = DFFEAS(G1L544, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L543 is pwn_top:inst9|shift_in_out64:inst1|shift_out[53]~16912 at LCCOMB_X21_Y11_N10
+G1L543 = G1L541 $ G1L542Q;
+
+
+--G1L628 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16913 at LCCOMB_X21_Y10_N10
+G1L628 = G1L596 & (G1_data4[53] # G1L603) # !G1L596 & (G1_data3[53] & !G1L603);
+
+
+--G1L629 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16914 at LCCOMB_X21_Y10_N24
+G1L629 = G1L628 & (G1_data2[53] # !G1L603) # !G1L628 & G1_data1[53] & (G1L603);
+
+
+--G1L548 is pwn_top:inst9|shift_in_out64:inst1|shift_out[54]~16915 at LCCOMB_X21_Y11_N16
+G1L548 = G1L545 $ (H1L12 & (G1L629) # !H1L12 & G1L543);
+
+
+--G1L630 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16916 at LCCOMB_X18_Y9_N22
+G1L630 = H1_sel_counter[1] & (G1_data3[54] & !H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[54] # H1_sel_counter[0]);
+
+
+--G1L631 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16917 at LCCOMB_X24_Y10_N12
+G1L631 = H1_sel_counter[0] & (G1L630 & (G1_data2[54]) # !G1L630 & G1_data4[54]) # !H1_sel_counter[0] & (G1L630);
+
+
+--G1_shift_in[51] is pwn_top:inst9|shift_in_out64:inst1|shift_in[51] at LCFF_X25_Y10_N19
+G1_shift_in[51] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[50],  ,  , VCC);
+
+
+--G1L538Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[52]~16918 at LCFF_X21_Y11_N1
+G1L538Q = DFFEAS(G1L540, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L539 is pwn_top:inst9|shift_in_out64:inst1|shift_out[52]~16919 at LCCOMB_X21_Y11_N22
+G1L539 = G1L537 $ G1L538Q;
+
+
+--G1L632 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16920 at LCCOMB_X22_Y11_N2
+G1L632 = G1L596 & (G1L603) # !G1L596 & (G1L603 & (G1_data1[52]) # !G1L603 & G1_data3[52]);
+
+
+--G1L633 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16921 at LCCOMB_X22_Y11_N26
+G1L633 = G1L596 & (G1L632 & G1_data2[52] # !G1L632 & (G1_data4[52])) # !G1L596 & (G1L632);
+
+
+--G1L544 is pwn_top:inst9|shift_in_out64:inst1|shift_out[53]~16922 at LCCOMB_X21_Y11_N6
+G1L544 = G1L541 $ (H1L12 & G1L633 # !H1L12 & (G1L539));
+
+
+--G1L634 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16923 at LCCOMB_X21_Y10_N2
+G1L634 = H1_sel_counter[1] & (H1_sel_counter[0] & G1_data4[53] # !H1_sel_counter[0] & (G1_data3[53])) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L635 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16924 at LCCOMB_X22_Y10_N22
+G1L635 = H1_sel_counter[1] & (G1L634) # !H1_sel_counter[1] & (G1L634 & G1_data2[53] # !G1L634 & (G1_data1[53]));
+
+
+--G1_shift_in[50] is pwn_top:inst9|shift_in_out64:inst1|shift_in[50] at LCFF_X25_Y10_N27
+G1_shift_in[50] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[49],  ,  , VCC);
+
+
+--G1L534Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[51]~16925 at LCFF_X21_Y11_N13
+G1L534Q = DFFEAS(G1L536, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L535 is pwn_top:inst9|shift_in_out64:inst1|shift_out[51]~16926 at LCCOMB_X21_Y11_N30
+G1L535 = G1L533 $ G1L534Q;
+
+
+--G1L636 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16927 at LCCOMB_X22_Y11_N18
+G1L636 = G1L603 & (G1L596) # !G1L603 & (G1L596 & G1_data4[51] # !G1L596 & (G1_data3[51]));
+
+
+--G1L637 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16928 at LCCOMB_X22_Y11_N8
+G1L637 = G1L603 & (G1L636 & G1_data2[51] # !G1L636 & (G1_data1[51])) # !G1L603 & (G1L636);
+
+
+--G1L540 is pwn_top:inst9|shift_in_out64:inst1|shift_out[52]~16929 at LCCOMB_X21_Y11_N0
+G1L540 = G1L537 $ (H1L12 & G1L637 # !H1L12 & (G1L535));
+
+
+--G1L638 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16930 at LCCOMB_X22_Y11_N14
+G1L638 = H1_sel_counter[1] & G1_data3[52] & (!H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[52] # H1_sel_counter[0]);
+
+
+--G1L639 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16931 at LCCOMB_X22_Y11_N30
+G1L639 = G1L638 & (G1_data2[52] # !H1_sel_counter[0]) # !G1L638 & (G1_data4[52] & H1_sel_counter[0]);
+
+
+--G1_shift_in[49] is pwn_top:inst9|shift_in_out64:inst1|shift_in[49] at LCFF_X25_Y10_N3
+G1_shift_in[49] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[48],  ,  , VCC);
+
+
+--G1L530Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[50]~16932 at LCFF_X21_Y11_N29
+G1L530Q = DFFEAS(G1L532, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L531 is pwn_top:inst9|shift_in_out64:inst1|shift_out[50]~16933 at LCCOMB_X21_Y11_N2
+G1L531 = G1L529 $ G1L530Q;
+
+
+--G1L640 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16934 at LCCOMB_X21_Y9_N22
+G1L640 = G1L603 & (G1_data1[50] # G1L596) # !G1L603 & (!G1L596 & G1_data3[50]);
+
+
+--G1L641 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16935 at LCCOMB_X21_Y9_N18
+G1L641 = G1L596 & (G1L640 & G1_data2[50] # !G1L640 & (G1_data4[50])) # !G1L596 & (G1L640);
+
+
+--G1L536 is pwn_top:inst9|shift_in_out64:inst1|shift_out[51]~16936 at LCCOMB_X21_Y11_N12
+G1L536 = G1L533 $ (H1L12 & G1L641 # !H1L12 & (G1L531));
+
+
+--G1L642 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16937 at LCCOMB_X22_Y10_N10
+G1L642 = H1_sel_counter[1] & (H1_sel_counter[0] & G1_data4[51] # !H1_sel_counter[0] & (G1_data3[51])) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L643 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16938 at LCCOMB_X22_Y10_N2
+G1L643 = H1_sel_counter[1] & (G1L642) # !H1_sel_counter[1] & (G1L642 & (G1_data2[51]) # !G1L642 & G1_data1[51]);
+
+
+--G1_shift_in[48] is pwn_top:inst9|shift_in_out64:inst1|shift_in[48] at LCFF_X25_Y10_N13
+G1_shift_in[48] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[47],  ,  , VCC);
+
+
+--G1L526Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[49]~16939 at LCFF_X21_Y11_N27
+G1L526Q = DFFEAS(G1L528, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L527 is pwn_top:inst9|shift_in_out64:inst1|shift_out[49]~16940 at LCCOMB_X21_Y11_N18
+G1L527 = G1L525 $ G1L526Q;
+
+
+--G1L644 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16941 at LCCOMB_X21_Y9_N6
+G1L644 = G1L596 & (G1_data4[49] # G1L603) # !G1L596 & (G1_data3[49] & !G1L603);
+
+
+--G1L645 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16942 at LCCOMB_X21_Y9_N30
+G1L645 = G1L644 & (G1_data2[49] # !G1L603) # !G1L644 & (G1_data1[49] & G1L603);
+
+
+--G1L532 is pwn_top:inst9|shift_in_out64:inst1|shift_out[50]~16943 at LCCOMB_X21_Y11_N28
+G1L532 = G1L529 $ (H1L12 & (G1L645) # !H1L12 & G1L527);
+
+
+--G1L646 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16944 at LCCOMB_X21_Y9_N28
+G1L646 = H1_sel_counter[1] & (G1_data3[50] & !H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[50] # H1_sel_counter[0]);
+
+
+--G1L647 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16945 at LCCOMB_X21_Y9_N0
+G1L647 = H1_sel_counter[0] & (G1L646 & (G1_data2[50]) # !G1L646 & G1_data4[50]) # !H1_sel_counter[0] & (G1L646);
+
+
+--G1_shift_in[47] is pwn_top:inst9|shift_in_out64:inst1|shift_in[47] at LCFF_X21_Y7_N7
+G1_shift_in[47] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[46],  ,  , VCC);
+
+
+--G1L522Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[48]~16946 at LCFF_X24_Y8_N29
+G1L522Q = DFFEAS(G1L524, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L523 is pwn_top:inst9|shift_in_out64:inst1|shift_out[48]~16947 at LCCOMB_X24_Y8_N8
+G1L523 = G1L521 $ G1L522Q;
+
+
+--G1L648 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16948 at LCCOMB_X24_Y11_N30
+G1L648 = G1L596 & (G1L603) # !G1L596 & (G1L603 & (G1_data1[48]) # !G1L603 & G1_data3[48]);
+
+
+--G1L649 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16949 at LCCOMB_X24_Y11_N8
+G1L649 = G1L596 & (G1L648 & G1_data2[48] # !G1L648 & (G1_data4[48])) # !G1L596 & (G1L648);
+
+
+--G1L528 is pwn_top:inst9|shift_in_out64:inst1|shift_out[49]~16950 at LCCOMB_X21_Y11_N26
+G1L528 = G1L525 $ (H1L12 & G1L649 # !H1L12 & (G1L523));
+
+
+--G1L650 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16951 at LCCOMB_X21_Y9_N16
+G1L650 = H1_sel_counter[0] & (G1_data4[49] # !H1_sel_counter[1]) # !H1_sel_counter[0] & G1_data3[49] & H1_sel_counter[1];
+
+
+--G1L651 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16952 at LCCOMB_X21_Y8_N0
+G1L651 = G1L650 & (G1_data2[49] # H1_sel_counter[1]) # !G1L650 & G1_data1[49] & (!H1_sel_counter[1]);
+
+
+--G1_shift_in[46] is pwn_top:inst9|shift_in_out64:inst1|shift_in[46] at LCFF_X21_Y7_N27
+G1_shift_in[46] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[45],  ,  , VCC);
+
+
+--G1L518Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[47]~16953 at LCFF_X24_Y8_N7
+G1L518Q = DFFEAS(G1L520, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L519 is pwn_top:inst9|shift_in_out64:inst1|shift_out[47]~16954 at LCCOMB_X24_Y8_N10
+G1L519 = G1L517 $ G1L518Q;
+
+
+--G1L652 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16955 at LCCOMB_X24_Y11_N6
+G1L652 = G1L603 & (G1L596) # !G1L603 & (G1L596 & G1_data4[47] # !G1L596 & (G1_data3[47]));
+
+
+--G1L653 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16956 at LCCOMB_X24_Y11_N28
+G1L653 = G1L603 & (G1L652 & G1_data2[47] # !G1L652 & (G1_data1[47])) # !G1L603 & (G1L652);
+
+
+--G1L524 is pwn_top:inst9|shift_in_out64:inst1|shift_out[48]~16957 at LCCOMB_X24_Y8_N28
+G1L524 = G1L521 $ (H1L12 & G1L653 # !H1L12 & (G1L519));
+
+
+--G1L654 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16958 at LCCOMB_X24_Y11_N26
+G1L654 = H1_sel_counter[1] & G1_data3[48] & (!H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[48] # H1_sel_counter[0]);
+
+
+--G1L655 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16959 at LCCOMB_X24_Y11_N16
+G1L655 = G1L654 & (G1_data2[48] # !H1_sel_counter[0]) # !G1L654 & (G1_data4[48] & H1_sel_counter[0]);
+
+
+--G1_shift_in[45] is pwn_top:inst9|shift_in_out64:inst1|shift_in[45] at LCFF_X21_Y7_N23
+G1_shift_in[45] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[44],  ,  , VCC);
+
+
+--G1L514Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[46]~16960 at LCFF_X24_Y8_N27
+G1L514Q = DFFEAS(G1L516, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L515 is pwn_top:inst9|shift_in_out64:inst1|shift_out[46]~16961 at LCCOMB_X24_Y8_N0
+G1L515 = G1L513 $ G1L514Q;
+
+
+--G1L656 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16962 at LCCOMB_X22_Y7_N12
+G1L656 = G1L596 & (G1L603) # !G1L596 & (G1L603 & (G1_data1[46]) # !G1L603 & G1_data3[46]);
+
+
+--G1L657 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16963 at LCCOMB_X22_Y7_N18
+G1L657 = G1L656 & (G1_data2[46] # !G1L596) # !G1L656 & (G1L596 & G1_data4[46]);
+
+
+--G1L520 is pwn_top:inst9|shift_in_out64:inst1|shift_out[47]~16964 at LCCOMB_X24_Y8_N6
+G1L520 = G1L517 $ (H1L12 & G1L657 # !H1L12 & (G1L515));
+
+
+--G1L658 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16965 at LCCOMB_X22_Y10_N26
+G1L658 = H1_sel_counter[1] & (H1_sel_counter[0] & (G1_data4[47]) # !H1_sel_counter[0] & G1_data3[47]) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L659 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16966 at LCCOMB_X22_Y10_N30
+G1L659 = G1L658 & (G1_data2[47] # H1_sel_counter[1]) # !G1L658 & (G1_data1[47] & !H1_sel_counter[1]);
+
+
+--G1_shift_in[44] is pwn_top:inst9|shift_in_out64:inst1|shift_in[44] at LCFF_X21_Y7_N1
+G1_shift_in[44] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[43],  ,  , VCC);
+
+
+--G1L510Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[45]~16967 at LCFF_X24_Y8_N23
+G1L510Q = DFFEAS(G1L512, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L511 is pwn_top:inst9|shift_in_out64:inst1|shift_out[45]~16968 at LCCOMB_X24_Y8_N2
+G1L511 = G1L509 $ G1L510Q;
+
+
+--G1L660 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16969 at LCCOMB_X22_Y7_N26
+G1L660 = G1L603 & (G1L596) # !G1L603 & (G1L596 & G1_data4[45] # !G1L596 & (G1_data3[45]));
+
+
+--G1L661 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16970 at LCCOMB_X22_Y7_N4
+G1L661 = G1L660 & (G1_data2[45] # !G1L603) # !G1L660 & (G1_data1[45] & G1L603);
+
+
+--G1L516 is pwn_top:inst9|shift_in_out64:inst1|shift_out[46]~16971 at LCCOMB_X24_Y8_N26
+G1L516 = G1L513 $ (H1L12 & G1L661 # !H1L12 & (G1L511));
+
+
+--G1L662 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16972 at LCCOMB_X22_Y7_N10
+G1L662 = H1_sel_counter[1] & (G1_data3[46] & !H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[46] # H1_sel_counter[0]);
+
+
+--G1L663 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16973 at LCCOMB_X22_Y7_N0
+G1L663 = G1L662 & (G1_data2[46] # !H1_sel_counter[0]) # !G1L662 & G1_data4[46] & (H1_sel_counter[0]);
+
+
+--G1_shift_in[43] is pwn_top:inst9|shift_in_out64:inst1|shift_in[43] at LCFF_X21_Y7_N9
+G1_shift_in[43] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[42],  ,  , VCC);
+
+
+--G1L506Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[44]~16974 at LCFF_X24_Y8_N13
+G1L506Q = DFFEAS(G1L508, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L507 is pwn_top:inst9|shift_in_out64:inst1|shift_out[44]~16975 at LCCOMB_X24_Y8_N18
+G1L507 = G1L505 $ G1L506Q;
+
+
+--G1L664 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16976 at LCCOMB_X21_Y6_N26
+G1L664 = G1L596 & (G1L603) # !G1L596 & (G1L603 & (G1_data1[44]) # !G1L603 & G1_data3[44]);
+
+
+--G1L665 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16977 at LCCOMB_X21_Y6_N10
+G1L665 = G1L664 & (G1_data2[44] # !G1L596) # !G1L664 & (G1_data4[44] & G1L596);
+
+
+--G1L512 is pwn_top:inst9|shift_in_out64:inst1|shift_out[45]~16978 at LCCOMB_X24_Y8_N22
+G1L512 = G1L509 $ (H1L12 & G1L665 # !H1L12 & (G1L507));
+
+
+--G1L666 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16979 at LCCOMB_X22_Y7_N30
+G1L666 = H1_sel_counter[1] & (H1_sel_counter[0] & (G1_data4[45]) # !H1_sel_counter[0] & G1_data3[45]) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L667 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16980 at LCCOMB_X21_Y8_N18
+G1L667 = G1L666 & (G1_data2[45] # H1_sel_counter[1]) # !G1L666 & G1_data1[45] & (!H1_sel_counter[1]);
+
+
+--G1_shift_in[42] is pwn_top:inst9|shift_in_out64:inst1|shift_in[42] at LCFF_X21_Y7_N3
+G1_shift_in[42] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[41],  ,  , VCC);
+
+
+--G1L502Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[43]~16981 at LCFF_X20_Y8_N19
+G1L502Q = DFFEAS(G1L504, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L503 is pwn_top:inst9|shift_in_out64:inst1|shift_out[43]~16982 at LCCOMB_X24_Y8_N30
+G1L503 = G1L501 $ G1L502Q;
+
+
+--G1L668 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16983 at LCCOMB_X21_Y6_N8
+G1L668 = G1L596 & (G1_data4[43] # G1L603) # !G1L596 & G1_data3[43] & (!G1L603);
+
+
+--G1L669 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16984 at LCCOMB_X21_Y6_N12
+G1L669 = G1L668 & (G1_data2[43] # !G1L603) # !G1L668 & G1_data1[43] & (G1L603);
+
+
+--G1L508 is pwn_top:inst9|shift_in_out64:inst1|shift_out[44]~16985 at LCCOMB_X24_Y8_N12
+G1L508 = G1L505 $ (H1L12 & G1L669 # !H1L12 & (G1L503));
+
+
+--G1L670 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16986 at LCCOMB_X21_Y6_N18
+G1L670 = H1_sel_counter[1] & G1_data3[44] & (!H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[44] # H1_sel_counter[0]);
+
+
+--G1L671 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16987 at LCCOMB_X21_Y6_N4
+G1L671 = G1L670 & (G1_data2[44] # !H1_sel_counter[0]) # !G1L670 & (G1_data4[44] & H1_sel_counter[0]);
+
+
+--G1_shift_in[41] is pwn_top:inst9|shift_in_out64:inst1|shift_in[41] at LCFF_X21_Y7_N31
+G1_shift_in[41] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[40],  ,  , VCC);
+
+
+--G1L498Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[42]~16988 at LCFF_X20_Y8_N11
+G1L498Q = DFFEAS(G1L500, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L499 is pwn_top:inst9|shift_in_out64:inst1|shift_out[42]~16989 at LCCOMB_X20_Y8_N30
+G1L499 = G1L497 $ G1L498Q;
+
+
+--G1L672 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16990 at LCCOMB_X22_Y8_N0
+G1L672 = G1L603 & (G1L596 # G1_data1[42]) # !G1L603 & G1_data3[42] & !G1L596;
+
+
+--G1L673 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16991 at LCCOMB_X22_Y8_N4
+G1L673 = G1L672 & (G1_data2[42] # !G1L596) # !G1L672 & G1_data4[42] & G1L596;
+
+
+--G1L504 is pwn_top:inst9|shift_in_out64:inst1|shift_out[43]~16992 at LCCOMB_X20_Y8_N18
+G1L504 = G1L501 $ (H1L12 & G1L673 # !H1L12 & (G1L499));
+
+
+--G1L674 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16993 at LCCOMB_X20_Y6_N2
+G1L674 = H1_sel_counter[1] & (H1_sel_counter[0] & G1_data4[43] # !H1_sel_counter[0] & (G1_data3[43])) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L675 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16994 at LCCOMB_X20_Y6_N22
+G1L675 = H1_sel_counter[1] & (G1L674) # !H1_sel_counter[1] & (G1L674 & (G1_data2[43]) # !G1L674 & G1_data1[43]);
+
+
+--G1_shift_in[40] is pwn_top:inst9|shift_in_out64:inst1|shift_in[40] at LCFF_X21_Y7_N25
+G1_shift_in[40] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[39],  ,  , VCC);
+
+
+--G1L494Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[41]~16995 at LCFF_X20_Y8_N27
+G1L494Q = DFFEAS(G1L496, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L495 is pwn_top:inst9|shift_in_out64:inst1|shift_out[41]~16996 at LCCOMB_X20_Y8_N28
+G1L495 = G1L493 $ G1L494Q;
+
+
+--G1L676 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16997 at LCCOMB_X22_Y8_N6
+G1L676 = G1L596 & (G1_data4[41] # G1L603) # !G1L596 & G1_data3[41] & (!G1L603);
+
+
+--G1L677 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16998 at LCCOMB_X22_Y8_N2
+G1L677 = G1L676 & (G1_data2[41] # !G1L603) # !G1L676 & (G1_data1[41] & G1L603);
+
+
+--G1L500 is pwn_top:inst9|shift_in_out64:inst1|shift_out[42]~16999 at LCCOMB_X20_Y8_N10
+G1L500 = G1L497 $ (H1L12 & G1L677 # !H1L12 & (G1L495));
+
+
+--G1L678 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17000 at LCCOMB_X22_Y8_N26
+G1L678 = H1_sel_counter[1] & G1_data3[42] & !H1_sel_counter[0] # !H1_sel_counter[1] & (H1_sel_counter[0] # G1_data1[42]);
+
+
+--G1L679 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17001 at LCCOMB_X22_Y8_N22
+G1L679 = G1L678 & (G1_data2[42] # !H1_sel_counter[0]) # !G1L678 & G1_data4[42] & H1_sel_counter[0];
+
+
+--G1_shift_in[39] is pwn_top:inst9|shift_in_out64:inst1|shift_in[39] at LCFF_X21_Y7_N17
+G1_shift_in[39] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[38],  ,  , VCC);
+
+
+--G1L490Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[40]~17002 at LCFF_X20_Y8_N1
+G1L490Q = DFFEAS(G1L492, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L491 is pwn_top:inst9|shift_in_out64:inst1|shift_out[40]~17003 at LCCOMB_X20_Y8_N6
+G1L491 = G1L489 $ G1L490Q;
+
+
+--G1L680 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17004 at LCCOMB_X20_Y7_N10
+G1L680 = G1L596 & (G1L603) # !G1L596 & (G1L603 & (G1_data1[40]) # !G1L603 & G1_data3[40]);
+
+
+--G1L681 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17005 at LCCOMB_X20_Y7_N16
+G1L681 = G1L596 & (G1L680 & G1_data2[40] # !G1L680 & (G1_data4[40])) # !G1L596 & (G1L680);
+
+
+--G1L496 is pwn_top:inst9|shift_in_out64:inst1|shift_out[41]~17006 at LCCOMB_X20_Y8_N26
+G1L496 = G1L493 $ (H1L12 & G1L681 # !H1L12 & (G1L491));
+
+
+--G1L682 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17007 at LCCOMB_X22_Y8_N12
+G1L682 = H1_sel_counter[0] & (G1_data4[41] # !H1_sel_counter[1]) # !H1_sel_counter[0] & (H1_sel_counter[1] & G1_data3[41]);
+
+
+--G1L683 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17008 at LCCOMB_X21_Y8_N10
+G1L683 = G1L682 & (G1_data2[41] # H1_sel_counter[1]) # !G1L682 & (G1_data1[41] & !H1_sel_counter[1]);
+
+
+--G1_shift_in[38] is pwn_top:inst9|shift_in_out64:inst1|shift_in[38] at LCFF_X21_Y7_N19
+G1_shift_in[38] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[37],  ,  , VCC);
+
+
+--G1L486Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[39]~17009 at LCFF_X20_Y8_N23
+G1L486Q = DFFEAS(G1L488, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L487 is pwn_top:inst9|shift_in_out64:inst1|shift_out[39]~17010 at LCCOMB_X20_Y8_N2
+G1L487 = G1L485 $ G1L486Q;
+
+
+--G1L684 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17011 at LCCOMB_X20_Y7_N2
+G1L684 = G1L596 & (G1_data4[39] # G1L603) # !G1L596 & (G1_data3[39] & !G1L603);
+
+
+--G1L685 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17012 at LCCOMB_X20_Y7_N6
+G1L685 = G1L603 & (G1L684 & (G1_data2[39]) # !G1L684 & G1_data1[39]) # !G1L603 & (G1L684);
+
+
+--G1L492 is pwn_top:inst9|shift_in_out64:inst1|shift_out[40]~17013 at LCCOMB_X20_Y8_N0
+G1L492 = G1L489 $ (H1L12 & G1L685 # !H1L12 & (G1L487));
+
+
+--G1L686 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17014 at LCCOMB_X20_Y7_N18
+G1L686 = H1_sel_counter[1] & G1_data3[40] & !H1_sel_counter[0] # !H1_sel_counter[1] & (H1_sel_counter[0] # G1_data1[40]);
+
+
+--G1L687 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17015 at LCCOMB_X20_Y7_N0
+G1L687 = H1_sel_counter[0] & (G1L686 & G1_data2[40] # !G1L686 & (G1_data4[40])) # !H1_sel_counter[0] & (G1L686);
+
+
+--G1_shift_in[37] is pwn_top:inst9|shift_in_out64:inst1|shift_in[37] at LCFF_X21_Y7_N13
+G1_shift_in[37] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[36],  ,  , VCC);
+
+
+--G1L482Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[38]~17016 at LCFF_X17_Y8_N9
+G1L482Q = DFFEAS(G1L484, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L483 is pwn_top:inst9|shift_in_out64:inst1|shift_out[38]~17017 at LCCOMB_X20_Y8_N12
+G1L483 = G1L482Q $ G1L481;
+
+
+--G1L688 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17018 at LCCOMB_X18_Y7_N30
+G1L688 = G1L596 & G1L603 # !G1L596 & (G1L603 & G1_data1[38] # !G1L603 & (G1_data3[38]));
+
+
+--G1L689 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17019 at LCCOMB_X18_Y7_N0
+G1L689 = G1L596 & (G1L688 & (G1_data2[38]) # !G1L688 & G1_data4[38]) # !G1L596 & (G1L688);
+
+
+--G1L488 is pwn_top:inst9|shift_in_out64:inst1|shift_out[39]~17020 at LCCOMB_X20_Y8_N22
+G1L488 = G1L485 $ (H1L12 & G1L689 # !H1L12 & (G1L483));
+
+
+--G1L690 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17021 at LCCOMB_X20_Y6_N10
+G1L690 = H1_sel_counter[1] & (H1_sel_counter[0] & (G1_data4[39]) # !H1_sel_counter[0] & G1_data3[39]) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L691 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17022 at LCCOMB_X20_Y6_N30
+G1L691 = H1_sel_counter[1] & (G1L690) # !H1_sel_counter[1] & (G1L690 & G1_data2[39] # !G1L690 & (G1_data1[39]));
+
+
+--G1_shift_in[36] is pwn_top:inst9|shift_in_out64:inst1|shift_in[36] at LCFF_X21_Y7_N15
+G1_shift_in[36] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[35],  ,  , VCC);
+
+
+--G1L478Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[37]~17023 at LCFF_X17_Y8_N19
+G1L478Q = DFFEAS(G1L480, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L479 is pwn_top:inst9|shift_in_out64:inst1|shift_out[37]~17024 at LCCOMB_X17_Y8_N26
+G1L479 = G1L477 $ G1L478Q;
+
+
+--G1L692 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17025 at LCCOMB_X18_Y7_N18
+G1L692 = G1L596 & (G1_data4[37] # G1L603) # !G1L596 & (G1_data3[37] & !G1L603);
+
+
+--G1L693 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17026 at LCCOMB_X18_Y7_N10
+G1L693 = G1L692 & (G1_data2[37] # !G1L603) # !G1L692 & (G1_data1[37] & G1L603);
+
+
+--G1L484 is pwn_top:inst9|shift_in_out64:inst1|shift_out[38]~17027 at LCCOMB_X17_Y8_N8
+G1L484 = G1L481 $ (H1L12 & G1L693 # !H1L12 & (G1L479));
+
+
+--G1L694 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17028 at LCCOMB_X18_Y7_N12
+G1L694 = H1_sel_counter[1] & G1_data3[38] & (!H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[38] # H1_sel_counter[0]);
+
+
+--G1L695 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17029 at LCCOMB_X18_Y7_N16
+G1L695 = H1_sel_counter[0] & (G1L694 & (G1_data2[38]) # !G1L694 & G1_data4[38]) # !H1_sel_counter[0] & (G1L694);
+
+
+--G1_shift_in[35] is pwn_top:inst9|shift_in_out64:inst1|shift_in[35] at LCFF_X21_Y7_N21
+G1_shift_in[35] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[34],  ,  , VCC);
+
+
+--G1L474Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[36]~17030 at LCFF_X17_Y8_N15
+G1L474Q = DFFEAS(G1L476, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L475 is pwn_top:inst9|shift_in_out64:inst1|shift_out[36]~17031 at LCCOMB_X17_Y8_N22
+G1L475 = G1L474Q $ G1L473;
+
+
+--G1L696 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17032 at LCCOMB_X19_Y8_N30
+G1L696 = G1L596 & (G1L603) # !G1L596 & (G1L603 & (G1_data1[36]) # !G1L603 & G1_data3[36]);
+
+
+--G1L697 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17033 at LCCOMB_X19_Y8_N6
+G1L697 = G1L596 & (G1L696 & (G1_data2[36]) # !G1L696 & G1_data4[36]) # !G1L596 & (G1L696);
+
+
+--G1L480 is pwn_top:inst9|shift_in_out64:inst1|shift_out[37]~17034 at LCCOMB_X17_Y8_N18
+G1L480 = G1L477 $ (H1L12 & G1L697 # !H1L12 & (G1L475));
+
+
+--G1L698 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17035 at LCCOMB_X20_Y6_N24
+G1L698 = H1_sel_counter[1] & (H1_sel_counter[0] & G1_data4[37] # !H1_sel_counter[0] & (G1_data3[37])) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L699 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17036 at LCCOMB_X21_Y8_N30
+G1L699 = G1L698 & (G1_data2[37] # H1_sel_counter[1]) # !G1L698 & G1_data1[37] & (!H1_sel_counter[1]);
+
+
+--G1_shift_in[34] is pwn_top:inst9|shift_in_out64:inst1|shift_in[34] at LCFF_X21_Y7_N5
+G1_shift_in[34] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[33],  ,  , VCC);
+
+
+--G1L470Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[35]~17037 at LCFF_X17_Y8_N11
+G1L470Q = DFFEAS(G1L472, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L471 is pwn_top:inst9|shift_in_out64:inst1|shift_out[35]~17038 at LCCOMB_X17_Y8_N30
+G1L471 = G1L469 $ G1L470Q;
+
+
+--G1L700 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17039 at LCCOMB_X19_Y8_N12
+G1L700 = G1L596 & (G1_data4[35] # G1L603) # !G1L596 & (G1_data3[35] & !G1L603);
+
+
+--G1L701 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17040 at LCCOMB_X19_Y8_N4
+G1L701 = G1L700 & (G1_data2[35] # !G1L603) # !G1L700 & G1_data1[35] & (G1L603);
+
+
+--G1L476 is pwn_top:inst9|shift_in_out64:inst1|shift_out[36]~17041 at LCCOMB_X17_Y8_N14
+G1L476 = G1L473 $ (H1L12 & G1L701 # !H1L12 & (G1L471));
+
+
+--G1L702 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17042 at LCCOMB_X19_Y8_N2
+G1L702 = H1_sel_counter[0] & (!H1_sel_counter[1]) # !H1_sel_counter[0] & (H1_sel_counter[1] & G1_data3[36] # !H1_sel_counter[1] & (G1_data1[36]));
+
+
+--G1L703 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17043 at LCCOMB_X19_Y8_N18
+G1L703 = H1_sel_counter[0] & (G1L702 & (G1_data2[36]) # !G1L702 & G1_data4[36]) # !H1_sel_counter[0] & (G1L702);
+
+
+--G1_shift_in[33] is pwn_top:inst9|shift_in_out64:inst1|shift_in[33] at LCFF_X21_Y7_N11
+G1_shift_in[33] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[32],  ,  , VCC);
+
+
+--G1L466Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[34]~17044 at LCFF_X17_Y8_N29
+G1L466Q = DFFEAS(G1L468, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L467 is pwn_top:inst9|shift_in_out64:inst1|shift_out[34]~17045 at LCCOMB_X17_Y8_N6
+G1L467 = G1L465 $ G1L466Q;
+
+
+--G1L704 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17046 at LCCOMB_X20_Y9_N18
+G1L704 = G1L603 & (G1_data1[34] # G1L596) # !G1L603 & (!G1L596 & G1_data3[34]);
+
+
+--G1L705 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17047 at LCCOMB_X20_Y9_N12
+G1L705 = G1L704 & (G1_data2[34] # !G1L596) # !G1L704 & G1_data4[34] & (G1L596);
+
+
+--G1L472 is pwn_top:inst9|shift_in_out64:inst1|shift_out[35]~17048 at LCCOMB_X17_Y8_N10
+G1L472 = G1L469 $ (H1L12 & G1L705 # !H1L12 & (G1L467));
+
+
+--G1L706 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17049 at LCCOMB_X21_Y8_N12
+G1L706 = H1_sel_counter[1] & (H1_sel_counter[0] & G1_data4[35] # !H1_sel_counter[0] & (G1_data3[35])) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L707 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17050 at LCCOMB_X21_Y8_N6
+G1L707 = G1L706 & (G1_data2[35] # H1_sel_counter[1]) # !G1L706 & (G1_data1[35] & !H1_sel_counter[1]);
+
+
+--G1_shift_in[32] is pwn_top:inst9|shift_in_out64:inst1|shift_in[32] at LCFF_X21_Y7_N29
+G1_shift_in[32] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[31],  ,  , VCC);
+
+
+--G1L462Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[33]~17051 at LCFF_X17_Y8_N13
+G1L462Q = DFFEAS(G1L464, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L463 is pwn_top:inst9|shift_in_out64:inst1|shift_out[33]~17052 at LCCOMB_X17_Y8_N2
+G1L463 = G1L461 $ G1L462Q;
+
+
+--G1L708 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17053 at LCCOMB_X20_Y9_N20
+G1L708 = G1L596 & (G1_data4[33] # G1L603) # !G1L596 & G1_data3[33] & (!G1L603);
+
+
+--G1L709 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17054 at LCCOMB_X20_Y9_N22
+G1L709 = G1L708 & (G1_data2[33] # !G1L603) # !G1L708 & (G1_data1[33] & G1L603);
+
+
+--G1L468 is pwn_top:inst9|shift_in_out64:inst1|shift_out[34]~17055 at LCCOMB_X17_Y8_N28
+G1L468 = G1L465 $ (H1L12 & (G1L709) # !H1L12 & G1L463);
+
+
+--G1L710 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17056 at LCCOMB_X20_Y9_N30
+G1L710 = H1_sel_counter[1] & (G1_data3[34] & !H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[34] # H1_sel_counter[0]);
+
+
+--G1L711 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17057 at LCCOMB_X20_Y9_N16
+G1L711 = H1_sel_counter[0] & (G1L710 & (G1_data2[34]) # !G1L710 & G1_data4[34]) # !H1_sel_counter[0] & (G1L710);
+
+
+--G1_shift_in[31] is pwn_top:inst9|shift_in_out64:inst1|shift_in[31] at LCFF_X18_Y6_N29
+G1_shift_in[31] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[30],  ,  , VCC);
+
+
+--G1L458Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[32]~17058 at LCFF_X15_Y5_N19
+G1L458Q = DFFEAS(G1L460, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L459 is pwn_top:inst9|shift_in_out64:inst1|shift_out[32]~17059 at LCCOMB_X15_Y5_N10
+G1L459 = G1L457 $ G1L458Q;
+
+
+--G1L712 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17060 at LCCOMB_X14_Y7_N10
+G1L712 = G1L596 & (G1L603) # !G1L596 & (G1L603 & G1_data1[32] # !G1L603 & (G1_data3[32]));
+
+
+--G1L713 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17061 at LCCOMB_X14_Y7_N0
+G1L713 = G1L712 & (G1_data2[32] # !G1L596) # !G1L712 & G1L596 & G1_data4[32];
+
+
+--G1L464 is pwn_top:inst9|shift_in_out64:inst1|shift_out[33]~17062 at LCCOMB_X17_Y8_N12
+G1L464 = G1L461 $ (H1L12 & G1L713 # !H1L12 & (G1L459));
+
+
+--G1L714 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17063 at LCCOMB_X20_Y9_N0
+G1L714 = H1_sel_counter[1] & (H1_sel_counter[0] & (G1_data4[33]) # !H1_sel_counter[0] & G1_data3[33]) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L715 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17064 at LCCOMB_X22_Y10_N8
+G1L715 = G1L714 & (G1_data2[33] # H1_sel_counter[1]) # !G1L714 & G1_data1[33] & (!H1_sel_counter[1]);
+
+
+--G1_shift_in[30] is pwn_top:inst9|shift_in_out64:inst1|shift_in[30] at LCFF_X18_Y6_N5
+G1_shift_in[30] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[29],  ,  , VCC);
+
+
+--G1L454Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[31]~17065 at LCFF_X15_Y5_N9
+G1L454Q = DFFEAS(G1L456, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L455 is pwn_top:inst9|shift_in_out64:inst1|shift_out[31]~17066 at LCCOMB_X15_Y5_N22
+G1L455 = G1L454Q $ G1L453;
+
+
+--G1L716 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17067 at LCCOMB_X14_Y7_N6
+G1L716 = G1L596 & (G1_data4[31] # G1L603) # !G1L596 & (G1_data3[31] & !G1L603);
+
+
+--G1L717 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17068 at LCCOMB_X14_Y7_N18
+G1L717 = G1L716 & (G1_data2[31] # !G1L603) # !G1L716 & G1L603 & (G1_data1[31]);
+
+
+--G1L460 is pwn_top:inst9|shift_in_out64:inst1|shift_out[32]~17069 at LCCOMB_X15_Y5_N18
+G1L460 = G1L457 $ (H1L12 & G1L717 # !H1L12 & (G1L455));
+
+
+--G1L718 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17070 at LCCOMB_X14_Y7_N30
+G1L718 = H1_sel_counter[0] & (!H1_sel_counter[1]) # !H1_sel_counter[0] & (H1_sel_counter[1] & (G1_data3[32]) # !H1_sel_counter[1] & G1_data1[32]);
+
+
+--G1L719 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17071 at LCCOMB_X14_Y7_N28
+G1L719 = G1L718 & (G1_data2[32] # !H1_sel_counter[0]) # !G1L718 & H1_sel_counter[0] & G1_data4[32];
+
+
+--G1_shift_in[29] is pwn_top:inst9|shift_in_out64:inst1|shift_in[29] at LCFF_X18_Y6_N23
+G1_shift_in[29] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[28],  ,  , VCC);
+
+
+--G1L450Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[30]~17072 at LCFF_X15_Y5_N29
+G1L450Q = DFFEAS(G1L452, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L451 is pwn_top:inst9|shift_in_out64:inst1|shift_out[30]~17073 at LCCOMB_X15_Y5_N0
+G1L451 = G1L449 $ G1L450Q;
+
+
+--G1L720 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17074 at LCCOMB_X15_Y6_N28
+G1L720 = G1L596 & (G1L603) # !G1L596 & (G1L603 & (G1_data1[30]) # !G1L603 & G1_data3[30]);
+
+
+--G1L721 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17075 at LCCOMB_X15_Y6_N2
+G1L721 = G1L596 & (G1L720 & (G1_data2[30]) # !G1L720 & G1_data4[30]) # !G1L596 & G1L720;
+
+
+--G1L456 is pwn_top:inst9|shift_in_out64:inst1|shift_out[31]~17076 at LCCOMB_X15_Y5_N8
+G1L456 = G1L453 $ (H1L12 & G1L721 # !H1L12 & (G1L451));
+
+
+--G1L722 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17077 at LCCOMB_X14_Y6_N6
+G1L722 = H1_sel_counter[0] & (G1_data4[31] # !H1_sel_counter[1]) # !H1_sel_counter[0] & (G1_data3[31] & H1_sel_counter[1]);
+
+
+--G1L723 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17078 at LCCOMB_X14_Y6_N26
+G1L723 = G1L722 & (G1_data2[31] # H1_sel_counter[1]) # !G1L722 & (G1_data1[31] & !H1_sel_counter[1]);
+
+
+--G1_shift_in[28] is pwn_top:inst9|shift_in_out64:inst1|shift_in[28] at LCFF_X18_Y6_N31
+G1_shift_in[28] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[27],  ,  , VCC);
+
+
+--G1L446Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[29]~17079 at LCFF_X15_Y5_N15
+G1L446Q = DFFEAS(G1L448, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L447 is pwn_top:inst9|shift_in_out64:inst1|shift_out[29]~17080 at LCCOMB_X15_Y5_N26
+G1L447 = G1L446Q $ G1L445;
+
+
+--G1L724 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17081 at LCCOMB_X15_Y6_N26
+G1L724 = G1L596 & (G1_data4[29] # G1L603) # !G1L596 & G1_data3[29] & (!G1L603);
+
+
+--G1L725 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17082 at LCCOMB_X15_Y6_N18
+G1L725 = G1L724 & (G1_data2[29] # !G1L603) # !G1L724 & (G1_data1[29] & G1L603);
+
+
+--G1L452 is pwn_top:inst9|shift_in_out64:inst1|shift_out[30]~17083 at LCCOMB_X15_Y5_N28
+G1L452 = G1L449 $ (H1L12 & G1L725 # !H1L12 & (G1L447));
+
+
+--G1L726 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17084 at LCCOMB_X15_Y6_N12
+G1L726 = H1_sel_counter[0] & (!H1_sel_counter[1]) # !H1_sel_counter[0] & (H1_sel_counter[1] & (G1_data3[30]) # !H1_sel_counter[1] & G1_data1[30]);
+
+
+--G1L727 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17085 at LCCOMB_X15_Y6_N16
+G1L727 = G1L726 & (G1_data2[30] # !H1_sel_counter[0]) # !G1L726 & H1_sel_counter[0] & G1_data4[30];
+
+
+--G1_shift_in[27] is pwn_top:inst9|shift_in_out64:inst1|shift_in[27] at LCFF_X18_Y6_N15
+G1_shift_in[27] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[26],  ,  , VCC);
+
+
+--G1L442Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[28]~17086 at LCFF_X15_Y5_N13
+G1L442Q = DFFEAS(G1L444, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L443 is pwn_top:inst9|shift_in_out64:inst1|shift_out[28]~17087 at LCCOMB_X15_Y5_N6
+G1L443 = G1L441 $ G1L442Q;
+
+
+--G1L728 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17088 at LCCOMB_X14_Y5_N28
+G1L728 = G1L603 & (G1_data1[28] # G1L596) # !G1L603 & G1_data3[28] & (!G1L596);
+
+
+--G1L729 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17089 at LCCOMB_X14_Y5_N18
+G1L729 = G1L596 & (G1L728 & G1_data2[28] # !G1L728 & (G1_data4[28])) # !G1L596 & (G1L728);
+
+
+--G1L448 is pwn_top:inst9|shift_in_out64:inst1|shift_out[29]~17090 at LCCOMB_X15_Y5_N14
+G1L448 = G1L445 $ (H1L12 & (G1L729) # !H1L12 & G1L443);
+
+
+--G1L730 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17091 at LCCOMB_X15_Y6_N22
+G1L730 = H1_sel_counter[0] & (G1_data4[29] # !H1_sel_counter[1]) # !H1_sel_counter[0] & G1_data3[29] & (H1_sel_counter[1]);
+
+
+--G1L731 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17092 at LCCOMB_X14_Y6_N8
+G1L731 = H1_sel_counter[1] & (G1L730) # !H1_sel_counter[1] & (G1L730 & G1_data2[29] # !G1L730 & (G1_data1[29]));
+
+
+--G1_shift_in[26] is pwn_top:inst9|shift_in_out64:inst1|shift_in[26] at LCFF_X18_Y6_N1
+G1_shift_in[26] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[25],  ,  , VCC);
+
+
+--G1L438Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[27]~17093 at LCFF_X19_Y5_N5
+G1L438Q = DFFEAS(G1L440, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L439 is pwn_top:inst9|shift_in_out64:inst1|shift_out[27]~17094 at LCCOMB_X15_Y5_N30
+G1L439 = G1L437 $ G1L438Q;
+
+
+--G1L732 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17095 at LCCOMB_X14_Y5_N6
+G1L732 = G1L603 & (G1L596) # !G1L603 & (G1L596 & G1_data4[27] # !G1L596 & (G1_data3[27]));
+
+
+--G1L733 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17096 at LCCOMB_X14_Y5_N30
+G1L733 = G1L732 & (G1_data2[27] # !G1L603) # !G1L732 & (G1L603 & G1_data1[27]);
+
+
+--G1L444 is pwn_top:inst9|shift_in_out64:inst1|shift_out[28]~17097 at LCCOMB_X15_Y5_N12
+G1L444 = G1L441 $ (H1L12 & G1L733 # !H1L12 & (G1L439));
+
+
+--G1L734 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17098 at LCCOMB_X14_Y5_N26
+G1L734 = H1_sel_counter[0] & (!H1_sel_counter[1]) # !H1_sel_counter[0] & (H1_sel_counter[1] & (G1_data3[28]) # !H1_sel_counter[1] & G1_data1[28]);
+
+
+--G1L735 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17099 at LCCOMB_X14_Y5_N22
+G1L735 = H1_sel_counter[0] & (G1L734 & (G1_data2[28]) # !G1L734 & G1_data4[28]) # !H1_sel_counter[0] & (G1L734);
+
+
+--G1_shift_in[25] is pwn_top:inst9|shift_in_out64:inst1|shift_in[25] at LCFF_X18_Y6_N17
+G1_shift_in[25] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[24],  ,  , VCC);
+
+
+--G1L434Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[26]~17100 at LCFF_X19_Y5_N27
+G1L434Q = DFFEAS(G1L436, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L435 is pwn_top:inst9|shift_in_out64:inst1|shift_out[26]~17101 at LCCOMB_X19_Y5_N22
+G1L435 = G1L433 $ G1L434Q;
+
+
+--G1L736 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17102 at LCCOMB_X18_Y5_N16
+G1L736 = G1L596 & (G1L603) # !G1L596 & (G1L603 & G1_data1[26] # !G1L603 & (G1_data3[26]));
+
+
+--G1L737 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17103 at LCCOMB_X18_Y5_N12
+G1L737 = G1L736 & (G1_data2[26] # !G1L596) # !G1L736 & G1_data4[26] & (G1L596);
+
+
+--G1L440 is pwn_top:inst9|shift_in_out64:inst1|shift_out[27]~17104 at LCCOMB_X19_Y5_N4
+G1L440 = G1L437 $ (H1L12 & G1L737 # !H1L12 & (G1L435));
+
+
+--G1L738 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17105 at LCCOMB_X14_Y6_N12
+G1L738 = H1_sel_counter[0] & (G1_data4[27] # !H1_sel_counter[1]) # !H1_sel_counter[0] & G1_data3[27] & (H1_sel_counter[1]);
+
+
+--G1L739 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17106 at LCCOMB_X14_Y6_N16
+G1L739 = G1L738 & (H1_sel_counter[1] # G1_data2[27]) # !G1L738 & !H1_sel_counter[1] & G1_data1[27];
+
+
+--G1_shift_in[24] is pwn_top:inst9|shift_in_out64:inst1|shift_in[24] at LCFF_X18_Y6_N19
+G1_shift_in[24] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[23],  ,  , VCC);
+
+
+--G1L430Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[25]~17107 at LCFF_X19_Y5_N3
+G1L430Q = DFFEAS(G1L432, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L431 is pwn_top:inst9|shift_in_out64:inst1|shift_out[25]~17108 at LCCOMB_X19_Y5_N10
+G1L431 = G1L429 $ G1L430Q;
+
+
+--G1L740 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17109 at LCCOMB_X18_Y5_N20
+G1L740 = G1L596 & (G1_data4[25] # G1L603) # !G1L596 & G1_data3[25] & (!G1L603);
+
+
+--G1L741 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17110 at LCCOMB_X18_Y5_N14
+G1L741 = G1L740 & (G1_data2[25] # !G1L603) # !G1L740 & (G1L603 & G1_data1[25]);
+
+
+--G1L436 is pwn_top:inst9|shift_in_out64:inst1|shift_out[26]~17111 at LCCOMB_X19_Y5_N26
+G1L436 = G1L433 $ (H1L12 & (G1L741) # !H1L12 & G1L431);
+
+
+--G1L742 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17112 at LCCOMB_X18_Y5_N18
+G1L742 = H1_sel_counter[1] & (G1_data3[26] & !H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[26] # H1_sel_counter[0]);
+
+
+--G1L743 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17113 at LCCOMB_X18_Y5_N22
+G1L743 = H1_sel_counter[0] & (G1L742 & (G1_data2[26]) # !G1L742 & G1_data4[26]) # !H1_sel_counter[0] & (G1L742);
+
+
+--G1_shift_in[23] is pwn_top:inst9|shift_in_out64:inst1|shift_in[23] at LCFF_X18_Y6_N13
+G1_shift_in[23] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[22],  ,  , VCC);
+
+
+--G1L426Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[24]~17114 at LCFF_X19_Y5_N7
+G1L426Q = DFFEAS(G1L428, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L427 is pwn_top:inst9|shift_in_out64:inst1|shift_out[24]~17115 at LCCOMB_X19_Y5_N28
+G1L427 = G1L425 $ G1L426Q;
+
+
+--G1L744 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17116 at LCCOMB_X19_Y6_N10
+G1L744 = G1L596 & (G1L603) # !G1L596 & (G1L603 & G1_data1[24] # !G1L603 & (G1_data3[24]));
+
+
+--G1L745 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17117 at LCCOMB_X19_Y6_N8
+G1L745 = G1L744 & (G1_data2[24] # !G1L596) # !G1L744 & G1L596 & (G1_data4[24]);
+
+
+--G1L432 is pwn_top:inst9|shift_in_out64:inst1|shift_out[25]~17118 at LCCOMB_X19_Y5_N2
+G1L432 = G1L429 $ (H1L12 & G1L745 # !H1L12 & (G1L427));
+
+
+--G1L746 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17119 at LCCOMB_X18_Y5_N26
+G1L746 = H1_sel_counter[1] & (H1_sel_counter[0] & (G1_data4[25]) # !H1_sel_counter[0] & G1_data3[25]) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L747 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17120 at LCCOMB_X20_Y5_N30
+G1L747 = H1_sel_counter[1] & (G1L746) # !H1_sel_counter[1] & (G1L746 & (G1_data2[25]) # !G1L746 & G1_data1[25]);
+
+
+--G1_shift_in[22] is pwn_top:inst9|shift_in_out64:inst1|shift_in[22] at LCFF_X18_Y6_N11
+G1_shift_in[22] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[21],  ,  , VCC);
+
+
+--G1L422Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[23]~17121 at LCFF_X19_Y5_N13
+G1L422Q = DFFEAS(G1L424, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L423 is pwn_top:inst9|shift_in_out64:inst1|shift_out[23]~17122 at LCCOMB_X19_Y5_N18
+G1L423 = G1L421 $ G1L422Q;
+
+
+--G1L748 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17123 at LCCOMB_X19_Y6_N18
+G1L748 = G1L596 & (G1_data4[23] # G1L603) # !G1L596 & (G1_data3[23] & !G1L603);
+
+
+--G1L749 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17124 at LCCOMB_X19_Y6_N26
+G1L749 = G1L748 & (G1_data2[23] # !G1L603) # !G1L748 & (G1_data1[23] & G1L603);
+
+
+--G1L428 is pwn_top:inst9|shift_in_out64:inst1|shift_out[24]~17125 at LCCOMB_X19_Y5_N6
+G1L428 = G1L425 $ (H1L12 & G1L749 # !H1L12 & (G1L423));
+
+
+--G1L750 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17126 at LCCOMB_X19_Y6_N16
+G1L750 = H1_sel_counter[1] & G1_data3[24] & (!H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[24] # H1_sel_counter[0]);
+
+
+--G1L751 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17127 at LCCOMB_X19_Y6_N6
+G1L751 = H1_sel_counter[0] & (G1L750 & G1_data2[24] # !G1L750 & (G1_data4[24])) # !H1_sel_counter[0] & (G1L750);
+
+
+--G1_shift_in[21] is pwn_top:inst9|shift_in_out64:inst1|shift_in[21] at LCFF_X18_Y6_N7
+G1_shift_in[21] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[20],  ,  , VCC);
+
+
+--G1L418Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[22]~17128 at LCFF_X22_Y9_N9
+G1L418Q = DFFEAS(G1L420, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L419 is pwn_top:inst9|shift_in_out64:inst1|shift_out[22]~17129 at LCCOMB_X19_Y5_N30
+G1L419 = G1L417 $ G1L418Q;
+
+
+--G1L752 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17130 at LCCOMB_X19_Y10_N6
+G1L752 = G1L603 & (G1L596 # G1_data1[22]) # !G1L603 & G1_data3[22] & !G1L596;
+
+
+--G1L753 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17131 at LCCOMB_X19_Y10_N20
+G1L753 = G1L752 & (G1_data2[22] # !G1L596) # !G1L752 & (G1L596 & G1_data4[22]);
+
+
+--G1L424 is pwn_top:inst9|shift_in_out64:inst1|shift_out[23]~17132 at LCCOMB_X19_Y5_N12
+G1L424 = G1L421 $ (H1L12 & G1L753 # !H1L12 & (G1L419));
+
+
+--G1L754 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17133 at LCCOMB_X20_Y6_N26
+G1L754 = H1_sel_counter[1] & (H1_sel_counter[0] & G1_data4[23] # !H1_sel_counter[0] & (G1_data3[23])) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L755 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17134 at LCCOMB_X20_Y6_N16
+G1L755 = G1L754 & (G1_data2[23] # H1_sel_counter[1]) # !G1L754 & G1_data1[23] & (!H1_sel_counter[1]);
+
+
+--G1_shift_in[20] is pwn_top:inst9|shift_in_out64:inst1|shift_in[20] at LCFF_X18_Y6_N3
+G1_shift_in[20] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[19],  ,  , VCC);
+
+
+--G1L414Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[21]~17135 at LCFF_X22_Y9_N3
+G1L414Q = DFFEAS(G1L416, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L415 is pwn_top:inst9|shift_in_out64:inst1|shift_out[21]~17136 at LCCOMB_X22_Y9_N6
+G1L415 = G1L413 $ G1L414Q;
+
+
+--G1L756 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17137 at LCCOMB_X21_Y10_N0
+G1L756 = G1L596 & (G1_data4[21] # G1L603) # !G1L596 & G1_data3[21] & (!G1L603);
+
+
+--G1L757 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17138 at LCCOMB_X21_Y10_N30
+G1L757 = G1L603 & (G1L756 & G1_data2[21] # !G1L756 & (G1_data1[21])) # !G1L603 & (G1L756);
+
+
+--G1L420 is pwn_top:inst9|shift_in_out64:inst1|shift_out[22]~17139 at LCCOMB_X22_Y9_N8
+G1L420 = G1L417 $ (H1L12 & G1L757 # !H1L12 & (G1L415));
+
+
+--G1L758 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17140 at LCCOMB_X19_Y10_N28
+G1L758 = H1_sel_counter[1] & G1_data3[22] & (!H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[22] # H1_sel_counter[0]);
+
+
+--G1L759 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17141 at LCCOMB_X19_Y10_N16
+G1L759 = G1L758 & (G1_data2[22] # !H1_sel_counter[0]) # !G1L758 & G1_data4[22] & (H1_sel_counter[0]);
+
+
+--G1_shift_in[19] is pwn_top:inst9|shift_in_out64:inst1|shift_in[19] at LCFF_X18_Y6_N9
+G1_shift_in[19] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[18],  ,  , VCC);
+
+
+--G1L410Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[20]~17142 at LCFF_X22_Y9_N23
+G1L410Q = DFFEAS(G1L412, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L411 is pwn_top:inst9|shift_in_out64:inst1|shift_out[20]~17143 at LCCOMB_X22_Y9_N28
+G1L411 = G1L409 $ G1L410Q;
+
+
+--G1L760 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17144 at LCCOMB_X22_Y11_N28
+G1L760 = G1L596 & (G1L603) # !G1L596 & (G1L603 & (G1_data1[20]) # !G1L603 & G1_data3[20]);
+
+
+--G1L761 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17145 at LCCOMB_X22_Y11_N0
+G1L761 = G1L596 & (G1L760 & G1_data2[20] # !G1L760 & (G1_data4[20])) # !G1L596 & (G1L760);
+
+
+--G1L416 is pwn_top:inst9|shift_in_out64:inst1|shift_out[21]~17146 at LCCOMB_X22_Y9_N2
+G1L416 = G1L413 $ (H1L12 & G1L761 # !H1L12 & (G1L411));
+
+
+--G1L762 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17147 at LCCOMB_X21_Y10_N18
+G1L762 = H1_sel_counter[1] & (H1_sel_counter[0] & (G1_data4[21]) # !H1_sel_counter[0] & G1_data3[21]) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L763 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17148 at LCCOMB_X21_Y10_N22
+G1L763 = H1_sel_counter[1] & (G1L762) # !H1_sel_counter[1] & (G1L762 & G1_data2[21] # !G1L762 & (G1_data1[21]));
+
+
+--G1_shift_in[18] is pwn_top:inst9|shift_in_out64:inst1|shift_in[18] at LCFF_X18_Y6_N27
+G1_shift_in[18] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[17],  ,  , VCC);
+
+
+--G1L406Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[19]~17149 at LCFF_X22_Y9_N11
+G1L406Q = DFFEAS(G1L408, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L407 is pwn_top:inst9|shift_in_out64:inst1|shift_out[19]~17150 at LCCOMB_X22_Y9_N26
+G1L407 = G1L405 $ G1L406Q;
+
+
+--G1L764 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17151 at LCCOMB_X21_Y9_N2
+G1L764 = G1L596 & (G1_data4[19] # G1L603) # !G1L596 & (G1_data3[19] & !G1L603);
+
+
+--G1L765 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17152 at LCCOMB_X21_Y9_N14
+G1L765 = G1L764 & (G1_data2[19] # !G1L603) # !G1L764 & G1_data1[19] & (G1L603);
+
+
+--G1L412 is pwn_top:inst9|shift_in_out64:inst1|shift_out[20]~17153 at LCCOMB_X22_Y9_N22
+G1L412 = G1L409 $ (H1L12 & (G1L765) # !H1L12 & G1L407);
+
+
+--G1L766 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17154 at LCCOMB_X22_Y11_N22
+G1L766 = H1_sel_counter[1] & G1_data3[20] & (!H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[20] # H1_sel_counter[0]);
+
+
+--G1L767 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17155 at LCCOMB_X22_Y11_N16
+G1L767 = G1L766 & (G1_data2[20] # !H1_sel_counter[0]) # !G1L766 & G1_data4[20] & (H1_sel_counter[0]);
+
+
+--G1_shift_in[17] is pwn_top:inst9|shift_in_out64:inst1|shift_in[17] at LCFF_X18_Y6_N21
+G1_shift_in[17] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[16],  ,  , VCC);
+
+
+--G1L402Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[18]~17156 at LCFF_X22_Y9_N13
+G1L402Q = DFFEAS(G1L404, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L403 is pwn_top:inst9|shift_in_out64:inst1|shift_out[18]~17157 at LCCOMB_X22_Y9_N18
+G1L403 = G1L401 $ G1L402Q;
+
+
+--G1L768 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17158 at LCCOMB_X24_Y11_N18
+G1L768 = G1L603 & (G1_data1[18] # G1L596) # !G1L603 & (G1_data3[18] & !G1L596);
+
+
+--G1L769 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17159 at LCCOMB_X24_Y11_N0
+G1L769 = G1L596 & (G1L768 & G1_data2[18] # !G1L768 & (G1_data4[18])) # !G1L596 & (G1L768);
+
+
+--G1L408 is pwn_top:inst9|shift_in_out64:inst1|shift_out[19]~17160 at LCCOMB_X22_Y9_N10
+G1L408 = G1L405 $ (H1L12 & G1L769 # !H1L12 & (G1L403));
+
+
+--G1L770 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17161 at LCCOMB_X21_Y9_N26
+G1L770 = H1_sel_counter[1] & (H1_sel_counter[0] & (G1_data4[19]) # !H1_sel_counter[0] & G1_data3[19]) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L771 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17162 at LCCOMB_X21_Y9_N12
+G1L771 = H1_sel_counter[1] & (G1L770) # !H1_sel_counter[1] & (G1L770 & (G1_data2[19]) # !G1L770 & G1_data1[19]);
+
+
+--G1_shift_in[16] is pwn_top:inst9|shift_in_out64:inst1|shift_in[16] at LCFF_X18_Y6_N25
+G1_shift_in[16] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[15],  ,  , VCC);
+
+
+--G1L398Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[17]~17163 at LCFF_X22_Y9_N1
+G1L398Q = DFFEAS(G1L400, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L399 is pwn_top:inst9|shift_in_out64:inst1|shift_out[17]~17164 at LCCOMB_X22_Y9_N30
+G1L399 = G1L397 $ G1L398Q;
+
+
+--G1L772 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17165 at LCCOMB_X22_Y7_N6
+G1L772 = G1L603 & (G1L596) # !G1L603 & (G1L596 & (G1_data4[17]) # !G1L596 & G1_data3[17]);
+
+
+--G1L773 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17166 at LCCOMB_X22_Y7_N2
+G1L773 = G1L772 & (G1_data2[17] # !G1L603) # !G1L772 & G1L603 & G1_data1[17];
+
+
+--G1L404 is pwn_top:inst9|shift_in_out64:inst1|shift_out[18]~17167 at LCCOMB_X22_Y9_N12
+G1L404 = G1L401 $ (H1L12 & G1L773 # !H1L12 & (G1L399));
+
+
+--G1L774 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17168 at LCCOMB_X24_Y11_N22
+G1L774 = H1_sel_counter[1] & (G1_data3[18] & !H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[18] # H1_sel_counter[0]);
+
+
+--G1L775 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17169 at LCCOMB_X24_Y11_N2
+G1L775 = G1L774 & (G1_data2[18] # !H1_sel_counter[0]) # !G1L774 & (G1_data4[18] & H1_sel_counter[0]);
+
+
+--G1_shift_in[15] is pwn_top:inst9|shift_in_out64:inst1|shift_in[15] at LCFF_X15_Y8_N31
+G1_shift_in[15] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[14],  ,  , VCC);
+
+
+--G1L394Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[16]~17170 at LCFF_X19_Y7_N29
+G1L394Q = DFFEAS(G1L396, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L395 is pwn_top:inst9|shift_in_out64:inst1|shift_out[16]~17171 at LCCOMB_X19_Y7_N8
+G1L395 = G1L393 $ G1L394Q;
+
+
+--G1L776 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17172 at LCCOMB_X21_Y6_N30
+G1L776 = G1L596 & (G1L603) # !G1L596 & (G1L603 & G1_data1[16] # !G1L603 & (G1_data3[16]));
+
+
+--G1L777 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17173 at LCCOMB_X21_Y6_N6
+G1L777 = G1L776 & (G1_data2[16] # !G1L596) # !G1L776 & G1_data4[16] & (G1L596);
+
+
+--G1L400 is pwn_top:inst9|shift_in_out64:inst1|shift_out[17]~17174 at LCCOMB_X22_Y9_N0
+G1L400 = G1L397 $ (H1L12 & (G1L777) # !H1L12 & G1L395);
+
+
+--G1L778 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17175 at LCCOMB_X22_Y7_N28
+G1L778 = H1_sel_counter[1] & (H1_sel_counter[0] & (G1_data4[17]) # !H1_sel_counter[0] & G1_data3[17]) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L779 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17176 at LCCOMB_X22_Y7_N22
+G1L779 = H1_sel_counter[1] & (G1L778) # !H1_sel_counter[1] & (G1L778 & G1_data2[17] # !G1L778 & (G1_data1[17]));
+
+
+--G1_shift_in[14] is pwn_top:inst9|shift_in_out64:inst1|shift_in[14] at LCFF_X15_Y8_N3
+G1_shift_in[14] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[13],  ,  , VCC);
+
+
+--G1L390Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[15]~17177 at LCFF_X19_Y7_N23
+G1L390Q = DFFEAS(G1L392, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L391 is pwn_top:inst9|shift_in_out64:inst1|shift_out[15]~17178 at LCCOMB_X19_Y7_N2
+G1L391 = G1L389 $ G1L390Q;
+
+
+--G1L780 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17179 at LCCOMB_X22_Y8_N18
+G1L780 = G1L596 & (G1_data4[15] # G1L603) # !G1L596 & G1_data3[15] & (!G1L603);
+
+
+--G1L781 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17180 at LCCOMB_X22_Y8_N10
+G1L781 = G1L780 & (G1_data2[15] # !G1L603) # !G1L780 & G1_data1[15] & (G1L603);
+
+
+--G1L396 is pwn_top:inst9|shift_in_out64:inst1|shift_out[16]~17181 at LCCOMB_X19_Y7_N28
+G1L396 = G1L393 $ (H1L12 & G1L781 # !H1L12 & (G1L391));
+
+
+--G1L782 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17182 at LCCOMB_X21_Y6_N0
+G1L782 = H1_sel_counter[1] & G1_data3[16] & (!H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[16] # H1_sel_counter[0]);
+
+
+--G1L783 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17183 at LCCOMB_X21_Y6_N22
+G1L783 = G1L782 & (G1_data2[16] # !H1_sel_counter[0]) # !G1L782 & G1_data4[16] & (H1_sel_counter[0]);
+
+
+--G1_shift_in[13] is pwn_top:inst9|shift_in_out64:inst1|shift_in[13] at LCFF_X15_Y8_N23
+G1_shift_in[13] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[12],  ,  , VCC);
+
+
+--G1L386Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[14]~17184 at LCFF_X19_Y7_N1
+G1L386Q = DFFEAS(G1L388, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L387 is pwn_top:inst9|shift_in_out64:inst1|shift_out[14]~17185 at LCCOMB_X19_Y7_N18
+G1L387 = G1L385 $ G1L386Q;
+
+
+--G1L784 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17186 at LCCOMB_X20_Y7_N26
+G1L784 = G1L596 & (G1L603) # !G1L596 & (G1L603 & G1_data1[14] # !G1L603 & (G1_data3[14]));
+
+
+--G1L785 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17187 at LCCOMB_X20_Y7_N4
+G1L785 = G1L596 & (G1L784 & G1_data2[14] # !G1L784 & (G1_data4[14])) # !G1L596 & (G1L784);
+
+
+--G1L392 is pwn_top:inst9|shift_in_out64:inst1|shift_out[15]~17188 at LCCOMB_X19_Y7_N22
+G1L392 = G1L389 $ (H1L12 & G1L785 # !H1L12 & (G1L387));
+
+
+--G1L786 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17189 at LCCOMB_X22_Y8_N28
+G1L786 = H1_sel_counter[0] & (G1_data4[15] # !H1_sel_counter[1]) # !H1_sel_counter[0] & (H1_sel_counter[1] & G1_data3[15]);
+
+
+--G1L787 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17190 at LCCOMB_X22_Y8_N14
+G1L787 = H1_sel_counter[1] & (G1L786) # !H1_sel_counter[1] & (G1L786 & (G1_data2[15]) # !G1L786 & G1_data1[15]);
+
+
+--G1_shift_in[12] is pwn_top:inst9|shift_in_out64:inst1|shift_in[12] at LCFF_X15_Y8_N21
+G1_shift_in[12] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[11],  ,  , VCC);
+
+
+--G1L382Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[13]~17191 at LCFF_X19_Y7_N27
+G1L382Q = DFFEAS(G1L384, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L383 is pwn_top:inst9|shift_in_out64:inst1|shift_out[13]~17192 at LCCOMB_X19_Y7_N6
+G1L383 = G1L381 $ G1L382Q;
+
+
+--G1L788 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17193 at LCCOMB_X18_Y7_N6
+G1L788 = G1L596 & (G1_data4[13] # G1L603) # !G1L596 & G1_data3[13] & (!G1L603);
+
+
+--G1L789 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17194 at LCCOMB_X18_Y7_N14
+G1L789 = G1L788 & (G1_data2[13] # !G1L603) # !G1L788 & (G1_data1[13] & G1L603);
+
+
+--G1L388 is pwn_top:inst9|shift_in_out64:inst1|shift_out[14]~17195 at LCCOMB_X19_Y7_N0
+G1L388 = G1L385 $ (H1L12 & G1L789 # !H1L12 & (G1L383));
+
+
+--G1L790 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17196 at LCCOMB_X20_Y7_N28
+G1L790 = H1_sel_counter[0] & (!H1_sel_counter[1]) # !H1_sel_counter[0] & (H1_sel_counter[1] & (G1_data3[14]) # !H1_sel_counter[1] & G1_data1[14]);
+
+
+--G1L791 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17197 at LCCOMB_X20_Y7_N22
+G1L791 = H1_sel_counter[0] & (G1L790 & G1_data2[14] # !G1L790 & (G1_data4[14])) # !H1_sel_counter[0] & (G1L790);
+
+
+--G1_shift_in[11] is pwn_top:inst9|shift_in_out64:inst1|shift_in[11] at LCFF_X15_Y8_N1
+G1_shift_in[11] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[10],  ,  , VCC);
+
+
+--G1L378Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[12]~17198 at LCFF_X19_Y7_N13
+G1L378Q = DFFEAS(G1L380, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L379 is pwn_top:inst9|shift_in_out64:inst1|shift_out[12]~17199 at LCCOMB_X19_Y7_N16
+G1L379 = G1L377 $ G1L378Q;
+
+
+--G1L792 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17200 at LCCOMB_X19_Y8_N26
+G1L792 = G1L596 & (G1L603) # !G1L596 & (G1L603 & (G1_data1[12]) # !G1L603 & G1_data3[12]);
+
+
+--G1L793 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17201 at LCCOMB_X19_Y8_N20
+G1L793 = G1L792 & (G1_data2[12] # !G1L596) # !G1L792 & (G1L596 & G1_data4[12]);
+
+
+--G1L384 is pwn_top:inst9|shift_in_out64:inst1|shift_out[13]~17202 at LCCOMB_X19_Y7_N26
+G1L384 = G1L381 $ (H1L12 & (G1L793) # !H1L12 & G1L379);
+
+
+--G1L794 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17203 at LCCOMB_X18_Y7_N26
+G1L794 = H1_sel_counter[1] & (H1_sel_counter[0] & G1_data4[13] # !H1_sel_counter[0] & (G1_data3[13])) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L795 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17204 at LCCOMB_X18_Y7_N22
+G1L795 = H1_sel_counter[1] & (G1L794) # !H1_sel_counter[1] & (G1L794 & G1_data2[13] # !G1L794 & (G1_data1[13]));
+
+
+--G1_shift_in[10] is pwn_top:inst9|shift_in_out64:inst1|shift_in[10] at LCFF_X15_Y8_N11
+G1_shift_in[10] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[9],  ,  , VCC);
+
+
+--G1L374Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[11]~17205 at LCFF_X15_Y7_N19
+G1L374Q = DFFEAS(G1L376, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L375 is pwn_top:inst9|shift_in_out64:inst1|shift_out[11]~17206 at LCCOMB_X19_Y7_N30
+G1L375 = G1L373 $ G1L374Q;
+
+
+--G1L796 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17207 at LCCOMB_X20_Y9_N26
+G1L796 = G1L596 & (G1_data4[11] # G1L603) # !G1L596 & G1_data3[11] & (!G1L603);
+
+
+--G1L797 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17208 at LCCOMB_X20_Y9_N10
+G1L797 = G1L796 & (G1_data2[11] # !G1L603) # !G1L796 & G1_data1[11] & (G1L603);
+
+
+--G1L380 is pwn_top:inst9|shift_in_out64:inst1|shift_out[12]~17209 at LCCOMB_X19_Y7_N12
+G1L380 = G1L377 $ (H1L12 & G1L797 # !H1L12 & (G1L375));
+
+
+--G1L798 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17210 at LCCOMB_X19_Y8_N28
+G1L798 = H1_sel_counter[0] & (!H1_sel_counter[1]) # !H1_sel_counter[0] & (H1_sel_counter[1] & G1_data3[12] # !H1_sel_counter[1] & (G1_data1[12]));
+
+
+--G1L799 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17211 at LCCOMB_X19_Y8_N8
+G1L799 = G1L798 & (G1_data2[12] # !H1_sel_counter[0]) # !G1L798 & (H1_sel_counter[0] & G1_data4[12]);
+
+
+--G1_shift_in[9] is pwn_top:inst9|shift_in_out64:inst1|shift_in[9] at LCFF_X15_Y8_N17
+G1_shift_in[9] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[8],  ,  , VCC);
+
+
+--G1L370Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[10]~17212 at LCFF_X15_Y7_N27
+G1L370Q = DFFEAS(G1L372, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L371 is pwn_top:inst9|shift_in_out64:inst1|shift_out[10]~17213 at LCCOMB_X15_Y7_N6
+G1L371 = G1L369 $ G1L370Q;
+
+
+--G1L800 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17214 at LCCOMB_X14_Y7_N2
+G1L800 = G1L596 & (G1L603) # !G1L596 & (G1L603 & G1_data1[10] # !G1L603 & (G1_data3[10]));
+
+
+--G1L801 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17215 at LCCOMB_X14_Y7_N22
+G1L801 = G1L800 & (G1_data2[10] # !G1L596) # !G1L800 & (G1L596 & G1_data4[10]);
+
+
+--G1L376 is pwn_top:inst9|shift_in_out64:inst1|shift_out[11]~17216 at LCCOMB_X15_Y7_N18
+G1L376 = G1L373 $ (H1L12 & G1L801 # !H1L12 & (G1L371));
+
+
+--G1L802 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17217 at LCCOMB_X20_Y9_N28
+G1L802 = H1_sel_counter[1] & (H1_sel_counter[0] & G1_data4[11] # !H1_sel_counter[0] & (G1_data3[11])) # !H1_sel_counter[1] & H1_sel_counter[0];
+
+
+--G1L803 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17218 at LCCOMB_X20_Y9_N6
+G1L803 = H1_sel_counter[1] & (G1L802) # !H1_sel_counter[1] & (G1L802 & (G1_data2[11]) # !G1L802 & G1_data1[11]);
+
+
+--G1_shift_in[8] is pwn_top:inst9|shift_in_out64:inst1|shift_in[8] at LCFF_X15_Y8_N15
+G1_shift_in[8] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[7],  ,  , VCC);
+
+
+--G1L366Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[9]~17219 at LCFF_X15_Y7_N11
+G1L366Q = DFFEAS(G1L368, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L367 is pwn_top:inst9|shift_in_out64:inst1|shift_out[9]~17220 at LCCOMB_X15_Y7_N0
+G1L367 = G1L365 $ G1L366Q;
+
+
+--G1L804 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17221 at LCCOMB_X15_Y6_N30
+G1L804 = G1L596 & (G1_data4[9] # G1L603) # !G1L596 & (G1_data3[9] & !G1L603);
+
+
+--G1L805 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17222 at LCCOMB_X15_Y6_N0
+G1L805 = G1L603 & (G1L804 & (G1_data2[9]) # !G1L804 & G1_data1[9]) # !G1L603 & (G1L804);
+
+
+--G1L372 is pwn_top:inst9|shift_in_out64:inst1|shift_out[10]~17223 at LCCOMB_X15_Y7_N26
+G1L372 = G1L369 $ (H1L12 & G1L805 # !H1L12 & (G1L367));
+
+
+--G1L806 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17224 at LCCOMB_X14_Y7_N24
+G1L806 = H1_sel_counter[0] & (!H1_sel_counter[1]) # !H1_sel_counter[0] & (H1_sel_counter[1] & (G1_data3[10]) # !H1_sel_counter[1] & G1_data1[10]);
+
+
+--G1L807 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17225 at LCCOMB_X14_Y7_N26
+G1L807 = H1_sel_counter[0] & (G1L806 & G1_data2[10] # !G1L806 & (G1_data4[10])) # !H1_sel_counter[0] & (G1L806);
+
+
+--G1_shift_in[7] is pwn_top:inst9|shift_in_out64:inst1|shift_in[7] at LCFF_X15_Y8_N7
+G1_shift_in[7] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[6],  ,  , VCC);
+
+
+--G1L362Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[8]~17226 at LCFF_X15_Y7_N13
+G1L362Q = DFFEAS(G1L364, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L363 is pwn_top:inst9|shift_in_out64:inst1|shift_out[8]~17227 at LCCOMB_X15_Y7_N2
+G1L363 = G1L361 $ G1L362Q;
+
+
+--G1L808 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17228 at LCCOMB_X14_Y5_N12
+G1L808 = G1L603 & (G1L596 # G1_data1[8]) # !G1L603 & !G1L596 & G1_data3[8];
+
+
+--G1L809 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17229 at LCCOMB_X14_Y5_N0
+G1L809 = G1L808 & (G1_data2[8] # !G1L596) # !G1L808 & (G1_data4[8] & G1L596);
+
+
+--G1L368 is pwn_top:inst9|shift_in_out64:inst1|shift_out[9]~17230 at LCCOMB_X15_Y7_N10
+G1L368 = G1L365 $ (H1L12 & G1L809 # !H1L12 & (G1L363));
+
+
+--G1L810 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17231 at LCCOMB_X15_Y6_N6
+G1L810 = H1_sel_counter[1] & (H1_sel_counter[0] & (G1_data4[9]) # !H1_sel_counter[0] & G1_data3[9]) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L811 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17232 at LCCOMB_X15_Y6_N10
+G1L811 = H1_sel_counter[1] & (G1L810) # !H1_sel_counter[1] & (G1L810 & (G1_data2[9]) # !G1L810 & G1_data1[9]);
+
+
+--G1_shift_in[6] is pwn_top:inst9|shift_in_out64:inst1|shift_in[6] at LCFF_X15_Y8_N29
+G1_shift_in[6] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[5],  ,  , VCC);
+
+
+--G1L358Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[7]~17233 at LCFF_X15_Y7_N29
+G1L358Q = DFFEAS(G1L360, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L359 is pwn_top:inst9|shift_in_out64:inst1|shift_out[7]~17234 at LCCOMB_X15_Y7_N30
+G1L359 = G1L357 $ G1L358Q;
+
+
+--G1L812 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17235 at LCCOMB_X18_Y5_N30
+G1L812 = G1L596 & (G1_data4[7] # G1L603) # !G1L596 & G1_data3[7] & (!G1L603);
+
+
+--G1L813 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17236 at LCCOMB_X18_Y5_N8
+G1L813 = G1L812 & (G1_data2[7] # !G1L603) # !G1L812 & G1_data1[7] & (G1L603);
+
+
+--G1L364 is pwn_top:inst9|shift_in_out64:inst1|shift_out[8]~17237 at LCCOMB_X15_Y7_N12
+G1L364 = G1L361 $ (H1L12 & G1L813 # !H1L12 & (G1L359));
+
+
+--G1L814 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17238 at LCCOMB_X14_Y5_N2
+G1L814 = H1_sel_counter[0] & !H1_sel_counter[1] # !H1_sel_counter[0] & (H1_sel_counter[1] & G1_data3[8] # !H1_sel_counter[1] & (G1_data1[8]));
+
+
+--G1L815 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17239 at LCCOMB_X14_Y5_N10
+G1L815 = H1_sel_counter[0] & (G1L814 & G1_data2[8] # !G1L814 & (G1_data4[8])) # !H1_sel_counter[0] & (G1L814);
+
+
+--G1_shift_in[5] is pwn_top:inst9|shift_in_out64:inst1|shift_in[5] at LCFF_X15_Y8_N27
+G1_shift_in[5] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[4],  ,  , VCC);
+
+
+--G1L354Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[6]~17240 at LCFF_X15_Y9_N19
+G1L354Q = DFFEAS(G1L356, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L355 is pwn_top:inst9|shift_in_out64:inst1|shift_out[6]~17241 at LCCOMB_X15_Y7_N22
+G1L355 = G1L354Q $ G1L353;
+
+
+--G1L816 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17242 at LCCOMB_X19_Y6_N12
+G1L816 = G1L596 & (G1L603) # !G1L596 & (G1L603 & (G1_data1[6]) # !G1L603 & G1_data3[6]);
+
+
+--G1L817 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17243 at LCCOMB_X19_Y6_N0
+G1L817 = G1L596 & (G1L816 & (G1_data2[6]) # !G1L816 & G1_data4[6]) # !G1L596 & (G1L816);
+
+
+--G1L360 is pwn_top:inst9|shift_in_out64:inst1|shift_out[7]~17244 at LCCOMB_X15_Y7_N28
+G1L360 = G1L357 $ (H1L12 & G1L817 # !H1L12 & (G1L355));
+
+
+--G1L818 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17245 at LCCOMB_X18_Y5_N28
+G1L818 = H1_sel_counter[1] & (H1_sel_counter[0] & G1_data4[7] # !H1_sel_counter[0] & (G1_data3[7])) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L819 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17246 at LCCOMB_X18_Y5_N10
+G1L819 = H1_sel_counter[1] & (G1L818) # !H1_sel_counter[1] & (G1L818 & (G1_data2[7]) # !G1L818 & G1_data1[7]);
+
+
+--G1_shift_in[4] is pwn_top:inst9|shift_in_out64:inst1|shift_in[4] at LCFF_X15_Y8_N19
+G1_shift_in[4] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[3],  ,  , VCC);
+
+
+--G1L350Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[5]~17247 at LCFF_X15_Y9_N23
+G1L350Q = DFFEAS(G1L352, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L351 is pwn_top:inst9|shift_in_out64:inst1|shift_out[5]~17248 at LCCOMB_X15_Y9_N30
+G1L351 = G1L349 $ G1L350Q;
+
+
+--G1L820 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17249 at LCCOMB_X14_Y9_N6
+G1L820 = G1L603 & (G1L596) # !G1L603 & (G1L596 & (G1_data4[5]) # !G1L596 & G1_data3[5]);
+
+
+--G1L821 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17250 at LCCOMB_X14_Y9_N24
+G1L821 = G1L820 & (G1_data2[5] # !G1L603) # !G1L820 & G1L603 & G1_data1[5];
+
+
+--G1L356 is pwn_top:inst9|shift_in_out64:inst1|shift_out[6]~17251 at LCCOMB_X15_Y9_N18
+G1L356 = G1L353 $ (H1L12 & G1L821 # !H1L12 & (G1L351));
+
+
+--G1L822 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17252 at LCCOMB_X19_Y6_N30
+G1L822 = H1_sel_counter[0] & (!H1_sel_counter[1]) # !H1_sel_counter[0] & (H1_sel_counter[1] & G1_data3[6] # !H1_sel_counter[1] & (G1_data1[6]));
+
+
+--G1L823 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17253 at LCCOMB_X19_Y6_N22
+G1L823 = H1_sel_counter[0] & (G1L822 & (G1_data2[6]) # !G1L822 & G1_data4[6]) # !H1_sel_counter[0] & (G1L822);
+
+
+--G1_shift_in[3] is pwn_top:inst9|shift_in_out64:inst1|shift_in[3] at LCFF_X15_Y8_N13
+G1_shift_in[3] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[2],  ,  , VCC);
+
+
+--G1L346Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[4]~17254 at LCFF_X15_Y9_N29
+G1L346Q = DFFEAS(G1L348, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L347 is pwn_top:inst9|shift_in_out64:inst1|shift_out[4]~17255 at LCCOMB_X15_Y9_N24
+G1L347 = G1L345 $ G1L346Q;
+
+
+--G1L824 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17256 at LCCOMB_X14_Y9_N28
+G1L824 = G1L596 & (G1L603) # !G1L596 & (G1L603 & G1_data1[4] # !G1L603 & (G1_data3[4]));
+
+
+--G1L825 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17257 at LCCOMB_X14_Y9_N16
+G1L825 = G1L596 & (G1L824 & G1_data2[4] # !G1L824 & (G1_data4[4])) # !G1L596 & (G1L824);
+
+
+--G1L352 is pwn_top:inst9|shift_in_out64:inst1|shift_out[5]~17258 at LCCOMB_X15_Y9_N22
+G1L352 = G1L349 $ (H1L12 & (G1L825) # !H1L12 & G1L347);
+
+
+--G1L826 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17259 at LCCOMB_X14_Y9_N12
+G1L826 = H1_sel_counter[1] & (H1_sel_counter[0] & (G1_data4[5]) # !H1_sel_counter[0] & G1_data3[5]) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L827 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17260 at LCCOMB_X14_Y9_N2
+G1L827 = G1L826 & (G1_data2[5] # H1_sel_counter[1]) # !G1L826 & G1_data1[5] & (!H1_sel_counter[1]);
+
+
+--G1_shift_in[2] is pwn_top:inst9|shift_in_out64:inst1|shift_in[2] at LCFF_X15_Y8_N25
+G1_shift_in[2] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[1],  ,  , VCC);
+
+
+--G1L342Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[3]~17261 at LCFF_X15_Y9_N13
+G1L342Q = DFFEAS(G1L344, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L343 is pwn_top:inst9|shift_in_out64:inst1|shift_out[3]~17262 at LCCOMB_X15_Y9_N26
+G1L343 = G1L341 $ G1L342Q;
+
+
+--G1L828 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17263 at LCCOMB_X14_Y9_N22
+G1L828 = G1L596 & (G1_data4[3] # G1L603) # !G1L596 & G1_data3[3] & (!G1L603);
+
+
+--G1L829 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17264 at LCCOMB_X14_Y9_N14
+G1L829 = G1L603 & (G1L828 & (G1_data2[3]) # !G1L828 & G1_data1[3]) # !G1L603 & (G1L828);
+
+
+--G1L348 is pwn_top:inst9|shift_in_out64:inst1|shift_out[4]~17265 at LCCOMB_X15_Y9_N28
+G1L348 = G1L345 $ (H1L12 & G1L829 # !H1L12 & (G1L343));
+
+
+--G1L830 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17266 at LCCOMB_X14_Y9_N0
+G1L830 = H1_sel_counter[1] & (G1_data3[4] & !H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[4] # H1_sel_counter[0]);
+
+
+--G1L831 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17267 at LCCOMB_X14_Y9_N18
+G1L831 = G1L830 & (G1_data2[4] # !H1_sel_counter[0]) # !G1L830 & (G1_data4[4] & H1_sel_counter[0]);
+
+
+--G1_shift_in[1] is pwn_top:inst9|shift_in_out64:inst1|shift_in[1] at LCFF_X15_Y8_N5
+G1_shift_in[1] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , G1_shift_in[0],  ,  , VCC);
+
+
+--G1L338Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[2]~17268 at LCFF_X15_Y9_N3
+G1L338Q = DFFEAS(G1L340, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L339 is pwn_top:inst9|shift_in_out64:inst1|shift_out[2]~17269 at LCCOMB_X15_Y9_N16
+G1L339 = G1L337 $ G1L338Q;
+
+
+--G1L832 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17270 at LCCOMB_X15_Y10_N10
+G1L832 = G1L596 & (G1L603) # !G1L596 & (G1L603 & (G1_data1[2]) # !G1L603 & G1_data3[2]);
+
+
+--G1L833 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17271 at LCCOMB_X15_Y10_N6
+G1L833 = G1L596 & (G1L832 & (G1_data2[2]) # !G1L832 & G1_data4[2]) # !G1L596 & (G1L832);
+
+
+--G1L344 is pwn_top:inst9|shift_in_out64:inst1|shift_out[3]~17272 at LCCOMB_X15_Y9_N12
+G1L344 = G1L341 $ (H1L12 & (G1L833) # !H1L12 & G1L339);
+
+
+--G1L834 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17273 at LCCOMB_X14_Y9_N8
+G1L834 = H1_sel_counter[1] & (H1_sel_counter[0] & (G1_data4[3]) # !H1_sel_counter[0] & G1_data3[3]) # !H1_sel_counter[1] & (H1_sel_counter[0]);
+
+
+--G1L835 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17274 at LCCOMB_X14_Y6_N10
+G1L835 = G1L834 & (H1_sel_counter[1] # G1_data2[3]) # !G1L834 & !H1_sel_counter[1] & (G1_data1[3]);
+
+
+--G1_shift_in[0] is pwn_top:inst9|shift_in_out64:inst1|shift_in[0] at LCFF_X15_Y8_N9
+G1_shift_in[0] = DFFEAS(UNCONNECTED_DATAIN, data_in6,  ,  ,  , data_in7,  ,  , VCC);
+
+
+--G1L334Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[1]~17275 at LCFF_X15_Y9_N11
+G1L334Q = DFFEAS(G1L336, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L335 is pwn_top:inst9|shift_in_out64:inst1|shift_out[1]~17276 at LCCOMB_X15_Y9_N0
+G1L335 = G1L333 $ G1L334Q;
+
+
+--G1L836 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17277 at LCCOMB_X15_Y10_N18
+G1L836 = G1L596 & (G1_data4[1] # G1L603) # !G1L596 & G1_data3[1] & (!G1L603);
+
+
+--G1L837 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17278 at LCCOMB_X15_Y10_N16
+G1L837 = G1L603 & (G1L836 & G1_data2[1] # !G1L836 & (G1_data1[1])) # !G1L603 & (G1L836);
+
+
+--G1L340 is pwn_top:inst9|shift_in_out64:inst1|shift_out[2]~17279 at LCCOMB_X15_Y9_N2
+G1L340 = G1L337 $ (H1L12 & G1L837 # !H1L12 & (G1L335));
+
+
+--G1L838 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17280 at LCCOMB_X15_Y10_N30
+G1L838 = H1_sel_counter[0] & (!H1_sel_counter[1]) # !H1_sel_counter[0] & (H1_sel_counter[1] & (G1_data3[2]) # !H1_sel_counter[1] & G1_data1[2]);
+
+
+--G1L839 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17281 at LCCOMB_X15_Y10_N20
+G1L839 = H1_sel_counter[0] & (G1L838 & G1_data2[2] # !G1L838 & (G1_data4[2])) # !H1_sel_counter[0] & (G1L838);
+
+
+--G1L331Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[0]~17282 at LCFF_X17_Y9_N5
+G1L331Q = DFFEAS(G1L330, GLOBAL(H1L10), !GLOBAL(H1L13),  ,  ,  ,  ,  ,  );
+
+
+--G1L332 is pwn_top:inst9|shift_in_out64:inst1|shift_out[0]~17283 at LCCOMB_X17_Y9_N8
+G1L332 = G1L331Q $ G1L330;
+
+
+--G1L840 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17284 at LCCOMB_X15_Y10_N26
+G1L840 = G1L596 & (G1L603) # !G1L596 & (G1L603 & (G1_data1[0]) # !G1L603 & G1_data3[0]);
+
+
+--G1L841 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17285 at LCCOMB_X15_Y10_N22
+G1L841 = G1L840 & (G1_data2[0] # !G1L596) # !G1L840 & (G1L596 & G1_data4[0]);
+
+
+--G1L336 is pwn_top:inst9|shift_in_out64:inst1|shift_out[1]~17286 at LCCOMB_X15_Y9_N10
+G1L336 = G1L333 $ (H1L12 & G1L841 # !H1L12 & (G1L332));
+
+
+--G1L842 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17287 at LCCOMB_X15_Y10_N28
+G1L842 = H1_sel_counter[0] & (G1_data4[1] # !H1_sel_counter[1]) # !H1_sel_counter[0] & (G1_data3[1] & H1_sel_counter[1]);
+
+
+--G1L843 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17288 at LCCOMB_X15_Y10_N12
+G1L843 = H1_sel_counter[1] & G1L842 # !H1_sel_counter[1] & (G1L842 & (G1_data2[1]) # !G1L842 & G1_data1[1]);
+
+
+--G1L844 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17289 at LCCOMB_X17_Y9_N24
+G1L844 = H1_sel_counter[1] & G1_data3[0] & (!H1_sel_counter[0]) # !H1_sel_counter[1] & (G1_data1[0] # H1_sel_counter[0]);
+
+
+--G1L845 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17290 at LCCOMB_X17_Y9_N6
+G1L845 = G1L844 & (G1_data2[0] # !H1_sel_counter[0]) # !G1L844 & (G1_data4[0] & H1_sel_counter[0]);
+
+
+--H1L3 is pwn_top:inst9|pwm_control:inst2|counter[0]~38 at LCCOMB_X15_Y11_N8
+H1L3 = !H1_counter[0];
+
+
+--G1_data2[63] is pwn_top:inst9|shift_in_out64:inst1|data2[63] at LCCOMB_X18_Y10_N20
+G1_data2[63] = GLOBAL(G1L260) & G1_shift_in[63] # !GLOBAL(G1L260) & (G1_data2[63]);
+
+
+--G1L588 is pwn_top:inst9|shift_in_out64:inst1|shift_out[63]~912 at LCCOMB_X19_Y9_N4
+G1L588 = GLOBAL(H1L13) & G1L598 # !GLOBAL(H1L13) & (G1L588);
+
+
+--G1_data4[63] is pwn_top:inst9|shift_in_out64:inst1|data4[63] at LCCOMB_X18_Y10_N16
+G1_data4[63] = GLOBAL(G1L264) & G1_shift_in[63] # !GLOBAL(G1L264) & (G1_data4[63]);
+
+
+--G1_data3[63] is pwn_top:inst9|shift_in_out64:inst1|data3[63] at LCCOMB_X18_Y10_N0
+G1_data3[63] = GLOBAL(G1L262) & G1_shift_in[63] # !GLOBAL(G1L262) & (G1_data3[63]);
+
+
+--G1_data4[62] is pwn_top:inst9|shift_in_out64:inst1|data4[62] at LCCOMB_X18_Y8_N20
+G1_data4[62] = GLOBAL(G1L264) & G1_shift_in[62] # !GLOBAL(G1L264) & (G1_data4[62]);
+
+
+--G1_data3[62] is pwn_top:inst9|shift_in_out64:inst1|data3[62] at LCCOMB_X18_Y8_N30
+G1_data3[62] = GLOBAL(G1L262) & (G1_shift_in[62]) # !GLOBAL(G1L262) & G1_data3[62];
+
+
+--G1_data1[62] is pwn_top:inst9|shift_in_out64:inst1|data1[62] at LCCOMB_X18_Y8_N26
+G1_data1[62] = GLOBAL(G1L258) & G1_shift_in[62] # !GLOBAL(G1L258) & (G1_data1[62]);
+
+
+--G1L578 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~924 at LCCOMB_X19_Y9_N20
+G1L578 = GLOBAL(H1L13) & G1L600 # !GLOBAL(H1L13) & (G1L578);
+
+
+--G1_data4[61] is pwn_top:inst9|shift_in_out64:inst1|data4[61] at LCCOMB_X18_Y8_N6
+G1_data4[61] = GLOBAL(G1L264) & G1_shift_in[61] # !GLOBAL(G1L264) & (G1_data4[61]);
+
+
+--G1_data2[61] is pwn_top:inst9|shift_in_out64:inst1|data2[61] at LCCOMB_X17_Y7_N12
+G1_data2[61] = GLOBAL(G1L260) & (G1_shift_in[61]) # !GLOBAL(G1L260) & G1_data2[61];
+
+
+--G1_data1[61] is pwn_top:inst9|shift_in_out64:inst1|data1[61] at LCCOMB_X18_Y8_N18
+G1_data1[61] = GLOBAL(G1L258) & G1_shift_in[61] # !GLOBAL(G1L258) & (G1_data1[61]);
+
+
+--G1L572 is pwn_top:inst9|shift_in_out64:inst1|shift_out[61]~936 at LCCOMB_X19_Y9_N24
+G1L572 = GLOBAL(H1L13) & G1L602 # !GLOBAL(H1L13) & (G1L572);
+
+
+--G1L569 is pwn_top:inst9|shift_in_out64:inst1|shift_out[60]~948 at LCCOMB_X19_Y9_N8
+G1L569 = GLOBAL(H1L13) & G1L607 # !GLOBAL(H1L13) & (G1L569);
+
+
+--G1_data1[60] is pwn_top:inst9|shift_in_out64:inst1|data1[60] at LCCOMB_X18_Y8_N22
+G1_data1[60] = GLOBAL(G1L258) & G1_shift_in[60] # !GLOBAL(G1L258) & (G1_data1[60]);
+
+
+--G1_data2[60] is pwn_top:inst9|shift_in_out64:inst1|data2[60] at LCCOMB_X24_Y6_N18
+G1_data2[60] = GLOBAL(G1L260) & G1_shift_in[60] # !GLOBAL(G1L260) & (G1_data2[60]);
+
+
+--G1_data3[60] is pwn_top:inst9|shift_in_out64:inst1|data3[60] at LCCOMB_X18_Y8_N14
+G1_data3[60] = GLOBAL(G1L262) & G1_shift_in[60] # !GLOBAL(G1L262) & (G1_data3[60]);
+
+
+--G1L565 is pwn_top:inst9|shift_in_out64:inst1|shift_out[59]~960 at LCCOMB_X19_Y9_N14
+G1L565 = GLOBAL(H1L13) & G1L611 # !GLOBAL(H1L13) & (G1L565);
+
+
+--G1_data1[59] is pwn_top:inst9|shift_in_out64:inst1|data1[59] at LCCOMB_X25_Y10_N30
+G1_data1[59] = GLOBAL(G1L258) & (G1_shift_in[59]) # !GLOBAL(G1L258) & G1_data1[59];
+
+
+--G1_data4[59] is pwn_top:inst9|shift_in_out64:inst1|data4[59] at LCCOMB_X25_Y9_N2
+G1_data4[59] = GLOBAL(G1L264) & (G1_shift_in[59]) # !GLOBAL(G1L264) & G1_data4[59];
+
+
+--G1_data3[59] is pwn_top:inst9|shift_in_out64:inst1|data3[59] at LCCOMB_X24_Y10_N0
+G1_data3[59] = GLOBAL(G1L262) & G1_shift_in[59] # !GLOBAL(G1L262) & (G1_data3[59]);
+
+
+--G1_data2[59] is pwn_top:inst9|shift_in_out64:inst1|data2[59] at LCCOMB_X24_Y10_N8
+G1_data2[59] = GLOBAL(G1L260) & G1_shift_in[59] # !GLOBAL(G1L260) & (G1_data2[59]);
+
+
+--G1L561 is pwn_top:inst9|shift_in_out64:inst1|shift_out[58]~972 at LCCOMB_X20_Y10_N24
+G1L561 = GLOBAL(H1L13) & G1L615 # !GLOBAL(H1L13) & (G1L561);
+
+
+--G1_data4[58] is pwn_top:inst9|shift_in_out64:inst1|data4[58] at LCCOMB_X25_Y10_N8
+G1_data4[58] = GLOBAL(G1L264) & (G1_shift_in[58]) # !GLOBAL(G1L264) & G1_data4[58];
+
+
+--G1_data1[58] is pwn_top:inst9|shift_in_out64:inst1|data1[58] at LCCOMB_X24_Y10_N4
+G1_data1[58] = GLOBAL(G1L258) & G1_shift_in[58] # !GLOBAL(G1L258) & (G1_data1[58]);
+
+
+--G1_data3[58] is pwn_top:inst9|shift_in_out64:inst1|data3[58] at LCCOMB_X24_Y10_N22
+G1_data3[58] = GLOBAL(G1L262) & (G1_shift_in[58]) # !GLOBAL(G1L262) & G1_data3[58];
+
+
+--G1_data2[58] is pwn_top:inst9|shift_in_out64:inst1|data2[58] at LCCOMB_X24_Y9_N0
+G1_data2[58] = GLOBAL(G1L260) & G1_shift_in[58] # !GLOBAL(G1L260) & (G1_data2[58]);
+
+
+--G1L557 is pwn_top:inst9|shift_in_out64:inst1|shift_out[57]~984 at LCCOMB_X20_Y10_N8
+G1L557 = GLOBAL(H1L13) & G1L619 # !GLOBAL(H1L13) & (G1L557);
+
+
+--G1_data1[57] is pwn_top:inst9|shift_in_out64:inst1|data1[57] at LCCOMB_X25_Y10_N24
+G1_data1[57] = GLOBAL(G1L258) & (G1_shift_in[57]) # !GLOBAL(G1L258) & G1_data1[57];
+
+
+--G1_data4[57] is pwn_top:inst9|shift_in_out64:inst1|data4[57] at LCCOMB_X19_Y12_N12
+G1_data4[57] = GLOBAL(G1L264) & (G1_shift_in[57]) # !GLOBAL(G1L264) & G1_data4[57];
+
+
+--G1_data3[57] is pwn_top:inst9|shift_in_out64:inst1|data3[57] at LCCOMB_X19_Y10_N26
+G1_data3[57] = GLOBAL(G1L262) & (G1_shift_in[57]) # !GLOBAL(G1L262) & G1_data3[57];
+
+
+--G1_data2[57] is pwn_top:inst9|shift_in_out64:inst1|data2[57] at LCCOMB_X19_Y10_N4
+G1_data2[57] = GLOBAL(G1L260) & G1_shift_in[57] # !GLOBAL(G1L260) & (G1_data2[57]);
+
+
+--G1L553 is pwn_top:inst9|shift_in_out64:inst1|shift_out[56]~996 at LCCOMB_X20_Y10_N20
+G1L553 = GLOBAL(H1L13) & G1L623 # !GLOBAL(H1L13) & (G1L553);
+
+
+--G1_data4[56] is pwn_top:inst9|shift_in_out64:inst1|data4[56] at LCCOMB_X25_Y10_N6
+G1_data4[56] = GLOBAL(G1L264) & (G1_shift_in[56]) # !GLOBAL(G1L264) & G1_data4[56];
+
+
+--G1_data1[56] is pwn_top:inst9|shift_in_out64:inst1|data1[56] at LCCOMB_X19_Y10_N8
+G1_data1[56] = GLOBAL(G1L258) & G1_shift_in[56] # !GLOBAL(G1L258) & (G1_data1[56]);
+
+
+--G1_data3[56] is pwn_top:inst9|shift_in_out64:inst1|data3[56] at LCCOMB_X19_Y10_N22
+G1_data3[56] = GLOBAL(G1L262) & (G1_shift_in[56]) # !GLOBAL(G1L262) & G1_data3[56];
+
+
+--G1_data2[56] is pwn_top:inst9|shift_in_out64:inst1|data2[56] at LCCOMB_X25_Y8_N8
+G1_data2[56] = GLOBAL(G1L260) & G1_shift_in[56] # !GLOBAL(G1L260) & (G1_data2[56]);
+
+
+--G1L549 is pwn_top:inst9|shift_in_out64:inst1|shift_out[55]~1008 at LCCOMB_X20_Y10_N4
+G1L549 = GLOBAL(H1L13) & G1L627 # !GLOBAL(H1L13) & (G1L549);
+
+
+--G1_data1[55] is pwn_top:inst9|shift_in_out64:inst1|data1[55] at LCCOMB_X25_Y10_N4
+G1_data1[55] = GLOBAL(G1L258) & (G1_shift_in[55]) # !GLOBAL(G1L258) & G1_data1[55];
+
+
+--G1_data4[55] is pwn_top:inst9|shift_in_out64:inst1|data4[55] at LCCOMB_X21_Y10_N20
+G1_data4[55] = GLOBAL(G1L264) & G1_shift_in[55] # !GLOBAL(G1L264) & (G1_data4[55]);
+
+
+--G1_data3[55] is pwn_top:inst9|shift_in_out64:inst1|data3[55] at LCCOMB_X21_Y10_N4
+G1_data3[55] = GLOBAL(G1L262) & G1_shift_in[55] # !GLOBAL(G1L262) & (G1_data3[55]);
+
+
+--G1_data2[55] is pwn_top:inst9|shift_in_out64:inst1|data2[55] at LCCOMB_X21_Y10_N14
+G1_data2[55] = GLOBAL(G1L260) & G1_shift_in[55] # !GLOBAL(G1L260) & (G1_data2[55]);
+
+
+--G1L545 is pwn_top:inst9|shift_in_out64:inst1|shift_out[54]~1020 at LCCOMB_X20_Y10_N14
+G1L545 = GLOBAL(H1L13) & G1L631 # !GLOBAL(H1L13) & (G1L545);
+
+
+--G1_data4[54] is pwn_top:inst9|shift_in_out64:inst1|data4[54] at LCCOMB_X25_Y10_N0
+G1_data4[54] = GLOBAL(G1L264) & (G1_shift_in[54]) # !GLOBAL(G1L264) & G1_data4[54];
+
+
+--G1_data1[54] is pwn_top:inst9|shift_in_out64:inst1|data1[54] at LCCOMB_X24_Y10_N24
+G1_data1[54] = GLOBAL(G1L258) & (G1_shift_in[54]) # !GLOBAL(G1L258) & G1_data1[54];
+
+
+--G1_data3[54] is pwn_top:inst9|shift_in_out64:inst1|data3[54] at LCCOMB_X24_Y10_N14
+G1_data3[54] = GLOBAL(G1L262) & G1_shift_in[54] # !GLOBAL(G1L262) & (G1_data3[54]);
+
+
+--G1_data2[54] is pwn_top:inst9|shift_in_out64:inst1|data2[54] at LCCOMB_X24_Y10_N20
+G1_data2[54] = GLOBAL(G1L260) & G1_shift_in[54] # !GLOBAL(G1L260) & (G1_data2[54]);
+
+
+--G1L541 is pwn_top:inst9|shift_in_out64:inst1|shift_out[53]~1032 at LCCOMB_X21_Y11_N24
+G1L541 = GLOBAL(H1L13) & G1L635 # !GLOBAL(H1L13) & (G1L541);
+
+
+--G1_data1[53] is pwn_top:inst9|shift_in_out64:inst1|data1[53] at LCCOMB_X25_Y10_N28
+G1_data1[53] = GLOBAL(G1L258) & (G1_shift_in[53]) # !GLOBAL(G1L258) & G1_data1[53];
+
+
+--G1_data4[53] is pwn_top:inst9|shift_in_out64:inst1|data4[53] at LCCOMB_X22_Y10_N4
+G1_data4[53] = GLOBAL(G1L264) & G1_shift_in[53] # !GLOBAL(G1L264) & (G1_data4[53]);
+
+
+--G1_data3[53] is pwn_top:inst9|shift_in_out64:inst1|data3[53] at LCCOMB_X22_Y10_N28
+G1_data3[53] = GLOBAL(G1L262) & G1_shift_in[53] # !GLOBAL(G1L262) & (G1_data3[53]);
+
+
+--G1_data2[53] is pwn_top:inst9|shift_in_out64:inst1|data2[53] at LCCOMB_X22_Y10_N18
+G1_data2[53] = GLOBAL(G1L260) & (G1_shift_in[53]) # !GLOBAL(G1L260) & G1_data2[53];
+
+
+--G1L537 is pwn_top:inst9|shift_in_out64:inst1|shift_out[52]~1044 at LCCOMB_X21_Y11_N20
+G1L537 = GLOBAL(H1L13) & G1L639 # !GLOBAL(H1L13) & (G1L537);
+
+
+--G1_data4[52] is pwn_top:inst9|shift_in_out64:inst1|data4[52] at LCCOMB_X25_Y10_N22
+G1_data4[52] = GLOBAL(G1L264) & (G1_shift_in[52]) # !GLOBAL(G1L264) & G1_data4[52];
+
+
+--G1_data1[52] is pwn_top:inst9|shift_in_out64:inst1|data1[52] at LCCOMB_X22_Y11_N4
+G1_data1[52] = GLOBAL(G1L258) & G1_shift_in[52] # !GLOBAL(G1L258) & (G1_data1[52]);
+
+
+--G1_data3[52] is pwn_top:inst9|shift_in_out64:inst1|data3[52] at LCCOMB_X22_Y11_N12
+G1_data3[52] = GLOBAL(G1L262) & (G1_shift_in[52]) # !GLOBAL(G1L262) & G1_data3[52];
+
+
+--G1_data2[52] is pwn_top:inst9|shift_in_out64:inst1|data2[52] at LCCOMB_X22_Y11_N10
+G1_data2[52] = GLOBAL(G1L260) & (G1_shift_in[52]) # !GLOBAL(G1L260) & G1_data2[52];
+
+
+--G1L533 is pwn_top:inst9|shift_in_out64:inst1|shift_out[51]~1056 at LCCOMB_X21_Y11_N14
+G1L533 = GLOBAL(H1L13) & G1L643 # !GLOBAL(H1L13) & (G1L533);
+
+
+--G1_data1[51] is pwn_top:inst9|shift_in_out64:inst1|data1[51] at LCCOMB_X25_Y10_N18
+G1_data1[51] = GLOBAL(G1L258) & (G1_shift_in[51]) # !GLOBAL(G1L258) & G1_data1[51];
+
+
+--G1_data4[51] is pwn_top:inst9|shift_in_out64:inst1|data4[51] at LCCOMB_X22_Y10_N0
+G1_data4[51] = GLOBAL(G1L264) & G1_shift_in[51] # !GLOBAL(G1L264) & (G1_data4[51]);
+
+
+--G1_data3[51] is pwn_top:inst9|shift_in_out64:inst1|data3[51] at LCCOMB_X22_Y10_N20
+G1_data3[51] = GLOBAL(G1L262) & G1_shift_in[51] # !GLOBAL(G1L262) & (G1_data3[51]);
+
+
+--G1_data2[51] is pwn_top:inst9|shift_in_out64:inst1|data2[51] at LCCOMB_X22_Y10_N12
+G1_data2[51] = GLOBAL(G1L260) & G1_shift_in[51] # !GLOBAL(G1L260) & (G1_data2[51]);
+
+
+--G1L529 is pwn_top:inst9|shift_in_out64:inst1|shift_out[50]~1068 at LCCOMB_X21_Y11_N8
+G1L529 = GLOBAL(H1L13) & G1L647 # !GLOBAL(H1L13) & (G1L529);
+
+
+--G1_data4[50] is pwn_top:inst9|shift_in_out64:inst1|data4[50] at LCCOMB_X25_Y10_N26
+G1_data4[50] = GLOBAL(G1L264) & (G1_shift_in[50]) # !GLOBAL(G1L264) & G1_data4[50];
+
+
+--G1_data1[50] is pwn_top:inst9|shift_in_out64:inst1|data1[50] at LCCOMB_X21_Y12_N22
+G1_data1[50] = GLOBAL(G1L258) & (G1_shift_in[50]) # !GLOBAL(G1L258) & G1_data1[50];
+
+
+--G1_data3[50] is pwn_top:inst9|shift_in_out64:inst1|data3[50] at LCCOMB_X21_Y9_N20
+G1_data3[50] = GLOBAL(G1L262) & G1_shift_in[50] # !GLOBAL(G1L262) & (G1_data3[50]);
+
+
+--G1_data2[50] is pwn_top:inst9|shift_in_out64:inst1|data2[50] at LCCOMB_X21_Y9_N10
+G1_data2[50] = GLOBAL(G1L260) & (G1_shift_in[50]) # !GLOBAL(G1L260) & G1_data2[50];
+
+
+--G1L525 is pwn_top:inst9|shift_in_out64:inst1|shift_out[49]~1080 at LCCOMB_X21_Y11_N4
+G1L525 = GLOBAL(H1L13) & G1L651 # !GLOBAL(H1L13) & (G1L525);
+
+
+--G1_data1[49] is pwn_top:inst9|shift_in_out64:inst1|data1[49] at LCCOMB_X25_Y10_N2
+G1_data1[49] = GLOBAL(G1L258) & (G1_shift_in[49]) # !GLOBAL(G1L258) & G1_data1[49];
+
+
+--G1_data4[49] is pwn_top:inst9|shift_in_out64:inst1|data4[49] at LCCOMB_X21_Y8_N24
+G1_data4[49] = GLOBAL(G1L264) & G1_shift_in[49] # !GLOBAL(G1L264) & (G1_data4[49]);
+
+
+--G1_data3[49] is pwn_top:inst9|shift_in_out64:inst1|data3[49] at LCCOMB_X21_Y8_N4
+G1_data3[49] = GLOBAL(G1L262) & G1_shift_in[49] # !GLOBAL(G1L262) & (G1_data3[49]);
+
+
+--G1_data2[49] is pwn_top:inst9|shift_in_out64:inst1|data2[49] at LCCOMB_X21_Y8_N8
+G1_data2[49] = GLOBAL(G1L260) & G1_shift_in[49] # !GLOBAL(G1L260) & (G1_data2[49]);
+
+
+--G1L521 is pwn_top:inst9|shift_in_out64:inst1|shift_out[48]~1092 at LCCOMB_X24_Y8_N4
+G1L521 = GLOBAL(H1L13) & G1L655 # !GLOBAL(H1L13) & (G1L521);
+
+
+--G1_data4[48] is pwn_top:inst9|shift_in_out64:inst1|data4[48] at LCCOMB_X25_Y10_N12
+G1_data4[48] = GLOBAL(G1L264) & (G1_shift_in[48]) # !GLOBAL(G1L264) & G1_data4[48];
+
+
+--G1_data1[48] is pwn_top:inst9|shift_in_out64:inst1|data1[48] at LCCOMB_X24_Y11_N4
+G1_data1[48] = GLOBAL(G1L258) & G1_shift_in[48] # !GLOBAL(G1L258) & (G1_data1[48]);
+
+
+--G1_data3[48] is pwn_top:inst9|shift_in_out64:inst1|data3[48] at LCCOMB_X24_Y11_N24
+G1_data3[48] = GLOBAL(G1L262) & G1_shift_in[48] # !GLOBAL(G1L262) & (G1_data3[48]);
+
+
+--G1_data2[48] is pwn_top:inst9|shift_in_out64:inst1|data2[48] at LCCOMB_X24_Y11_N12
+G1_data2[48] = GLOBAL(G1L260) & (G1_shift_in[48]) # !GLOBAL(G1L260) & G1_data2[48];
+
+
+--G1L517 is pwn_top:inst9|shift_in_out64:inst1|shift_out[47]~1104 at LCCOMB_X24_Y8_N20
+G1L517 = GLOBAL(H1L13) & G1L659 # !GLOBAL(H1L13) & (G1L517);
+
+
+--G1_data1[47] is pwn_top:inst9|shift_in_out64:inst1|data1[47] at LCCOMB_X21_Y7_N6
+G1_data1[47] = GLOBAL(G1L258) & (G1_shift_in[47]) # !GLOBAL(G1L258) & G1_data1[47];
+
+
+--G1_data4[47] is pwn_top:inst9|shift_in_out64:inst1|data4[47] at LCCOMB_X22_Y10_N6
+G1_data4[47] = GLOBAL(G1L264) & G1_shift_in[47] # !GLOBAL(G1L264) & (G1_data4[47]);
+
+
+--G1_data3[47] is pwn_top:inst9|shift_in_out64:inst1|data3[47] at LCCOMB_X20_Y11_N0
+G1_data3[47] = GLOBAL(G1L262) & G1_shift_in[47] # !GLOBAL(G1L262) & (G1_data3[47]);
+
+
+--G1_data2[47] is pwn_top:inst9|shift_in_out64:inst1|data2[47] at LCCOMB_X20_Y11_N16
+G1_data2[47] = GLOBAL(G1L260) & G1_shift_in[47] # !GLOBAL(G1L260) & (G1_data2[47]);
+
+
+--G1L513 is pwn_top:inst9|shift_in_out64:inst1|shift_out[46]~1116 at LCCOMB_X24_Y8_N14
+G1L513 = GLOBAL(H1L13) & G1L663 # !GLOBAL(H1L13) & (G1L513);
+
+
+--G1_data4[46] is pwn_top:inst9|shift_in_out64:inst1|data4[46] at LCCOMB_X21_Y7_N26
+G1_data4[46] = GLOBAL(G1L264) & (G1_shift_in[46]) # !GLOBAL(G1L264) & G1_data4[46];
+
+
+--G1_data1[46] is pwn_top:inst9|shift_in_out64:inst1|data1[46] at LCCOMB_X24_Y7_N26
+G1_data1[46] = GLOBAL(G1L258) & (G1_shift_in[46]) # !GLOBAL(G1L258) & G1_data1[46];
+
+
+--G1_data3[46] is pwn_top:inst9|shift_in_out64:inst1|data3[46] at LCCOMB_X22_Y7_N16
+G1_data3[46] = GLOBAL(G1L262) & G1_shift_in[46] # !GLOBAL(G1L262) & (G1_data3[46]);
+
+
+--G1_data2[46] is pwn_top:inst9|shift_in_out64:inst1|data2[46] at LCCOMB_X22_Y7_N14
+G1_data2[46] = GLOBAL(G1L260) & G1_shift_in[46] # !GLOBAL(G1L260) & (G1_data2[46]);
+
+
+--G1L509 is pwn_top:inst9|shift_in_out64:inst1|shift_out[45]~1128 at LCCOMB_X24_Y8_N16
+G1L509 = GLOBAL(H1L13) & G1L667 # !GLOBAL(H1L13) & (G1L509);
+
+
+--G1_data1[45] is pwn_top:inst9|shift_in_out64:inst1|data1[45] at LCCOMB_X21_Y7_N22
+G1_data1[45] = GLOBAL(G1L258) & (G1_shift_in[45]) # !GLOBAL(G1L258) & G1_data1[45];
+
+
+--G1_data4[45] is pwn_top:inst9|shift_in_out64:inst1|data4[45] at LCCOMB_X21_Y8_N20
+G1_data4[45] = GLOBAL(G1L264) & G1_shift_in[45] # !GLOBAL(G1L264) & (G1_data4[45]);
+
+
+--G1_data3[45] is pwn_top:inst9|shift_in_out64:inst1|data3[45] at LCCOMB_X21_Y8_N16
+G1_data3[45] = GLOBAL(G1L262) & G1_shift_in[45] # !GLOBAL(G1L262) & (G1_data3[45]);
+
+
+--G1_data2[45] is pwn_top:inst9|shift_in_out64:inst1|data2[45] at LCCOMB_X21_Y8_N28
+G1_data2[45] = GLOBAL(G1L260) & G1_shift_in[45] # !GLOBAL(G1L260) & (G1_data2[45]);
+
+
+--G1L505 is pwn_top:inst9|shift_in_out64:inst1|shift_out[44]~1140 at LCCOMB_X24_Y8_N24
+G1L505 = GLOBAL(H1L13) & G1L671 # !GLOBAL(H1L13) & (G1L505);
+
+
+--G1_data4[44] is pwn_top:inst9|shift_in_out64:inst1|data4[44] at LCCOMB_X21_Y7_N0
+G1_data4[44] = GLOBAL(G1L264) & (G1_shift_in[44]) # !GLOBAL(G1L264) & G1_data4[44];
+
+
+--G1_data1[44] is pwn_top:inst9|shift_in_out64:inst1|data1[44] at LCCOMB_X21_Y6_N16
+G1_data1[44] = GLOBAL(G1L258) & G1_shift_in[44] # !GLOBAL(G1L258) & (G1_data1[44]);
+
+
+--G1_data3[44] is pwn_top:inst9|shift_in_out64:inst1|data3[44] at LCCOMB_X21_Y6_N24
+G1_data3[44] = GLOBAL(G1L262) & G1_shift_in[44] # !GLOBAL(G1L262) & (G1_data3[44]);
+
+
+--G1_data2[44] is pwn_top:inst9|shift_in_out64:inst1|data2[44] at LCCOMB_X21_Y6_N2
+G1_data2[44] = GLOBAL(G1L260) & G1_shift_in[44] # !GLOBAL(G1L260) & (G1_data2[44]);
+
+
+--G1L501 is pwn_top:inst9|shift_in_out64:inst1|shift_out[43]~1152 at LCCOMB_X20_Y8_N14
+G1L501 = GLOBAL(H1L13) & G1L675 # !GLOBAL(H1L13) & (G1L501);
+
+
+--G1_data1[43] is pwn_top:inst9|shift_in_out64:inst1|data1[43] at LCCOMB_X21_Y7_N8
+G1_data1[43] = GLOBAL(G1L258) & (G1_shift_in[43]) # !GLOBAL(G1L258) & G1_data1[43];
+
+
+--G1_data4[43] is pwn_top:inst9|shift_in_out64:inst1|data4[43] at LCCOMB_X20_Y6_N0
+G1_data4[43] = GLOBAL(G1L264) & G1_shift_in[43] # !GLOBAL(G1L264) & (G1_data4[43]);
+
+
+--G1_data3[43] is pwn_top:inst9|shift_in_out64:inst1|data3[43] at LCCOMB_X20_Y6_N14
+G1_data3[43] = GLOBAL(G1L262) & G1_shift_in[43] # !GLOBAL(G1L262) & (G1_data3[43]);
+
+
+--G1_data2[43] is pwn_top:inst9|shift_in_out64:inst1|data2[43] at LCCOMB_X20_Y6_N28
+G1_data2[43] = GLOBAL(G1L260) & G1_shift_in[43] # !GLOBAL(G1L260) & (G1_data2[43]);
+
+
+--G1L497 is pwn_top:inst9|shift_in_out64:inst1|shift_out[42]~1164 at LCCOMB_X20_Y8_N8
+G1L497 = GLOBAL(H1L13) & G1L679 # !GLOBAL(H1L13) & (G1L497);
+
+
+--G1_data4[42] is pwn_top:inst9|shift_in_out64:inst1|data4[42] at LCCOMB_X21_Y7_N2
+G1_data4[42] = GLOBAL(G1L264) & (G1_shift_in[42]) # !GLOBAL(G1L264) & G1_data4[42];
+
+
+--G1_data1[42] is pwn_top:inst9|shift_in_out64:inst1|data1[42] at LCCOMB_X22_Y12_N0
+G1_data1[42] = GLOBAL(G1L258) & G1_shift_in[42] # !GLOBAL(G1L258) & (G1_data1[42]);
+
+
+--G1_data3[42] is pwn_top:inst9|shift_in_out64:inst1|data3[42] at LCCOMB_X22_Y8_N24
+G1_data3[42] = GLOBAL(G1L262) & G1_shift_in[42] # !GLOBAL(G1L262) & (G1_data3[42]);
+
+
+--G1_data2[42] is pwn_top:inst9|shift_in_out64:inst1|data2[42] at LCCOMB_X22_Y8_N30
+G1_data2[42] = GLOBAL(G1L260) & G1_shift_in[42] # !GLOBAL(G1L260) & (G1_data2[42]);
+
+
+--G1L493 is pwn_top:inst9|shift_in_out64:inst1|shift_out[41]~1176 at LCCOMB_X20_Y8_N24
+G1L493 = GLOBAL(H1L13) & G1L683 # !GLOBAL(H1L13) & (G1L493);
+
+
+--G1_data1[41] is pwn_top:inst9|shift_in_out64:inst1|data1[41] at LCCOMB_X21_Y7_N30
+G1_data1[41] = GLOBAL(G1L258) & (G1_shift_in[41]) # !GLOBAL(G1L258) & G1_data1[41];
+
+
+--G1_data4[41] is pwn_top:inst9|shift_in_out64:inst1|data4[41] at LCCOMB_X21_Y8_N26
+G1_data4[41] = GLOBAL(G1L264) & G1_shift_in[41] # !GLOBAL(G1L264) & (G1_data4[41]);
+
+
+--G1_data3[41] is pwn_top:inst9|shift_in_out64:inst1|data3[41] at LCCOMB_X21_Y8_N2
+G1_data3[41] = GLOBAL(G1L262) & G1_shift_in[41] # !GLOBAL(G1L262) & (G1_data3[41]);
+
+
+--G1_data2[41] is pwn_top:inst9|shift_in_out64:inst1|data2[41] at LCCOMB_X21_Y8_N22
+G1_data2[41] = GLOBAL(G1L260) & G1_shift_in[41] # !GLOBAL(G1L260) & (G1_data2[41]);
+
+
+--G1L489 is pwn_top:inst9|shift_in_out64:inst1|shift_out[40]~1188 at LCCOMB_X20_Y8_N20
+G1L489 = GLOBAL(H1L13) & G1L687 # !GLOBAL(H1L13) & (G1L489);
+
+
+--G1_data4[40] is pwn_top:inst9|shift_in_out64:inst1|data4[40] at LCCOMB_X21_Y7_N24
+G1_data4[40] = GLOBAL(G1L264) & (G1_shift_in[40]) # !GLOBAL(G1L264) & G1_data4[40];
+
+
+--G1_data1[40] is pwn_top:inst9|shift_in_out64:inst1|data1[40] at LCCOMB_X20_Y7_N24
+G1_data1[40] = GLOBAL(G1L258) & G1_shift_in[40] # !GLOBAL(G1L258) & (G1_data1[40]);
+
+
+--G1_data3[40] is pwn_top:inst9|shift_in_out64:inst1|data3[40] at LCCOMB_X20_Y7_N20
+G1_data3[40] = GLOBAL(G1L262) & (G1_shift_in[40]) # !GLOBAL(G1L262) & G1_data3[40];
+
+
+--G1_data2[40] is pwn_top:inst9|shift_in_out64:inst1|data2[40] at LCCOMB_X20_Y7_N8
+G1_data2[40] = GLOBAL(G1L260) & G1_shift_in[40] # !GLOBAL(G1L260) & (G1_data2[40]);
+
+
+--G1L485 is pwn_top:inst9|shift_in_out64:inst1|shift_out[39]~1200 at LCCOMB_X20_Y8_N4
+G1L485 = GLOBAL(H1L13) & G1L691 # !GLOBAL(H1L13) & (G1L485);
+
+
+--G1_data1[39] is pwn_top:inst9|shift_in_out64:inst1|data1[39] at LCCOMB_X21_Y7_N16
+G1_data1[39] = GLOBAL(G1L258) & (G1_shift_in[39]) # !GLOBAL(G1L258) & G1_data1[39];
+
+
+--G1_data4[39] is pwn_top:inst9|shift_in_out64:inst1|data4[39] at LCCOMB_X20_Y6_N8
+G1_data4[39] = GLOBAL(G1L264) & (G1_shift_in[39]) # !GLOBAL(G1L264) & G1_data4[39];
+
+
+--G1_data3[39] is pwn_top:inst9|shift_in_out64:inst1|data3[39] at LCCOMB_X20_Y6_N18
+G1_data3[39] = GLOBAL(G1L262) & G1_shift_in[39] # !GLOBAL(G1L262) & (G1_data3[39]);
+
+
+--G1_data2[39] is pwn_top:inst9|shift_in_out64:inst1|data2[39] at LCCOMB_X20_Y6_N4
+G1_data2[39] = GLOBAL(G1L260) & G1_shift_in[39] # !GLOBAL(G1L260) & (G1_data2[39]);
+
+
+--G1L481 is pwn_top:inst9|shift_in_out64:inst1|shift_out[38]~1212 at LCCOMB_X20_Y8_N16
+G1L481 = GLOBAL(H1L13) & G1L695 # !GLOBAL(H1L13) & (G1L481);
+
+
+--G1_data4[38] is pwn_top:inst9|shift_in_out64:inst1|data4[38] at LCCOMB_X18_Y7_N2
+G1_data4[38] = GLOBAL(G1L264) & G1_shift_in[38] # !GLOBAL(G1L264) & (G1_data4[38]);
+
+
+--G1_data1[38] is pwn_top:inst9|shift_in_out64:inst1|data1[38] at LCCOMB_X21_Y7_N18
+G1_data1[38] = GLOBAL(G1L258) & (G1_shift_in[38]) # !GLOBAL(G1L258) & G1_data1[38];
+
+
+--G1_data3[38] is pwn_top:inst9|shift_in_out64:inst1|data3[38] at LCCOMB_X18_Y7_N24
+G1_data3[38] = GLOBAL(G1L262) & G1_shift_in[38] # !GLOBAL(G1L262) & (G1_data3[38]);
+
+
+--G1_data2[38] is pwn_top:inst9|shift_in_out64:inst1|data2[38] at LCCOMB_X18_Y7_N20
+G1_data2[38] = GLOBAL(G1L260) & G1_shift_in[38] # !GLOBAL(G1L260) & (G1_data2[38]);
+
+
+--G1L477 is pwn_top:inst9|shift_in_out64:inst1|shift_out[37]~1224 at LCCOMB_X17_Y8_N24
+G1L477 = GLOBAL(H1L13) & G1L699 # !GLOBAL(H1L13) & (G1L477);
+
+
+--G1_data1[37] is pwn_top:inst9|shift_in_out64:inst1|data1[37] at LCCOMB_X21_Y7_N12
+G1_data1[37] = GLOBAL(G1L258) & (G1_shift_in[37]) # !GLOBAL(G1L258) & G1_data1[37];
+
+
+--G1_data4[37] is pwn_top:inst9|shift_in_out64:inst1|data4[37] at LCCOMB_X21_Y5_N6
+G1_data4[37] = GLOBAL(G1L264) & (G1_shift_in[37]) # !GLOBAL(G1L264) & G1_data4[37];
+
+
+--G1_data3[37] is pwn_top:inst9|shift_in_out64:inst1|data3[37] at LCCOMB_X21_Y5_N0
+G1_data3[37] = GLOBAL(G1L262) & G1_shift_in[37] # !GLOBAL(G1L262) & (G1_data3[37]);
+
+
+--G1_data2[37] is pwn_top:inst9|shift_in_out64:inst1|data2[37] at LCCOMB_X21_Y8_N14
+G1_data2[37] = GLOBAL(G1L260) & (G1_shift_in[37]) # !GLOBAL(G1L260) & G1_data2[37];
+
+
+--G1L473 is pwn_top:inst9|shift_in_out64:inst1|shift_out[36]~1236 at LCCOMB_X17_Y8_N20
+G1L473 = GLOBAL(H1L13) & (G1L703) # !GLOBAL(H1L13) & G1L473;
+
+
+--G1_data4[36] is pwn_top:inst9|shift_in_out64:inst1|data4[36] at LCCOMB_X21_Y7_N14
+G1_data4[36] = GLOBAL(G1L264) & (G1_shift_in[36]) # !GLOBAL(G1L264) & G1_data4[36];
+
+
+--G1_data1[36] is pwn_top:inst9|shift_in_out64:inst1|data1[36] at LCCOMB_X19_Y8_N14
+G1_data1[36] = GLOBAL(G1L258) & G1_shift_in[36] # !GLOBAL(G1L258) & (G1_data1[36]);
+
+
+--G1_data3[36] is pwn_top:inst9|shift_in_out64:inst1|data3[36] at LCCOMB_X19_Y8_N16
+G1_data3[36] = GLOBAL(G1L262) & G1_shift_in[36] # !GLOBAL(G1L262) & (G1_data3[36]);
+
+
+--G1_data2[36] is pwn_top:inst9|shift_in_out64:inst1|data2[36] at LCCOMB_X19_Y8_N0
+G1_data2[36] = GLOBAL(G1L260) & G1_shift_in[36] # !GLOBAL(G1L260) & (G1_data2[36]);
+
+
+--G1L469 is pwn_top:inst9|shift_in_out64:inst1|shift_out[35]~1248 at LCCOMB_X17_Y8_N4
+G1L469 = GLOBAL(H1L13) & G1L707 # !GLOBAL(H1L13) & (G1L469);
+
+
+--G1_data1[35] is pwn_top:inst9|shift_in_out64:inst1|data1[35] at LCCOMB_X21_Y7_N20
+G1_data1[35] = GLOBAL(G1L258) & (G1_shift_in[35]) # !GLOBAL(G1L258) & G1_data1[35];
+
+
+--G1_data4[35] is pwn_top:inst9|shift_in_out64:inst1|data4[35] at LCCOMB_X22_Y6_N14
+G1_data4[35] = GLOBAL(G1L264) & G1_shift_in[35] # !GLOBAL(G1L264) & (G1_data4[35]);
+
+
+--G1_data3[35] is pwn_top:inst9|shift_in_out64:inst1|data3[35] at LCCOMB_X22_Y6_N16
+G1_data3[35] = GLOBAL(G1L262) & G1_shift_in[35] # !GLOBAL(G1L262) & (G1_data3[35]);
+
+
+--G1_data2[35] is pwn_top:inst9|shift_in_out64:inst1|data2[35] at LCCOMB_X22_Y6_N18
+G1_data2[35] = GLOBAL(G1L260) & (G1_shift_in[35]) # !GLOBAL(G1L260) & G1_data2[35];
+
+
+--G1L465 is pwn_top:inst9|shift_in_out64:inst1|shift_out[34]~1260 at LCCOMB_X17_Y8_N0
+G1L465 = GLOBAL(H1L13) & G1L711 # !GLOBAL(H1L13) & (G1L465);
+
+
+--G1_data4[34] is pwn_top:inst9|shift_in_out64:inst1|data4[34] at LCCOMB_X21_Y7_N4
+G1_data4[34] = GLOBAL(G1L264) & (G1_shift_in[34]) # !GLOBAL(G1L264) & G1_data4[34];
+
+
+--G1_data1[34] is pwn_top:inst9|shift_in_out64:inst1|data1[34] at LCCOMB_X25_Y11_N8
+G1_data1[34] = GLOBAL(G1L258) & G1_shift_in[34] # !GLOBAL(G1L258) & (G1_data1[34]);
+
+
+--G1_data3[34] is pwn_top:inst9|shift_in_out64:inst1|data3[34] at LCCOMB_X20_Y9_N2
+G1_data3[34] = GLOBAL(G1L262) & G1_shift_in[34] # !GLOBAL(G1L262) & (G1_data3[34]);
+
+
+--G1_data2[34] is pwn_top:inst9|shift_in_out64:inst1|data2[34] at LCCOMB_X20_Y9_N14
+G1_data2[34] = GLOBAL(G1L260) & G1_shift_in[34] # !GLOBAL(G1L260) & (G1_data2[34]);
+
+
+--G1L461 is pwn_top:inst9|shift_in_out64:inst1|shift_out[33]~1272 at LCCOMB_X17_Y8_N16
+G1L461 = GLOBAL(H1L13) & G1L715 # !GLOBAL(H1L13) & (G1L461);
+
+
+--G1_data1[33] is pwn_top:inst9|shift_in_out64:inst1|data1[33] at LCCOMB_X21_Y7_N10
+G1_data1[33] = GLOBAL(G1L258) & (G1_shift_in[33]) # !GLOBAL(G1L258) & G1_data1[33];
+
+
+--G1_data4[33] is pwn_top:inst9|shift_in_out64:inst1|data4[33] at LCCOMB_X22_Y10_N16
+G1_data4[33] = GLOBAL(G1L264) & G1_shift_in[33] # !GLOBAL(G1L264) & (G1_data4[33]);
+
+
+--G1_data3[33] is pwn_top:inst9|shift_in_out64:inst1|data3[33] at LCCOMB_X22_Y10_N14
+G1_data3[33] = GLOBAL(G1L262) & (G1_shift_in[33]) # !GLOBAL(G1L262) & G1_data3[33];
+
+
+--G1_data2[33] is pwn_top:inst9|shift_in_out64:inst1|data2[33] at LCCOMB_X22_Y10_N24
+G1_data2[33] = GLOBAL(G1L260) & G1_shift_in[33] # !GLOBAL(G1L260) & (G1_data2[33]);
+
+
+--G1L457 is pwn_top:inst9|shift_in_out64:inst1|shift_out[32]~1284 at LCCOMB_X15_Y5_N24
+G1L457 = GLOBAL(H1L13) & G1L719 # !GLOBAL(H1L13) & (G1L457);
+
+
+--G1_data4[32] is pwn_top:inst9|shift_in_out64:inst1|data4[32] at LCCOMB_X21_Y7_N28
+G1_data4[32] = GLOBAL(G1L264) & (G1_shift_in[32]) # !GLOBAL(G1L264) & G1_data4[32];
+
+
+--G1_data1[32] is pwn_top:inst9|shift_in_out64:inst1|data1[32] at LCCOMB_X14_Y7_N12
+G1_data1[32] = GLOBAL(G1L258) & (G1_shift_in[32]) # !GLOBAL(G1L258) & G1_data1[32];
+
+
+--G1_data3[32] is pwn_top:inst9|shift_in_out64:inst1|data3[32] at LCCOMB_X14_Y7_N20
+G1_data3[32] = GLOBAL(G1L262) & (G1_shift_in[32]) # !GLOBAL(G1L262) & G1_data3[32];
+
+
+--G1_data2[32] is pwn_top:inst9|shift_in_out64:inst1|data2[32] at LCCOMB_X14_Y7_N16
+G1_data2[32] = GLOBAL(G1L260) & G1_shift_in[32] # !GLOBAL(G1L260) & (G1_data2[32]);
+
+
+--G1L453 is pwn_top:inst9|shift_in_out64:inst1|shift_out[31]~1296 at LCCOMB_X15_Y5_N4
+G1L453 = GLOBAL(H1L13) & G1L723 # !GLOBAL(H1L13) & (G1L453);
+
+
+--G1_data1[31] is pwn_top:inst9|shift_in_out64:inst1|data1[31] at LCCOMB_X18_Y6_N28
+G1_data1[31] = GLOBAL(G1L258) & (G1_shift_in[31]) # !GLOBAL(G1L258) & G1_data1[31];
+
+
+--G1_data4[31] is pwn_top:inst9|shift_in_out64:inst1|data4[31] at LCCOMB_X14_Y6_N0
+G1_data4[31] = GLOBAL(G1L264) & G1_shift_in[31] # !GLOBAL(G1L264) & (G1_data4[31]);
+
+
+--G1_data3[31] is pwn_top:inst9|shift_in_out64:inst1|data3[31] at LCCOMB_X14_Y6_N18
+G1_data3[31] = GLOBAL(G1L262) & G1_shift_in[31] # !GLOBAL(G1L262) & (G1_data3[31]);
+
+
+--G1_data2[31] is pwn_top:inst9|shift_in_out64:inst1|data2[31] at LCCOMB_X14_Y6_N30
+G1_data2[31] = GLOBAL(G1L260) & G1_shift_in[31] # !GLOBAL(G1L260) & (G1_data2[31]);
+
+
+--G1L449 is pwn_top:inst9|shift_in_out64:inst1|shift_out[30]~1308 at LCCOMB_X15_Y5_N2
+G1L449 = GLOBAL(H1L13) & (G1L727) # !GLOBAL(H1L13) & G1L449;
+
+
+--G1_data4[30] is pwn_top:inst9|shift_in_out64:inst1|data4[30] at LCCOMB_X18_Y6_N4
+G1_data4[30] = GLOBAL(G1L264) & (G1_shift_in[30]) # !GLOBAL(G1L264) & G1_data4[30];
+
+
+--G1_data1[30] is pwn_top:inst9|shift_in_out64:inst1|data1[30] at LCCOMB_X17_Y6_N18
+G1_data1[30] = GLOBAL(G1L258) & G1_shift_in[30] # !GLOBAL(G1L258) & (G1_data1[30]);
+
+
+--G1_data3[30] is pwn_top:inst9|shift_in_out64:inst1|data3[30] at LCCOMB_X15_Y6_N20
+G1_data3[30] = GLOBAL(G1L262) & G1_shift_in[30] # !GLOBAL(G1L262) & (G1_data3[30]);
+
+
+--G1_data2[30] is pwn_top:inst9|shift_in_out64:inst1|data2[30] at LCCOMB_X15_Y6_N24
+G1_data2[30] = GLOBAL(G1L260) & G1_shift_in[30] # !GLOBAL(G1L260) & (G1_data2[30]);
+
+
+--G1L445 is pwn_top:inst9|shift_in_out64:inst1|shift_out[29]~1320 at LCCOMB_X15_Y5_N20
+G1L445 = GLOBAL(H1L13) & G1L731 # !GLOBAL(H1L13) & (G1L445);
+
+
+--G1_data1[29] is pwn_top:inst9|shift_in_out64:inst1|data1[29] at LCCOMB_X18_Y6_N22
+G1_data1[29] = GLOBAL(G1L258) & (G1_shift_in[29]) # !GLOBAL(G1L258) & G1_data1[29];
+
+
+--G1_data4[29] is pwn_top:inst9|shift_in_out64:inst1|data4[29] at LCCOMB_X15_Y4_N22
+G1_data4[29] = GLOBAL(G1L264) & (G1_shift_in[29]) # !GLOBAL(G1L264) & G1_data4[29];
+
+
+--G1_data3[29] is pwn_top:inst9|shift_in_out64:inst1|data3[29] at LCCOMB_X15_Y4_N0
+G1_data3[29] = GLOBAL(G1L262) & (G1_shift_in[29]) # !GLOBAL(G1L262) & G1_data3[29];
+
+
+--G1_data2[29] is pwn_top:inst9|shift_in_out64:inst1|data2[29] at LCCOMB_X14_Y6_N14
+G1_data2[29] = GLOBAL(G1L260) & G1_shift_in[29] # !GLOBAL(G1L260) & (G1_data2[29]);
+
+
+--G1L441 is pwn_top:inst9|shift_in_out64:inst1|shift_out[28]~1332 at LCCOMB_X15_Y5_N16
+G1L441 = GLOBAL(H1L13) & G1L735 # !GLOBAL(H1L13) & (G1L441);
+
+
+--G1_data4[28] is pwn_top:inst9|shift_in_out64:inst1|data4[28] at LCCOMB_X18_Y6_N30
+G1_data4[28] = GLOBAL(G1L264) & (G1_shift_in[28]) # !GLOBAL(G1L264) & G1_data4[28];
+
+
+--G1_data1[28] is pwn_top:inst9|shift_in_out64:inst1|data1[28] at LCCOMB_X14_Y5_N4
+G1_data1[28] = GLOBAL(G1L258) & G1_shift_in[28] # !GLOBAL(G1L258) & (G1_data1[28]);
+
+
+--G1_data3[28] is pwn_top:inst9|shift_in_out64:inst1|data3[28] at LCCOMB_X14_Y5_N8
+G1_data3[28] = GLOBAL(G1L262) & G1_shift_in[28] # !GLOBAL(G1L262) & (G1_data3[28]);
+
+
+--G1_data2[28] is pwn_top:inst9|shift_in_out64:inst1|data2[28] at LCCOMB_X14_Y5_N16
+G1_data2[28] = GLOBAL(G1L260) & G1_shift_in[28] # !GLOBAL(G1L260) & (G1_data2[28]);
+
+
+--G1L437 is pwn_top:inst9|shift_in_out64:inst1|shift_out[27]~1344 at LCCOMB_X19_Y5_N20
+G1L437 = GLOBAL(H1L13) & G1L739 # !GLOBAL(H1L13) & (G1L437);
+
+
+--G1_data1[27] is pwn_top:inst9|shift_in_out64:inst1|data1[27] at LCCOMB_X18_Y6_N14
+G1_data1[27] = GLOBAL(G1L258) & (G1_shift_in[27]) # !GLOBAL(G1L258) & G1_data1[27];
+
+
+--G1_data4[27] is pwn_top:inst9|shift_in_out64:inst1|data4[27] at LCCOMB_X14_Y6_N28
+G1_data4[27] = GLOBAL(G1L264) & G1_shift_in[27] # !GLOBAL(G1L264) & (G1_data4[27]);
+
+
+--G1_data3[27] is pwn_top:inst9|shift_in_out64:inst1|data3[27] at LCCOMB_X14_Y6_N4
+G1_data3[27] = GLOBAL(G1L262) & G1_shift_in[27] # !GLOBAL(G1L262) & (G1_data3[27]);
+
+
+--G1_data2[27] is pwn_top:inst9|shift_in_out64:inst1|data2[27] at LCCOMB_X14_Y6_N2
+G1_data2[27] = GLOBAL(G1L260) & G1_shift_in[27] # !GLOBAL(G1L260) & (G1_data2[27]);
+
+
+--G1L433 is pwn_top:inst9|shift_in_out64:inst1|shift_out[26]~1356 at LCCOMB_X19_Y5_N16
+G1L433 = GLOBAL(H1L13) & G1L743 # !GLOBAL(H1L13) & (G1L433);
+
+
+--G1_data4[26] is pwn_top:inst9|shift_in_out64:inst1|data4[26] at LCCOMB_X18_Y6_N0
+G1_data4[26] = GLOBAL(G1L264) & (G1_shift_in[26]) # !GLOBAL(G1L264) & G1_data4[26];
+
+
+--G1_data1[26] is pwn_top:inst9|shift_in_out64:inst1|data1[26] at LCCOMB_X17_Y5_N0
+G1_data1[26] = GLOBAL(G1L258) & G1_shift_in[26] # !GLOBAL(G1L258) & (G1_data1[26]);
+
+
+--G1_data3[26] is pwn_top:inst9|shift_in_out64:inst1|data3[26] at LCCOMB_X18_Y5_N0
+G1_data3[26] = GLOBAL(G1L262) & (G1_shift_in[26]) # !GLOBAL(G1L262) & G1_data3[26];
+
+
+--G1_data2[26] is pwn_top:inst9|shift_in_out64:inst1|data2[26] at LCCOMB_X18_Y5_N2
+G1_data2[26] = GLOBAL(G1L260) & (G1_shift_in[26]) # !GLOBAL(G1L260) & G1_data2[26];
+
+
+--G1L429 is pwn_top:inst9|shift_in_out64:inst1|shift_out[25]~1368 at LCCOMB_X19_Y5_N14
+G1L429 = GLOBAL(H1L13) & G1L747 # !GLOBAL(H1L13) & (G1L429);
+
+
+--G1_data1[25] is pwn_top:inst9|shift_in_out64:inst1|data1[25] at LCCOMB_X18_Y6_N16
+G1_data1[25] = GLOBAL(G1L258) & (G1_shift_in[25]) # !GLOBAL(G1L258) & G1_data1[25];
+
+
+--G1_data4[25] is pwn_top:inst9|shift_in_out64:inst1|data4[25] at LCCOMB_X20_Y5_N8
+G1_data4[25] = GLOBAL(G1L264) & G1_shift_in[25] # !GLOBAL(G1L264) & (G1_data4[25]);
+
+
+--G1_data3[25] is pwn_top:inst9|shift_in_out64:inst1|data3[25] at LCCOMB_X20_Y5_N10
+G1_data3[25] = GLOBAL(G1L262) & (G1_shift_in[25]) # !GLOBAL(G1L262) & G1_data3[25];
+
+
+--G1_data2[25] is pwn_top:inst9|shift_in_out64:inst1|data2[25] at LCCOMB_X20_Y5_N18
+G1_data2[25] = GLOBAL(G1L260) & G1_shift_in[25] # !GLOBAL(G1L260) & (G1_data2[25]);
+
+
+--G1L425 is pwn_top:inst9|shift_in_out64:inst1|shift_out[24]~1380 at LCCOMB_X19_Y5_N0
+G1L425 = GLOBAL(H1L13) & (G1L751) # !GLOBAL(H1L13) & G1L425;
+
+
+--G1_data4[24] is pwn_top:inst9|shift_in_out64:inst1|data4[24] at LCCOMB_X18_Y6_N18
+G1_data4[24] = GLOBAL(G1L264) & (G1_shift_in[24]) # !GLOBAL(G1L264) & G1_data4[24];
+
+
+--G1_data1[24] is pwn_top:inst9|shift_in_out64:inst1|data1[24] at LCCOMB_X19_Y6_N28
+G1_data1[24] = GLOBAL(G1L258) & G1_shift_in[24] # !GLOBAL(G1L258) & (G1_data1[24]);
+
+
+--G1_data3[24] is pwn_top:inst9|shift_in_out64:inst1|data3[24] at LCCOMB_X19_Y6_N2
+G1_data3[24] = GLOBAL(G1L262) & G1_shift_in[24] # !GLOBAL(G1L262) & (G1_data3[24]);
+
+
+--G1_data2[24] is pwn_top:inst9|shift_in_out64:inst1|data2[24] at LCCOMB_X19_Y6_N14
+G1_data2[24] = GLOBAL(G1L260) & G1_shift_in[24] # !GLOBAL(G1L260) & (G1_data2[24]);
+
+
+--G1L421 is pwn_top:inst9|shift_in_out64:inst1|shift_out[23]~1392 at LCCOMB_X19_Y5_N24
+G1L421 = GLOBAL(H1L13) & G1L755 # !GLOBAL(H1L13) & (G1L421);
+
+
+--G1_data1[23] is pwn_top:inst9|shift_in_out64:inst1|data1[23] at LCCOMB_X18_Y6_N12
+G1_data1[23] = GLOBAL(G1L258) & (G1_shift_in[23]) # !GLOBAL(G1L258) & G1_data1[23];
+
+
+--G1_data4[23] is pwn_top:inst9|shift_in_out64:inst1|data4[23] at LCCOMB_X20_Y6_N20
+G1_data4[23] = GLOBAL(G1L264) & G1_shift_in[23] # !GLOBAL(G1L264) & (G1_data4[23]);
+
+
+--G1_data3[23] is pwn_top:inst9|shift_in_out64:inst1|data3[23] at LCCOMB_X20_Y6_N12
+G1_data3[23] = GLOBAL(G1L262) & G1_shift_in[23] # !GLOBAL(G1L262) & (G1_data3[23]);
+
+
+--G1_data2[23] is pwn_top:inst9|shift_in_out64:inst1|data2[23] at LCCOMB_X20_Y6_N6
+G1_data2[23] = GLOBAL(G1L260) & G1_shift_in[23] # !GLOBAL(G1L260) & (G1_data2[23]);
+
+
+--G1L417 is pwn_top:inst9|shift_in_out64:inst1|shift_out[22]~1404 at LCCOMB_X19_Y5_N8
+G1L417 = GLOBAL(H1L13) & G1L759 # !GLOBAL(H1L13) & (G1L417);
+
+
+--G1_data4[22] is pwn_top:inst9|shift_in_out64:inst1|data4[22] at LCCOMB_X18_Y6_N10
+G1_data4[22] = GLOBAL(G1L264) & (G1_shift_in[22]) # !GLOBAL(G1L264) & G1_data4[22];
+
+
+--G1_data1[22] is pwn_top:inst9|shift_in_out64:inst1|data1[22] at LCCOMB_X19_Y10_N0
+G1_data1[22] = GLOBAL(G1L258) & G1_shift_in[22] # !GLOBAL(G1L258) & (G1_data1[22]);
+
+
+--G1_data3[22] is pwn_top:inst9|shift_in_out64:inst1|data3[22] at LCCOMB_X19_Y10_N2
+G1_data3[22] = GLOBAL(G1L262) & (G1_shift_in[22]) # !GLOBAL(G1L262) & G1_data3[22];
+
+
+--G1_data2[22] is pwn_top:inst9|shift_in_out64:inst1|data2[22] at LCCOMB_X19_Y10_N14
+G1_data2[22] = GLOBAL(G1L260) & G1_shift_in[22] # !GLOBAL(G1L260) & (G1_data2[22]);
+
+
+--G1L413 is pwn_top:inst9|shift_in_out64:inst1|shift_out[21]~1416 at LCCOMB_X22_Y9_N14
+G1L413 = GLOBAL(H1L13) & G1L763 # !GLOBAL(H1L13) & (G1L413);
+
+
+--G1_data1[21] is pwn_top:inst9|shift_in_out64:inst1|data1[21] at LCCOMB_X18_Y6_N6
+G1_data1[21] = GLOBAL(G1L258) & (G1_shift_in[21]) # !GLOBAL(G1L258) & G1_data1[21];
+
+
+--G1_data4[21] is pwn_top:inst9|shift_in_out64:inst1|data4[21] at LCCOMB_X21_Y10_N16
+G1_data4[21] = GLOBAL(G1L264) & G1_shift_in[21] # !GLOBAL(G1L264) & (G1_data4[21]);
+
+
+--G1_data3[21] is pwn_top:inst9|shift_in_out64:inst1|data3[21] at LCCOMB_X21_Y10_N6
+G1_data3[21] = GLOBAL(G1L262) & (G1_shift_in[21]) # !GLOBAL(G1L262) & G1_data3[21];
+
+
+--G1_data2[21] is pwn_top:inst9|shift_in_out64:inst1|data2[21] at LCCOMB_X21_Y10_N8
+G1_data2[21] = GLOBAL(G1L260) & G1_shift_in[21] # !GLOBAL(G1L260) & (G1_data2[21]);
+
+
+--G1L409 is pwn_top:inst9|shift_in_out64:inst1|shift_out[20]~1428 at LCCOMB_X22_Y9_N24
+G1L409 = GLOBAL(H1L13) & G1L767 # !GLOBAL(H1L13) & (G1L409);
+
+
+--G1_data4[20] is pwn_top:inst9|shift_in_out64:inst1|data4[20] at LCCOMB_X18_Y6_N2
+G1_data4[20] = GLOBAL(G1L264) & (G1_shift_in[20]) # !GLOBAL(G1L264) & G1_data4[20];
+
+
+--G1_data1[20] is pwn_top:inst9|shift_in_out64:inst1|data1[20] at LCCOMB_X22_Y11_N6
+G1_data1[20] = GLOBAL(G1L258) & (G1_shift_in[20]) # !GLOBAL(G1L258) & G1_data1[20];
+
+
+--G1_data3[20] is pwn_top:inst9|shift_in_out64:inst1|data3[20] at LCCOMB_X22_Y11_N20
+G1_data3[20] = GLOBAL(G1L262) & G1_shift_in[20] # !GLOBAL(G1L262) & (G1_data3[20]);
+
+
+--G1_data2[20] is pwn_top:inst9|shift_in_out64:inst1|data2[20] at LCCOMB_X22_Y11_N24
+G1_data2[20] = GLOBAL(G1L260) & G1_shift_in[20] # !GLOBAL(G1L260) & (G1_data2[20]);
+
+
+--G1L405 is pwn_top:inst9|shift_in_out64:inst1|shift_out[19]~1440 at LCCOMB_X22_Y9_N20
+G1L405 = GLOBAL(H1L13) & G1L771 # !GLOBAL(H1L13) & (G1L405);
+
+
+--G1_data1[19] is pwn_top:inst9|shift_in_out64:inst1|data1[19] at LCCOMB_X18_Y6_N8
+G1_data1[19] = GLOBAL(G1L258) & (G1_shift_in[19]) # !GLOBAL(G1L258) & G1_data1[19];
+
+
+--G1_data4[19] is pwn_top:inst9|shift_in_out64:inst1|data4[19] at LCCOMB_X21_Y9_N8
+G1_data4[19] = GLOBAL(G1L264) & G1_shift_in[19] # !GLOBAL(G1L264) & (G1_data4[19]);
+
+
+--G1_data3[19] is pwn_top:inst9|shift_in_out64:inst1|data3[19] at LCCOMB_X21_Y9_N4
+G1_data3[19] = GLOBAL(G1L262) & G1_shift_in[19] # !GLOBAL(G1L262) & (G1_data3[19]);
+
+
+--G1_data2[19] is pwn_top:inst9|shift_in_out64:inst1|data2[19] at LCCOMB_X21_Y9_N24
+G1_data2[19] = GLOBAL(G1L260) & G1_shift_in[19] # !GLOBAL(G1L260) & (G1_data2[19]);
+
+
+--G1L401 is pwn_top:inst9|shift_in_out64:inst1|shift_out[18]~1452 at LCCOMB_X22_Y9_N16
+G1L401 = GLOBAL(H1L13) & G1L775 # !GLOBAL(H1L13) & (G1L401);
+
+
+--G1_data4[18] is pwn_top:inst9|shift_in_out64:inst1|data4[18] at LCCOMB_X18_Y6_N26
+G1_data4[18] = GLOBAL(G1L264) & (G1_shift_in[18]) # !GLOBAL(G1L264) & G1_data4[18];
+
+
+--G1_data1[18] is pwn_top:inst9|shift_in_out64:inst1|data1[18] at LCCOMB_X24_Y11_N14
+G1_data1[18] = GLOBAL(G1L258) & G1_shift_in[18] # !GLOBAL(G1L258) & (G1_data1[18]);
+
+
+--G1_data3[18] is pwn_top:inst9|shift_in_out64:inst1|data3[18] at LCCOMB_X24_Y11_N20
+G1_data3[18] = GLOBAL(G1L262) & G1_shift_in[18] # !GLOBAL(G1L262) & (G1_data3[18]);
+
+
+--G1_data2[18] is pwn_top:inst9|shift_in_out64:inst1|data2[18] at LCCOMB_X24_Y11_N10
+G1_data2[18] = GLOBAL(G1L260) & (G1_shift_in[18]) # !GLOBAL(G1L260) & G1_data2[18];
+
+
+--G1L397 is pwn_top:inst9|shift_in_out64:inst1|shift_out[17]~1464 at LCCOMB_X22_Y9_N4
+G1L397 = GLOBAL(H1L13) & G1L779 # !GLOBAL(H1L13) & (G1L397);
+
+
+--G1_data1[17] is pwn_top:inst9|shift_in_out64:inst1|data1[17] at LCCOMB_X18_Y6_N20
+G1_data1[17] = GLOBAL(G1L258) & (G1_shift_in[17]) # !GLOBAL(G1L258) & G1_data1[17];
+
+
+--G1_data4[17] is pwn_top:inst9|shift_in_out64:inst1|data4[17] at LCCOMB_X22_Y7_N20
+G1_data4[17] = GLOBAL(G1L264) & G1_shift_in[17] # !GLOBAL(G1L264) & (G1_data4[17]);
+
+
+--G1_data3[17] is pwn_top:inst9|shift_in_out64:inst1|data3[17] at LCCOMB_X22_Y7_N24
+G1_data3[17] = GLOBAL(G1L262) & G1_shift_in[17] # !GLOBAL(G1L262) & (G1_data3[17]);
+
+
+--G1_data2[17] is pwn_top:inst9|shift_in_out64:inst1|data2[17] at LCCOMB_X22_Y7_N8
+G1_data2[17] = GLOBAL(G1L260) & G1_shift_in[17] # !GLOBAL(G1L260) & (G1_data2[17]);
+
+
+--G1L393 is pwn_top:inst9|shift_in_out64:inst1|shift_out[16]~1476 at LCCOMB_X19_Y7_N20
+G1L393 = GLOBAL(H1L13) & G1L783 # !GLOBAL(H1L13) & (G1L393);
+
+
+--G1_data4[16] is pwn_top:inst9|shift_in_out64:inst1|data4[16] at LCCOMB_X18_Y6_N24
+G1_data4[16] = GLOBAL(G1L264) & (G1_shift_in[16]) # !GLOBAL(G1L264) & G1_data4[16];
+
+
+--G1_data1[16] is pwn_top:inst9|shift_in_out64:inst1|data1[16] at LCCOMB_X21_Y6_N20
+G1_data1[16] = GLOBAL(G1L258) & G1_shift_in[16] # !GLOBAL(G1L258) & (G1_data1[16]);
+
+
+--G1_data3[16] is pwn_top:inst9|shift_in_out64:inst1|data3[16] at LCCOMB_X21_Y6_N14
+G1_data3[16] = GLOBAL(G1L262) & G1_shift_in[16] # !GLOBAL(G1L262) & (G1_data3[16]);
+
+
+--G1_data2[16] is pwn_top:inst9|shift_in_out64:inst1|data2[16] at LCCOMB_X21_Y6_N28
+G1_data2[16] = GLOBAL(G1L260) & G1_shift_in[16] # !GLOBAL(G1L260) & (G1_data2[16]);
+
+
+--G1L389 is pwn_top:inst9|shift_in_out64:inst1|shift_out[15]~1488 at LCCOMB_X19_Y7_N24
+G1L389 = GLOBAL(H1L13) & G1L787 # !GLOBAL(H1L13) & (G1L389);
+
+
+--G1_data1[15] is pwn_top:inst9|shift_in_out64:inst1|data1[15] at LCCOMB_X15_Y8_N30
+G1_data1[15] = GLOBAL(G1L258) & (G1_shift_in[15]) # !GLOBAL(G1L258) & G1_data1[15];
+
+
+--G1_data4[15] is pwn_top:inst9|shift_in_out64:inst1|data4[15] at LCCOMB_X22_Y8_N16
+G1_data4[15] = GLOBAL(G1L264) & G1_shift_in[15] # !GLOBAL(G1L264) & (G1_data4[15]);
+
+
+--G1_data3[15] is pwn_top:inst9|shift_in_out64:inst1|data3[15] at LCCOMB_X22_Y8_N20
+G1_data3[15] = GLOBAL(G1L262) & G1_shift_in[15] # !GLOBAL(G1L262) & (G1_data3[15]);
+
+
+--G1_data2[15] is pwn_top:inst9|shift_in_out64:inst1|data2[15] at LCCOMB_X22_Y8_N8
+G1_data2[15] = GLOBAL(G1L260) & G1_shift_in[15] # !GLOBAL(G1L260) & (G1_data2[15]);
+
+
+--G1L385 is pwn_top:inst9|shift_in_out64:inst1|shift_out[14]~1500 at LCCOMB_X19_Y7_N4
+G1L385 = GLOBAL(H1L13) & G1L791 # !GLOBAL(H1L13) & (G1L385);
+
+
+--G1_data4[14] is pwn_top:inst9|shift_in_out64:inst1|data4[14] at LCCOMB_X15_Y8_N2
+G1_data4[14] = GLOBAL(G1L264) & (G1_shift_in[14]) # !GLOBAL(G1L264) & G1_data4[14];
+
+
+--G1_data1[14] is pwn_top:inst9|shift_in_out64:inst1|data1[14] at LCCOMB_X20_Y7_N30
+G1_data1[14] = GLOBAL(G1L258) & G1_shift_in[14] # !GLOBAL(G1L258) & (G1_data1[14]);
+
+
+--G1_data3[14] is pwn_top:inst9|shift_in_out64:inst1|data3[14] at LCCOMB_X20_Y7_N14
+G1_data3[14] = GLOBAL(G1L262) & G1_shift_in[14] # !GLOBAL(G1L262) & (G1_data3[14]);
+
+
+--G1_data2[14] is pwn_top:inst9|shift_in_out64:inst1|data2[14] at LCCOMB_X20_Y7_N12
+G1_data2[14] = GLOBAL(G1L260) & G1_shift_in[14] # !GLOBAL(G1L260) & (G1_data2[14]);
+
+
+--G1L381 is pwn_top:inst9|shift_in_out64:inst1|shift_out[13]~1512 at LCCOMB_X19_Y7_N14
+G1L381 = GLOBAL(H1L13) & G1L795 # !GLOBAL(H1L13) & (G1L381);
+
+
+--G1_data1[13] is pwn_top:inst9|shift_in_out64:inst1|data1[13] at LCCOMB_X15_Y8_N22
+G1_data1[13] = GLOBAL(G1L258) & (G1_shift_in[13]) # !GLOBAL(G1L258) & G1_data1[13];
+
+
+--G1_data4[13] is pwn_top:inst9|shift_in_out64:inst1|data4[13] at LCCOMB_X18_Y7_N28
+G1_data4[13] = GLOBAL(G1L264) & G1_shift_in[13] # !GLOBAL(G1L264) & (G1_data4[13]);
+
+
+--G1_data3[13] is pwn_top:inst9|shift_in_out64:inst1|data3[13] at LCCOMB_X18_Y7_N8
+G1_data3[13] = GLOBAL(G1L262) & G1_shift_in[13] # !GLOBAL(G1L262) & (G1_data3[13]);
+
+
+--G1_data2[13] is pwn_top:inst9|shift_in_out64:inst1|data2[13] at LCCOMB_X18_Y7_N4
+G1_data2[13] = GLOBAL(G1L260) & G1_shift_in[13] # !GLOBAL(G1L260) & (G1_data2[13]);
+
+
+--G1L377 is pwn_top:inst9|shift_in_out64:inst1|shift_out[12]~1524 at LCCOMB_X19_Y7_N10
+G1L377 = GLOBAL(H1L13) & (G1L799) # !GLOBAL(H1L13) & G1L377;
+
+
+--G1_data4[12] is pwn_top:inst9|shift_in_out64:inst1|data4[12] at LCCOMB_X15_Y8_N20
+G1_data4[12] = GLOBAL(G1L264) & (G1_shift_in[12]) # !GLOBAL(G1L264) & G1_data4[12];
+
+
+--G1_data1[12] is pwn_top:inst9|shift_in_out64:inst1|data1[12] at LCCOMB_X19_Y8_N22
+G1_data1[12] = GLOBAL(G1L258) & G1_shift_in[12] # !GLOBAL(G1L258) & (G1_data1[12]);
+
+
+--G1_data3[12] is pwn_top:inst9|shift_in_out64:inst1|data3[12] at LCCOMB_X19_Y8_N24
+G1_data3[12] = GLOBAL(G1L262) & G1_shift_in[12] # !GLOBAL(G1L262) & (G1_data3[12]);
+
+
+--G1_data2[12] is pwn_top:inst9|shift_in_out64:inst1|data2[12] at LCCOMB_X19_Y8_N10
+G1_data2[12] = GLOBAL(G1L260) & (G1_shift_in[12]) # !GLOBAL(G1L260) & G1_data2[12];
+
+
+--G1L373 is pwn_top:inst9|shift_in_out64:inst1|shift_out[11]~1536 at LCCOMB_X15_Y7_N20
+G1L373 = GLOBAL(H1L13) & G1L803 # !GLOBAL(H1L13) & (G1L373);
+
+
+--G1_data1[11] is pwn_top:inst9|shift_in_out64:inst1|data1[11] at LCCOMB_X15_Y8_N0
+G1_data1[11] = GLOBAL(G1L258) & (G1_shift_in[11]) # !GLOBAL(G1L258) & G1_data1[11];
+
+
+--G1_data4[11] is pwn_top:inst9|shift_in_out64:inst1|data4[11] at LCCOMB_X20_Y9_N24
+G1_data4[11] = GLOBAL(G1L264) & G1_shift_in[11] # !GLOBAL(G1L264) & (G1_data4[11]);
+
+
+--G1_data3[11] is pwn_top:inst9|shift_in_out64:inst1|data3[11] at LCCOMB_X20_Y9_N8
+G1_data3[11] = GLOBAL(G1L262) & G1_shift_in[11] # !GLOBAL(G1L262) & (G1_data3[11]);
+
+
+--G1_data2[11] is pwn_top:inst9|shift_in_out64:inst1|data2[11] at LCCOMB_X20_Y9_N4
+G1_data2[11] = GLOBAL(G1L260) & G1_shift_in[11] # !GLOBAL(G1L260) & (G1_data2[11]);
+
+
+--G1L369 is pwn_top:inst9|shift_in_out64:inst1|shift_out[10]~1548 at LCCOMB_X15_Y7_N8
+G1L369 = GLOBAL(H1L13) & G1L807 # !GLOBAL(H1L13) & (G1L369);
+
+
+--G1_data4[10] is pwn_top:inst9|shift_in_out64:inst1|data4[10] at LCCOMB_X15_Y8_N10
+G1_data4[10] = GLOBAL(G1L264) & (G1_shift_in[10]) # !GLOBAL(G1L264) & G1_data4[10];
+
+
+--G1_data1[10] is pwn_top:inst9|shift_in_out64:inst1|data1[10] at LCCOMB_X14_Y7_N14
+G1_data1[10] = GLOBAL(G1L258) & G1_shift_in[10] # !GLOBAL(G1L258) & (G1_data1[10]);
+
+
+--G1_data3[10] is pwn_top:inst9|shift_in_out64:inst1|data3[10] at LCCOMB_X14_Y7_N4
+G1_data3[10] = GLOBAL(G1L262) & G1_shift_in[10] # !GLOBAL(G1L262) & (G1_data3[10]);
+
+
+--G1_data2[10] is pwn_top:inst9|shift_in_out64:inst1|data2[10] at LCCOMB_X14_Y7_N8
+G1_data2[10] = GLOBAL(G1L260) & G1_shift_in[10] # !GLOBAL(G1L260) & (G1_data2[10]);
+
+
+--G1L365 is pwn_top:inst9|shift_in_out64:inst1|shift_out[9]~1560 at LCCOMB_X15_Y7_N4
+G1L365 = GLOBAL(H1L13) & G1L811 # !GLOBAL(H1L13) & (G1L365);
+
+
+--G1_data1[9] is pwn_top:inst9|shift_in_out64:inst1|data1[9] at LCCOMB_X15_Y8_N16
+G1_data1[9] = GLOBAL(G1L258) & G1_shift_in[9] # !GLOBAL(G1L258) & (G1_data1[9]);
+
+
+--G1_data4[9] is pwn_top:inst9|shift_in_out64:inst1|data4[9] at LCCOMB_X15_Y6_N8
+G1_data4[9] = GLOBAL(G1L264) & G1_shift_in[9] # !GLOBAL(G1L264) & (G1_data4[9]);
+
+
+--G1_data3[9] is pwn_top:inst9|shift_in_out64:inst1|data3[9] at LCCOMB_X15_Y6_N4
+G1_data3[9] = GLOBAL(G1L262) & G1_shift_in[9] # !GLOBAL(G1L262) & (G1_data3[9]);
+
+
+--G1_data2[9] is pwn_top:inst9|shift_in_out64:inst1|data2[9] at LCCOMB_X15_Y6_N14
+G1_data2[9] = GLOBAL(G1L260) & G1_shift_in[9] # !GLOBAL(G1L260) & (G1_data2[9]);
+
+
+--G1L361 is pwn_top:inst9|shift_in_out64:inst1|shift_out[8]~1572 at LCCOMB_X15_Y7_N24
+G1L361 = GLOBAL(H1L13) & G1L815 # !GLOBAL(H1L13) & (G1L361);
+
+
+--G1_data4[8] is pwn_top:inst9|shift_in_out64:inst1|data4[8] at LCCOMB_X15_Y8_N14
+G1_data4[8] = GLOBAL(G1L264) & (G1_shift_in[8]) # !GLOBAL(G1L264) & G1_data4[8];
+
+
+--G1_data1[8] is pwn_top:inst9|shift_in_out64:inst1|data1[8] at LCCOMB_X14_Y5_N24
+G1_data1[8] = GLOBAL(G1L258) & G1_shift_in[8] # !GLOBAL(G1L258) & (G1_data1[8]);
+
+
+--G1_data3[8] is pwn_top:inst9|shift_in_out64:inst1|data3[8] at LCCOMB_X14_Y5_N20
+G1_data3[8] = GLOBAL(G1L262) & G1_shift_in[8] # !GLOBAL(G1L262) & (G1_data3[8]);
+
+
+--G1_data2[8] is pwn_top:inst9|shift_in_out64:inst1|data2[8] at LCCOMB_X14_Y5_N14
+G1_data2[8] = GLOBAL(G1L260) & G1_shift_in[8] # !GLOBAL(G1L260) & (G1_data2[8]);
+
+
+--G1L357 is pwn_top:inst9|shift_in_out64:inst1|shift_out[7]~1584 at LCCOMB_X15_Y7_N16
+G1L357 = GLOBAL(H1L13) & G1L819 # !GLOBAL(H1L13) & (G1L357);
+
+
+--G1_data1[7] is pwn_top:inst9|shift_in_out64:inst1|data1[7] at LCCOMB_X15_Y8_N6
+G1_data1[7] = GLOBAL(G1L258) & G1_shift_in[7] # !GLOBAL(G1L258) & (G1_data1[7]);
+
+
+--G1_data4[7] is pwn_top:inst9|shift_in_out64:inst1|data4[7] at LCCOMB_X18_Y5_N24
+G1_data4[7] = GLOBAL(G1L264) & (G1_shift_in[7]) # !GLOBAL(G1L264) & G1_data4[7];
+
+
+--G1_data3[7] is pwn_top:inst9|shift_in_out64:inst1|data3[7] at LCCOMB_X18_Y5_N6
+G1_data3[7] = GLOBAL(G1L262) & (G1_shift_in[7]) # !GLOBAL(G1L262) & G1_data3[7];
+
+
+--G1_data2[7] is pwn_top:inst9|shift_in_out64:inst1|data2[7] at LCCOMB_X18_Y5_N4
+G1_data2[7] = GLOBAL(G1L260) & G1_shift_in[7] # !GLOBAL(G1L260) & (G1_data2[7]);
+
+
+--G1L353 is pwn_top:inst9|shift_in_out64:inst1|shift_out[6]~1596 at LCCOMB_X15_Y7_N14
+G1L353 = GLOBAL(H1L13) & G1L823 # !GLOBAL(H1L13) & (G1L353);
+
+
+--G1_data4[6] is pwn_top:inst9|shift_in_out64:inst1|data4[6] at LCCOMB_X15_Y8_N28
+G1_data4[6] = GLOBAL(G1L264) & (G1_shift_in[6]) # !GLOBAL(G1L264) & G1_data4[6];
+
+
+--G1_data1[6] is pwn_top:inst9|shift_in_out64:inst1|data1[6] at LCCOMB_X19_Y6_N4
+G1_data1[6] = GLOBAL(G1L258) & G1_shift_in[6] # !GLOBAL(G1L258) & (G1_data1[6]);
+
+
+--G1_data3[6] is pwn_top:inst9|shift_in_out64:inst1|data3[6] at LCCOMB_X19_Y6_N24
+G1_data3[6] = GLOBAL(G1L262) & G1_shift_in[6] # !GLOBAL(G1L262) & (G1_data3[6]);
+
+
+--G1_data2[6] is pwn_top:inst9|shift_in_out64:inst1|data2[6] at LCCOMB_X19_Y6_N20
+G1_data2[6] = GLOBAL(G1L260) & G1_shift_in[6] # !GLOBAL(G1L260) & (G1_data2[6]);
+
+
+--G1L349 is pwn_top:inst9|shift_in_out64:inst1|shift_out[5]~1608 at LCCOMB_X15_Y9_N8
+G1L349 = GLOBAL(H1L13) & G1L827 # !GLOBAL(H1L13) & (G1L349);
+
+
+--G1_data1[5] is pwn_top:inst9|shift_in_out64:inst1|data1[5] at LCCOMB_X15_Y8_N26
+G1_data1[5] = GLOBAL(G1L258) & (G1_shift_in[5]) # !GLOBAL(G1L258) & G1_data1[5];
+
+
+--G1_data4[5] is pwn_top:inst9|shift_in_out64:inst1|data4[5] at LCCOMB_X14_Y9_N30
+G1_data4[5] = GLOBAL(G1L264) & G1_shift_in[5] # !GLOBAL(G1L264) & (G1_data4[5]);
+
+
+--G1_data3[5] is pwn_top:inst9|shift_in_out64:inst1|data3[5] at LCCOMB_X14_Y9_N20
+G1_data3[5] = GLOBAL(G1L262) & G1_shift_in[5] # !GLOBAL(G1L262) & (G1_data3[5]);
+
+
+--G1_data2[5] is pwn_top:inst9|shift_in_out64:inst1|data2[5] at LCCOMB_X14_Y9_N4
+G1_data2[5] = GLOBAL(G1L260) & G1_shift_in[5] # !GLOBAL(G1L260) & (G1_data2[5]);
+
+
+--G1L345 is pwn_top:inst9|shift_in_out64:inst1|shift_out[4]~1620 at LCCOMB_X15_Y9_N14
+G1L345 = GLOBAL(H1L13) & G1L831 # !GLOBAL(H1L13) & (G1L345);
+
+
+--G1_data4[4] is pwn_top:inst9|shift_in_out64:inst1|data4[4] at LCCOMB_X15_Y8_N18
+G1_data4[4] = GLOBAL(G1L264) & (G1_shift_in[4]) # !GLOBAL(G1L264) & G1_data4[4];
+
+
+--G1_data1[4] is pwn_top:inst9|shift_in_out64:inst1|data1[4] at LCCOMB_X14_Y8_N0
+G1_data1[4] = GLOBAL(G1L258) & G1_shift_in[4] # !GLOBAL(G1L258) & (G1_data1[4]);
+
+
+--G1_data3[4] is pwn_top:inst9|shift_in_out64:inst1|data3[4] at LCCOMB_X14_Y9_N26
+G1_data3[4] = GLOBAL(G1L262) & (G1_shift_in[4]) # !GLOBAL(G1L262) & G1_data3[4];
+
+
+--G1_data2[4] is pwn_top:inst9|shift_in_out64:inst1|data2[4] at LCCOMB_X14_Y9_N10
+G1_data2[4] = GLOBAL(G1L260) & (G1_shift_in[4]) # !GLOBAL(G1L260) & G1_data2[4];
+
+
+--G1L341 is pwn_top:inst9|shift_in_out64:inst1|shift_out[3]~1632 at LCCOMB_X15_Y9_N20
+G1L341 = GLOBAL(H1L13) & G1L835 # !GLOBAL(H1L13) & (G1L341);
+
+
+--G1_data1[3] is pwn_top:inst9|shift_in_out64:inst1|data1[3] at LCCOMB_X15_Y8_N12
+G1_data1[3] = GLOBAL(G1L258) & G1_shift_in[3] # !GLOBAL(G1L258) & (G1_data1[3]);
+
+
+--G1_data4[3] is pwn_top:inst9|shift_in_out64:inst1|data4[3] at LCCOMB_X14_Y6_N20
+G1_data4[3] = GLOBAL(G1L264) & G1_shift_in[3] # !GLOBAL(G1L264) & (G1_data4[3]);
+
+
+--G1_data3[3] is pwn_top:inst9|shift_in_out64:inst1|data3[3] at LCCOMB_X14_Y6_N24
+G1_data3[3] = GLOBAL(G1L262) & G1_shift_in[3] # !GLOBAL(G1L262) & (G1_data3[3]);
+
+
+--G1_data2[3] is pwn_top:inst9|shift_in_out64:inst1|data2[3] at LCCOMB_X14_Y6_N22
+G1_data2[3] = GLOBAL(G1L260) & G1_shift_in[3] # !GLOBAL(G1L260) & (G1_data2[3]);
+
+
+--G1L337 is pwn_top:inst9|shift_in_out64:inst1|shift_out[2]~1644 at LCCOMB_X15_Y9_N4
+G1L337 = GLOBAL(H1L13) & G1L839 # !GLOBAL(H1L13) & (G1L337);
+
+
+--G1_data4[2] is pwn_top:inst9|shift_in_out64:inst1|data4[2] at LCCOMB_X15_Y8_N24
+G1_data4[2] = GLOBAL(G1L264) & (G1_shift_in[2]) # !GLOBAL(G1L264) & G1_data4[2];
+
+
+--G1_data1[2] is pwn_top:inst9|shift_in_out64:inst1|data1[2] at LCCOMB_X15_Y10_N2
+G1_data1[2] = GLOBAL(G1L258) & G1_shift_in[2] # !GLOBAL(G1L258) & (G1_data1[2]);
+
+
+--G1_data3[2] is pwn_top:inst9|shift_in_out64:inst1|data3[2] at LCCOMB_X15_Y10_N8
+G1_data3[2] = GLOBAL(G1L262) & G1_shift_in[2] # !GLOBAL(G1L262) & (G1_data3[2]);
+
+
+--G1_data2[2] is pwn_top:inst9|shift_in_out64:inst1|data2[2] at LCCOMB_X15_Y10_N4
+G1_data2[2] = GLOBAL(G1L260) & G1_shift_in[2] # !GLOBAL(G1L260) & (G1_data2[2]);
+
+
+--G1L333 is pwn_top:inst9|shift_in_out64:inst1|shift_out[1]~1656 at LCCOMB_X15_Y9_N6
+G1L333 = GLOBAL(H1L13) & (G1L843) # !GLOBAL(H1L13) & G1L333;
+
+
+--G1_data1[1] is pwn_top:inst9|shift_in_out64:inst1|data1[1] at LCCOMB_X15_Y8_N4
+G1_data1[1] = GLOBAL(G1L258) & (G1_shift_in[1]) # !GLOBAL(G1L258) & G1_data1[1];
+
+
+--G1_data4[1] is pwn_top:inst9|shift_in_out64:inst1|data4[1] at LCCOMB_X13_Y11_N16
+G1_data4[1] = GLOBAL(G1L264) & G1_shift_in[1] # !GLOBAL(G1L264) & (G1_data4[1]);
+
+
+--G1_data3[1] is pwn_top:inst9|shift_in_out64:inst1|data3[1] at LCCOMB_X15_Y10_N14
+G1_data3[1] = GLOBAL(G1L262) & G1_shift_in[1] # !GLOBAL(G1L262) & (G1_data3[1]);
+
+
+--G1_data2[1] is pwn_top:inst9|shift_in_out64:inst1|data2[1] at LCCOMB_X15_Y10_N0
+G1_data2[1] = GLOBAL(G1L260) & G1_shift_in[1] # !GLOBAL(G1L260) & (G1_data2[1]);
+
+
+--G1L330 is pwn_top:inst9|shift_in_out64:inst1|shift_out[0]~1668 at LCCOMB_X17_Y9_N4
+G1L330 = GLOBAL(H1L13) & G1L845 # !GLOBAL(H1L13) & (G1L330);
+
+
+--G1_data4[0] is pwn_top:inst9|shift_in_out64:inst1|data4[0] at LCCOMB_X15_Y8_N8
+G1_data4[0] = GLOBAL(G1L264) & (G1_shift_in[0]) # !GLOBAL(G1L264) & G1_data4[0];
+
+
+--G1_data1[0] is pwn_top:inst9|shift_in_out64:inst1|data1[0] at LCCOMB_X15_Y10_N24
+G1_data1[0] = GLOBAL(G1L258) & G1_shift_in[0] # !GLOBAL(G1L258) & (G1_data1[0]);
+
+
+--G1_data3[0] is pwn_top:inst9|shift_in_out64:inst1|data3[0] at LCCOMB_X14_Y10_N16
+G1_data3[0] = GLOBAL(G1L262) & G1_shift_in[0] # !GLOBAL(G1L262) & (G1_data3[0]);
+
+
+--G1_data2[0] is pwn_top:inst9|shift_in_out64:inst1|data2[0] at LCCOMB_X14_Y10_N14
+G1_data2[0] = GLOBAL(G1L260) & G1_shift_in[0] # !GLOBAL(G1L260) & (G1_data2[0]);
+
+
+--data_in1 is data_in1 at PIN_86
+--operation mode is input
+
+data_in1 = INPUT();
+
+
+--data_in2 is data_in2 at PIN_96
+--operation mode is input
+
+data_in2 = INPUT();
+
+
+--data_in3 is data_in3 at PIN_81
+--operation mode is input
+
+data_in3 = INPUT();
+
+
+--data_in4 is data_in4 at PIN_97
+--operation mode is input
+
+data_in4 = INPUT();
+
+
+--PB4_1 is PB4_1 at PIN_59
+--operation mode is input
+
+PB4_1 = INPUT();
+
+
+--PB3_1 is PB3_1 at PIN_58
+--operation mode is input
+
+PB3_1 = INPUT();
+
+
+--PB2_1 is PB2_1 at PIN_57
+--operation mode is input
+
+PB2_1 = INPUT();
+
+
+--PB1_1 is PB1_1 at PIN_55
+--operation mode is input
+
+PB1_1 = INPUT();
+
+
+--clk is clk at PIN_48
+--operation mode is input
+
+clk = INPUT();
+
+
+--data is data at PIN_47
+--operation mode is input
+
+data = INPUT();
+
+
+--strb is strb at PIN_45
+--operation mode is input
+
+strb = INPUT();
+
+
+--data_in6 is data_in6 at PIN_71
+--operation mode is input
+
+data_in6 = INPUT();
+
+
+--data_in8 is data_in8 at PIN_69
+--operation mode is input
+
+data_in8 = INPUT();
+
+
+--data_in7 is data_in7 at PIN_70
+--operation mode is input
+
+data_in7 = INPUT();
+
+
+--data_in5 is data_in5 at PIN_72
+--operation mode is input
+
+data_in5 = INPUT();
+
+
+--osc_in is osc_in at PIN_99
+--operation mode is input
+
+osc_in = INPUT();
+
+
+--portb3 is portb3 at PIN_44
+--operation mode is output
+
+portb3 = OUTPUT(GND);
+
+
+--porte3 is porte3 at PIN_52
+--operation mode is output
+
+porte3 = OUTPUT(GND);
+
+
+--porte2 is porte2 at PIN_53
+--operation mode is output
+
+porte2 = OUTPUT(GND);
+
+
+--portb7 is portb7 at PIN_41
+--operation mode is output
+
+portb7 = OUTPUT(PB4_1);
+
+
+--portb6 is portb6 at PIN_40
+--operation mode is output
+
+portb6 = OUTPUT(PB3_1);
+
+
+--portb5 is portb5 at PIN_42
+--operation mode is output
+
+portb5 = OUTPUT(PB2_1);
+
+
+--portb4 is portb4 at PIN_43
+--operation mode is output
+
+portb4 = OUTPUT(PB1_1);
+
+
+--dia_clk_1 is dia_clk_1 at PIN_94
+--operation mode is output
+
+dia_clk_1 = OUTPUT(!clk);
+
+
+--dia_datain_1 is dia_datain_1 at PIN_112
+--operation mode is output
+
+dia_datain_1 = OUTPUT(!data);
+
+
+--dia_oe_1 is dia_oe_1 at PIN_93
+--operation mode is output
+
+dia_oe_1 = OUTPUT(!A1L38);
+
+
+--dia_le_1 is dia_le_1 at PIN_113
+--operation mode is output
+
+dia_le_1 = OUTPUT(!strb);
+
+
+--data_out1 is data_out1 at PIN_74
+--operation mode is output
+
+data_out1 = OUTPUT(F1L1);
+
+
+--data_out2 is data_out2 at PIN_80
+--operation mode is output
+
+data_out2 = OUTPUT(F1L1);
+
+
+--data_out3 is data_out3 at PIN_79
+--operation mode is output
+
+data_out3 = OUTPUT(GND);
+
+
+--data_out4 is data_out4 at PIN_73
+--operation mode is output
+
+data_out4 = OUTPUT(GND);
+
+
+--tp1 is tp1 at PIN_144
+--operation mode is output
+
+tp1 = OUTPUT(F1L1);
+
+
+--tp2 is tp2 at PIN_143
+--operation mode is output
+
+tp2 = OUTPUT(!D1L41);
+
+
+--tp3 is tp3 at PIN_142
+--operation mode is output
+
+tp3 = OUTPUT(H1L12);
+
+
+--tp4 is tp4 at PIN_141
+--operation mode is output
+
+tp4 = OUTPUT(!D1_sample_clk_enable);
+
+
+--tp5 is tp5 at PIN_139
+--operation mode is output
+
+tp5 = OUTPUT(data_in6);
+
+
+--tp6 is tp6 at PIN_137
+--operation mode is output
+
+tp6 = OUTPUT(G1L594);
+
+
+--tp7 is tp7 at PIN_136
+--operation mode is output
+
+tp7 = OUTPUT(F1L1);
+
+
+--mtr_oe_1 is mtr_oe_1 at PIN_63
+--operation mode is output
+
+mtr_oe_1 = OUTPUT(!data_in8);
+
+
+--mtr_clk_1 is mtr_clk_1 at PIN_64
+--operation mode is output
+
+mtr_clk_1 = OUTPUT(!data_in6);
+
+
+--mtr_datain_1 is mtr_datain_1 at PIN_65
+--operation mode is output
+
+mtr_datain_1 = OUTPUT(!data_in7);
+
+
+--mtr_le_1 is mtr_le_1 at PIN_67
+--operation mode is output
+
+mtr_le_1 = OUTPUT(!data_in5);
+
+
+
+
+--H1L13 is pwn_top:inst9|pwm_control:inst2|output_strobe~378clkctrl at CLKCTRL_G2
+H1L13 = cycloneii_clkctrl(.INCLK[0] = H1L12) WITH (clock_type = "Global Clock");
+
+
+--G1L260 is pwn_top:inst9|shift_in_out64:inst1|process0~1clkctrl at CLKCTRL_G4
+G1L260 = cycloneii_clkctrl(.INCLK[0] = G1L259) WITH (clock_type = "Global Clock");
+
+
+--H1L10 is pwn_top:inst9|pwm_control:inst2|output_clock0~299clkctrl at CLKCTRL_G3
+H1L10 = cycloneii_clkctrl(.INCLK[0] = H1L9) WITH (clock_type = "Global Clock");
+
+
+--G1L258 is pwn_top:inst9|shift_in_out64:inst1|process0~0clkctrl at CLKCTRL_G7
+G1L258 = cycloneii_clkctrl(.INCLK[0] = G1L257) WITH (clock_type = "Global Clock");
+
+
+--C1L23 is mclk_divider:inst10|counter[6]~clkctrl at CLKCTRL_G1
+C1L23 = cycloneii_clkctrl(.INCLK[0] = C1_counter[6]) WITH (clock_type = "Global Clock");
+
+
+--H1L38 is pwn_top:inst9|pwm_control:inst2|pwm_template1~11clkctrl at CLKCTRL_G0
+H1L38 = cycloneii_clkctrl(.INCLK[0] = H1L37) WITH (clock_type = "Global Clock");
+
+
+--G1L264 is pwn_top:inst9|shift_in_out64:inst1|process0~3clkctrl at CLKCTRL_G6
+G1L264 = cycloneii_clkctrl(.INCLK[0] = G1L263) WITH (clock_type = "Global Clock");
+
+
+--G1L262 is pwn_top:inst9|shift_in_out64:inst1|process0~2clkctrl at CLKCTRL_G5
+G1L262 = cycloneii_clkctrl(.INCLK[0] = G1L261) WITH (clock_type = "Global Clock");
+
+
+--D1L81 is pwm_demod:inst11|sample_clk_enable~feeder at LCCOMB_X18_Y11_N28
+D1L81 = VCC;
+
+
