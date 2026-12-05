@@ -1,0 +1,109 @@
+{
+ "source": "WBS-CUSTOM / Metal Shop catalogue",
+ "parts": [
+  {
+   "part": "AMS8-M19",
+   "name": "MLC-8B Rear Panel",
+   "catalogue": "MLC-8B REAR PANEL",
+   "rohs": true,
+   "shop": "Metal Shop / MLC / REAR",
+   "product": "MLC8B"
+  },
+  {
+   "part": "MLC8-M1",
+   "name": "MLC8A Front Panel",
+   "catalogue": "MLC8A FRONT PANEL",
+   "rohs": true,
+   "shop": "Metal Shop / MLC / FRONT",
+   "product": "MLC8A"
+  },
+  {
+   "part": "MLC8-M11",
+   "name": "MLC8B Front Panel",
+   "catalogue": "MLC8B FRONT PANEL",
+   "rohs": true,
+   "shop": "Metal Shop / MLC / FRONT",
+   "product": "MLC8B"
+  },
+  {
+   "part": "MLC8-M14",
+   "name": "MLC8 3/16 Hexagonal Brass Standoff .400",
+   "catalogue": "MLC8 3/16 HEX BRASS STANDOFF .400",
+   "rohs": true,
+   "shop": "Metal Shop / MLC",
+   "product": "MLC8"
+  },
+  {
+   "part": "MLC8-M15",
+   "name": "MLC8 3/32 Plastic Spacer .093",
+   "catalogue": "MLC8 3/32 PLASTIC SPACER .093",
+   "rohs": true,
+   "shop": "Metal Shop / MLC",
+   "product": "MLC8"
+  },
+  {
+   "part": "MLC8-M2",
+   "name": "MLC8 Inner Potentiometer Support Bracket",
+   "catalogue": "MLC8 INNER POT SUPPORT BRACKET",
+   "rohs": true,
+   "shop": "Metal Shop / MLC",
+   "product": "MLC8"
+  },
+  {
+   "part": "MLC8-M3",
+   "name": "MLC8 Display Lens",
+   "catalogue": "MLC8 DISPLAY LENS",
+   "rohs": true,
+   "shop": "Metal Shop / MLC",
+   "product": "MLC8"
+  },
+  {
+   "part": "MLC8-M4",
+   "name": "MLC8 Top Cover",
+   "catalogue": "MLC8 TOP COVER",
+   "rohs": true,
+   "shop": "Metal Shop / MLC",
+   "product": "MLC8"
+  },
+  {
+   "part": "MLC8-M5",
+   "name": "MLC8 Bottom Pan",
+   "catalogue": "MLC8 BOTTOM PAN",
+   "rohs": true,
+   "shop": "Metal Shop / MLC",
+   "product": "MLC8"
+  },
+  {
+   "part": "MLC8-M6",
+   "name": "MLC8R Rear Panel",
+   "catalogue": "MLC8R REAR PANEL",
+   "rohs": true,
+   "shop": "Metal Shop / MLC / REAR",
+   "product": "MLC8R"
+  },
+  {
+   "part": "MLC8-M7",
+   "name": "MLC8 Left/Right Mounting Wing",
+   "catalogue": "MLC8 LEFT/RIGHT MOUNTING WING",
+   "rohs": true,
+   "shop": "Metal Shop / MLC",
+   "product": "MLC8"
+  },
+  {
+   "part": "MLC8-M8",
+   "name": "MLC8 3/16 Hexagonal Brass Standoff .550",
+   "catalogue": "MLC8 3/16 HEX BRASS STANDOFF .550",
+   "rohs": true,
+   "shop": "Metal Shop / MLC",
+   "product": "MLC8"
+  },
+  {
+   "part": "MLC8-M9",
+   "name": "MLC8 3/16 Hexagonal Brass Standoff.857",
+   "catalogue": "MLC8 3/16 HEX BRASS STANDOFF.857",
+   "rohs": true,
+   "shop": "Metal Shop / MLC",
+   "product": "MLC8"
+  }
+ ]
+}
