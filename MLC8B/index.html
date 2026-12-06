@@ -6,8 +6,11 @@ body { margin:0; padding:28px 16px 60px; color:var(--ink); font:15px/1.55 "Couri
 .sheet { position:relative; max-width:8.5in; margin:0 auto; background:var(--paper);
   padding:clamp(24px,6vw,64px) clamp(18px,7vw,72px) 56px clamp(30px,9vw,92px);
   box-shadow:0 1px 0 #d8d4c6, 0 18px 40px rgba(0,0,0,.5) }
-.sheet::before { content:""; position:absolute; left:clamp(10px,2.6vw,28px); top:10%; bottom:10%; width:16px;
-  background:radial-gradient(circle, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px) 0 0/16px 33.3% repeat-y }
+.sheet { min-height:11in }
+/* letter 3-hole punch: holes 4.25in apart (1.25, 5.5, 9.75in down), again on every 11in page of a long sheet */
+.sheet::before { content:""; position:absolute; left:clamp(10px,2.6vw,28px); top:0; bottom:0; width:16px;
+  background:radial-gradient(circle at 8px 1.25in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px), radial-gradient(circle at 8px 5.5in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px), radial-gradient(circle at 8px 9.75in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px);
+  background-size:16px 11in; background-repeat:repeat-y }
 .top { display:flex; flex-wrap:wrap; gap:4px 16px; margin-bottom:18px; color:var(--faint) }
 a { color:var(--link); text-underline-offset:3px; text-decoration-thickness:1px } a:hover { background:var(--hl) }
 h1 { font-size:20px; margin:0 0 14px; text-transform:uppercase; letter-spacing:.04em; text-decoration:underline; text-underline-offset:5px }
@@ -28,10 +31,9 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
-.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + .wbs-panel { display:none }
 .wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
-.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
-img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
+.wbs-conn .wbs-main { flex:1; min-width:0 } svg.wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
 @media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
 .foot { margin-top:36px; text-align:center; color:var(--faint) }
 .sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
@@ -40,7 +42,7 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
   vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
 @media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
 </style><link rel="stylesheet" href="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="https://wardbecksystems.github.io/WBSps.ca/index.html">Index</a><a href="https://wardbecksystems.github.io/WBSps.ca/Home.html">Wiki home</a><a href="https://wardbecksystems.github.io/WBSps.ca/PAGES/Timeline.html">Timeline</a><a href="https://wardbecksystems.github.io/WBSps.ca/search.html">Search</a><a href="https://wardbecksystems.github.io/WBSps.ca/status.html">Status</a></div><h1>MLC8B — Multi-Channel Level Control</h1>
-<p><strong>▶ <a href="https://wardbecksystems.github.io/WBSps.ca/siumulation.html?plugin=mlc8">Open the MLC8 / MLC6 level control simulation</a> · <a href="https://wardbecksystems.github.io/WBSps.ca/siumulation.html?plugin=rd66-mlc8-ams8e1-iss5">Open the RD66-MLC8UsingAMS8E-1-iss5 simulation</a></strong> — front panel, operator tutorial, one second in slow motion, block diagram, schematics and how each control drives the firmware</p>
+<p><strong>▶ <a href="../SIMULATION/?plugin=mlc8">Open the MLC8 / MLC6 level control simulation</a> · <a href="https://wardbecksystems.github.io/WBSps.ca/siumulation.html?plugin=rd66-mlc8-ams8e1-iss5">Open the RD66-MLC8UsingAMS8E-1-iss5 simulation</a></strong> — front panel, operator tutorial, one second in slow motion, block diagram, schematics and how each control drives the firmware</p>
 <table>
 <thead>
 <tr>
@@ -59,7 +61,7 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
 </tr>
 <tr>
 <td>Try it</td>
-<td><a href="https://wardbecksystems.github.io/WBSps.ca/siumulation.html?plugin=mlc8">full simulation: MLC8 / MLC6 level control</a> · <a href="https://wardbecksystems.github.io/WBSps.ca/siumulation.html?plugin=rd66-mlc8-ams8e1-iss5">full simulation: RD66-MLC8UsingAMS8E-1-iss5</a> · <a href="https://wardbecksystems.github.io/WBSps.ca/kicad.html?m=MLC8B">KiCad symbol generator</a> · <a href="../../../_packages/MLC8B.zip">download package (zip)</a></td>
+<td><a href="../SIMULATION/?plugin=mlc8">full simulation: MLC8 / MLC6 level control</a> · <a href="https://wardbecksystems.github.io/WBSps.ca/siumulation.html?plugin=rd66-mlc8-ams8e1-iss5">full simulation: RD66-MLC8UsingAMS8E-1-iss5</a> · <a href="https://wardbecksystems.github.io/WBSps.ca/kicad.html?m=MLC8B">KiCad symbol generator</a> · <a href="https://github.com/WardBeckSystems/PRODUCTS.MLC/archive/refs/heads/main.zip">download package (zip)</a></td>
 </tr>
 <tr>
 <td>Earliest dated evidence</td>
@@ -79,14 +81,14 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
 </tr>
 <tr>
 <td>Variants</td>
-<td><a href="https://wardbecksystems.github.io/WBSps.ca/PAGES/MLC8.html">MLC8</a>, <a href="https://wardbecksystems.github.io/WBSps.ca/PAGES/MLC8-N.html">MLC8-N</a>, <a href="https://wardbecksystems.github.io/WBSps.ca/PAGES/MLC8A.html">MLC8A</a>, <a href="https://wardbecksystems.github.io/WBSps.ca/PAGES/MLC8C.html">MLC8C</a>, <a href="https://wardbecksystems.github.io/WBSps.ca/PAGES/MLC8D.html">MLC8D</a></td>
+<td><a href="../MLC8/index.html">MLC8</a>, <a href="../MLC8-N/index.html">MLC8-N</a>, <a href="../MLC8A/index.html">MLC8A</a>, <a href="../MLC8C/index.html">MLC8C</a>, <a href="../MLC8D/index.html">MLC8D</a></td>
 </tr>
 <tr>
 <td>Folder</td>
-<td><a href="index.html">Products/METERING/MLC8B</a></td>
+<td><a href="https://github.com/WardBeckSystems/PRODUCTS.MLC/tree/main/MLC8%20-%20Front_Change%20%23RD%20%23RD73/Software/Front/MLC8B">Products/METERING/MLC8B</a></td>
 </tr>
 </tbody>
-</table><h2>Pictures</h2><div class="thumbs"><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MLC/MLC8B/2019%20-%20MLC8B%20-%20Front.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/PRODUCTS.MLC/main/MLC8B/2019%20-%20MLC8B%20-%20Front.jpg" alt="" data-f="Products/METERING/MLC8B/2019 - MLC8B - Front.jpg" data-size="320" onerror="wbsOff(this)">2019 - MLC8B - Front.jpg</a><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MLC/MLC8B/2019%20-%20MLC8B%20-%20Information%20Sheet.jpg"><img loading="lazy" src="2019%20-%20MLC8B%20-%20Information%20Sheet.jpg" alt="" data-f="Products/METERING/MLC8B/2019 - MLC8B - Information Sheet.jpg" data-size="320" onerror="wbsOff(this)">2019 - MLC8B - Information Sheet.jpg</a><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MLC/MLC8B/2019%20-%20MLC8B%20-%20Rear%20(OBSOLETE).jpg"><img loading="lazy" src="2019%20-%20MLC8B%20-%20Rear%20(OBSOLETE).jpg" alt="" data-f="Products/METERING/MLC8B/2019 - MLC8B - Rear (OBSOLETE).jpg" data-size="320" onerror="wbsOff(this)">2019 - MLC8B - Rear (OBSOLETE).jpg</a></div>
+</table><h2>Pictures</h2><div class="thumbs"><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MLC/MLC8B/2019%20-%20MLC8B%20-%20Front.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/PRODUCTS.MLC/main/MLC8B/2019%20-%20MLC8B%20-%20Front.jpg" alt="" data-f="Products/METERING/MLC8B/2019 - MLC8B - Front.jpg" data-size="320" onerror="wbsOff(this)">2019 - MLC8B - Front.jpg</a><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MLC/MLC8B/2019%20-%20MLC8B%20-%20Information%20Sheet.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/PRODUCTS.MLC/main/MLC8B/2019%20-%20MLC8B%20-%20Information%20Sheet.jpg" alt="" data-f="Products/METERING/MLC8B/2019 - MLC8B - Information Sheet.jpg" data-size="320" onerror="wbsOff(this)">2019 - MLC8B - Information Sheet.jpg</a><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MLC/MLC8B/2019%20-%20MLC8B%20-%20Rear%20(OBSOLETE).jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/PRODUCTS.MLC/main/MLC8B/2019%20-%20MLC8B%20-%20Rear%20%28OBSOLETE%29.jpg" alt="" data-f="Products/METERING/MLC8B/2019 - MLC8B - Rear (OBSOLETE).jpg" data-size="320" onerror="wbsOff(this)">2019 - MLC8B - Rear (OBSOLETE).jpg</a></div>
 <h2>Front panel</h2>
 <p><svg class="wbs-panel solo" data-m="MLC8B" data-n="Multi-Channel Level Control" data-cat="METERING" role="img" aria-label="MLC8B front panel"></svg></p>
 <p><a id="software"></a></p>
@@ -199,7 +201,7 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
 </table>
 <p><strong>Product firmware versions (PFV)</strong>: MLC8B (aka MLC8AM) REVISIONS — Main Board Revisions: 9 revisions, latest released <strong>05AV0100</strong> (2014-01-27) · MLC8B (aka MLC8AM) REVISIONS — Front Panel Revisions: 5 revisions, latest released <strong>05AV0100</strong> (2014-01-27) · MLC8B (aka MLC8AM) REVISIONS — MLC8R Front Panel Revisions: 7 revisions, latest released <strong>05AV0200</strong> (2014-10-06)</p>
 <p><strong>Programming:</strong> Products with the EPC1S configuration device are programmed with Quartus on the lab computer (Tools → Programmer, "Active Serial Programming" instead of JTAG, a .POF file). Boot EEPROMs are programmed with ChipWin (.LDR files from the debug folder); AT25F512 parts with the VisualDSP++ Flash Programmer (session ADSP-21262, AT25F512 driver).</p>
-<p><strong>Also:</strong> <a href="https://wardbecksystems.github.io/WBSps.ca/PAGES/DEMUX-4.html#software">DEMUX-4 FOR AMS-8 AND MLC UNITS</a></p>
+<p><strong>Also:</strong> <a href="../../PRODUCTS.DEMUX4/DEMUX-4/index.html#software">DEMUX-4 FOR AMS-8 AND MLC UNITS</a></p>
 <h2>Versions</h2>
 <h3>Listed versions</h3>
 <table>
@@ -487,7 +489,7 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
 if the MAIN UNIT is MLC8B use the MLC8R software</p>
 </blockquote>
 <h3>DEMUX-4 FOR AMS-8 AND MLC UNITS</h3>
-<p><em>From the <a href="https://wardbecksystems.github.io/WBSps.ca/PAGES/DEMUX-4.html#software">DEMUX-4</a> sheet: the build used in the MLC8B.</em></p>
+<p><em>From the <a href="../../PRODUCTS.DEMUX4/DEMUX-4/index.html#software">DEMUX-4</a> sheet: the build used in the MLC8B.</em></p>
 <table>
 <thead>
 <tr>
@@ -713,41 +715,4 @@ if the MAIN UNIT is MLC8B use the MLC8R software</p>
 <li><strong>RD66-MLC8UsingAMS8E-1-iss5:</strong> The M19 rear is stored twice as different files: the MLC copy is all curves; the AMS81 copy (Apr 2016) has three live-text objects but the same layout. — <code>AMS81 - #Master/AMS81 - #ARTWORK #DA #2016/AMS8-M19-REAR-SILK (CURVE) (MLC-8B).cdr</code></li>
 <li><strong>RD66-MLC8UsingAMS8E-1-iss5:</strong> The rear also has an AUX 2 DB25, an option-card slot and two round holes with a small rectangle at the top right, none used by this bench. — <code>#MLC - #SERIES/MLC6 &amp; MLC8 - #ARTWORK #DA #2016/MLC8B-REAR-SILK(CURVE AMS8-M19).cdr</code></li>
 <li><strong>RD66-MLC8UsingAMS8E-1-iss5:</strong> The lens is the shared AMS8/MLC8 M6 part; the MLC8B uses only its left 3″ (CH1–CH8 scales, DD and ERR). — <code>AMS81 - #Master/AMS81 - #ARTWORK #DA #2016/AMS8-M6-SILK(MLC8-M3) (CURVE).cdr</code></li>
-</ol>
-<details class="json"><summary>Contents (JSON)</summary><pre>{
- &quot;device&quot;: &quot;MLC8B&quot;,
- &quot;name&quot;: &quot;Multi-Channel Level Control&quot;,
- &quot;category&quot;: &quot;METERING&quot;,
- &quot;year&quot;: 2019,
- &quot;documents&quot;: [
-  {
-   &quot;file&quot;: &quot;Products/METERING/MLC8B/2019 - MLC8B - Front.jpg&quot;,
-   &quot;year&quot;: 2019,
-   &quot;pages&quot;: 1,
-   &quot;holds&quot;: []
-  },
-  {
-   &quot;file&quot;: &quot;Products/METERING/MLC8B/2019 - MLC8B - Information Sheet.jpg&quot;,
-   &quot;year&quot;: 2019,
-   &quot;pages&quot;: 1,
-   &quot;holds&quot;: [
-    &quot;dates&quot;
-   ]
-  },
-  {
-   &quot;file&quot;: &quot;Products/METERING/MLC8B/2019 - MLC8B - MANUAL.docx&quot;,
-   &quot;year&quot;: 2019,
-   &quot;pages&quot;: 1,
-   &quot;holds&quot;: [
-    &quot;dates&quot;,
-    &quot;sections&quot;
-   ]
-  },
-  {
-   &quot;file&quot;: &quot;Products/METERING/MLC8B/2019 - MLC8B - Rear (OBSOLETE).jpg&quot;,
-   &quot;year&quot;: 2019,
-   &quot;pages&quot;: 1,
-   &quot;holds&quot;: []
-  }
- ]
-}</pre></details><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_reels.js" defer></script><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_panel.js"></script><div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.kuzub.com">WBSps.Kuzub.com</a> · <a href="https://wbsps.ca">WBSps.ca</a><br><small>generated from MLC8B.md</small></div></article><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_scan.js?v=7792b3a7"></script></body></html>
+</ol><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_reels.js" defer></script><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_panel.js"></script><div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.ca">WBSps.ca</a><br><small>generated from MLC8B.md</small></div></article><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_scan.js?v=875e922b"></script></body></html>

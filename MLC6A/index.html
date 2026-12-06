@@ -6,8 +6,11 @@ body { margin:0; padding:28px 16px 60px; color:var(--ink); font:15px/1.55 "Couri
 .sheet { position:relative; max-width:8.5in; margin:0 auto; background:var(--paper);
   padding:clamp(24px,6vw,64px) clamp(18px,7vw,72px) 56px clamp(30px,9vw,92px);
   box-shadow:0 1px 0 #d8d4c6, 0 18px 40px rgba(0,0,0,.5) }
-.sheet::before { content:""; position:absolute; left:clamp(10px,2.6vw,28px); top:10%; bottom:10%; width:16px;
-  background:radial-gradient(circle, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px) 0 0/16px 33.3% repeat-y }
+.sheet { min-height:11in }
+/* letter 3-hole punch: holes 4.25in apart (1.25, 5.5, 9.75in down), again on every 11in page of a long sheet */
+.sheet::before { content:""; position:absolute; left:clamp(10px,2.6vw,28px); top:0; bottom:0; width:16px;
+  background:radial-gradient(circle at 8px 1.25in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px), radial-gradient(circle at 8px 5.5in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px), radial-gradient(circle at 8px 9.75in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px);
+  background-size:16px 11in; background-repeat:repeat-y }
 .top { display:flex; flex-wrap:wrap; gap:4px 16px; margin-bottom:18px; color:var(--faint) }
 a { color:var(--link); text-underline-offset:3px; text-decoration-thickness:1px } a:hover { background:var(--hl) }
 h1 { font-size:20px; margin:0 0 14px; text-transform:uppercase; letter-spacing:.04em; text-decoration:underline; text-underline-offset:5px }
@@ -28,10 +31,9 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
-.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + .wbs-panel { display:none }
 .wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
-.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
-img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
+.wbs-conn .wbs-main { flex:1; min-width:0 } svg.wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
 @media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
 .foot { margin-top:36px; text-align:center; color:var(--faint) }
 .sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
@@ -40,7 +42,7 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
   vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
 @media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
 </style><link rel="stylesheet" href="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="https://wardbecksystems.github.io/WBSps.ca/index.html">Index</a><a href="https://wardbecksystems.github.io/WBSps.ca/Home.html">Wiki home</a><a href="https://wardbecksystems.github.io/WBSps.ca/PAGES/Timeline.html">Timeline</a><a href="https://wardbecksystems.github.io/WBSps.ca/search.html">Search</a><a href="https://wardbecksystems.github.io/WBSps.ca/status.html">Status</a></div><h1>MLC6A</h1>
-<p><strong>▶ <a href="https://wardbecksystems.github.io/WBSps.ca/siumulation.html?plugin=mlc6a">Open the MLC6A simulation</a></strong> — front panel, operator tutorial, one second in slow motion, block diagram, schematics and how each control drives the firmware</p>
+<p><strong>▶ <a href="../SIMULATION/?plugin=mlc6a">Open the MLC6A simulation</a></strong> — front panel, operator tutorial, one second in slow motion, block diagram, schematics and how each control drives the firmware</p>
 <table>
 <thead>
 <tr>
@@ -59,7 +61,7 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
 </tr>
 <tr>
 <td>Try it</td>
-<td><a href="https://wardbecksystems.github.io/WBSps.ca/siumulation.html?plugin=mlc6a">full simulation: MLC6A</a> · <a href="https://wardbecksystems.github.io/WBSps.ca/kicad.html?m=MLC6A">KiCad symbol generator</a> · <a href="../../../_packages/MLC6A.zip">download package (zip)</a></td>
+<td><a href="../SIMULATION/?plugin=mlc6a">full simulation: MLC6A</a> · <a href="https://wardbecksystems.github.io/WBSps.ca/kicad.html?m=MLC6A">KiCad symbol generator</a> · <a href="https://github.com/WardBeckSystems/PRODUCTS.MLC/archive/refs/heads/main.zip">download package (zip)</a></td>
 </tr>
 <tr>
 <td>Earliest dated evidence</td>
@@ -79,10 +81,10 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
 </tr>
 <tr>
 <td>Folder</td>
-<td><a href="index.html">Products/METERING/MLC6A</a></td>
+<td><a href="https://github.com/WardBeckSystems/PRODUCTS.MLC/tree/main/MLC8%20%23Engineering%20%23TIM/MLC6A">Products/METERING/MLC6A</a></td>
 </tr>
 </tbody>
-</table><h2>Pictures</h2><div class="thumbs"><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MLC/MLC6A/19xx%20-%20MLC6A%20-%20Front.jpg"><img loading="lazy" src="19xx%20-%20MLC6A%20-%20Front.jpg" alt="" data-f="Products/METERING/MLC6A/19xx - MLC6A - Front.jpg" data-size="320" onerror="wbsOff(this)">19xx - MLC6A - Front.jpg</a><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MLC/MLC6A/19xx%20-%20MLC6A%20-%20Rear.jpg"><img loading="lazy" src="19xx%20-%20MLC6A%20-%20Rear.jpg" alt="" data-f="Products/METERING/MLC6A/19xx - MLC6A - Rear.jpg" data-size="320" onerror="wbsOff(this)">19xx - MLC6A - Rear.jpg</a></div>
+</table><h2>Pictures</h2><div class="thumbs"><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MLC/MLC6A/19xx%20-%20MLC6A%20-%20Front.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/PRODUCTS.MLC/main/MLC6%20%26%20MLC8%20-%20%23ARTWORK%20%23DA%20%232016/Pics/MLC6A%20Front.jpg" alt="" data-f="Products/METERING/MLC6A/19xx - MLC6A - Front.jpg" data-size="320" onerror="wbsOff(this)">19xx - MLC6A - Front.jpg</a><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MLC/MLC6A/19xx%20-%20MLC6A%20-%20Rear.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/PRODUCTS.MLC/main/MLC6%20%26%20MLC8%20-%20%23ARTWORK%20%23DA%20%232016/Pics/MLC6A%20Rear.jpg" alt="" data-f="Products/METERING/MLC6A/19xx - MLC6A - Rear.jpg" data-size="320" onerror="wbsOff(this)">19xx - MLC6A - Rear.jpg</a></div>
 <h2>Front panel</h2>
 <p><svg class="wbs-panel solo" data-m="MLC6A" data-n="" data-cat="METERING" role="img" aria-label="MLC6A front panel"></svg></p>
 <p><a id="software"></a></p>
@@ -399,23 +401,4 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
 <li>The curve sheet adds a black mechanical layer: 600 px (3.0 in) meter window, 0.685 in knob holes, 0.935 in MASTER hole, two 0.34 in PRESET cut-outs and twelve screw holes; the photo-measured screws were up to 18 px off. — <code>#MLC - #SERIES/MLC6 &amp; MLC8 - #ARTWORK #DA #2016/Obsolete/MLC6A-FRONT-SILK(CURVE).cdr</code></li>
 <li>The 2010 front-and-rear illustration uses live text: as converted, its captions overlap (“75 Ohm AES REF. INPUT” over “4 x 75 Ohm AES INPUTS”, “MLC-6A” over “MULTICHANNEL LEVEL CONTROL”), so only the rear connector labels are used. — <code>#MLC - #SERIES/XXX - MLC6A - #OBSOLETE #Archive/MLC6A (Front &amp; Rearview).cdr</code></li>
 <li>The rear illustration shows a DB-25 “AUX” marked “PLEASE REFER TO MANUAL”, but there is no MLC6A manual in the archive. — <code>#MLC - #SERIES/XXX - MLC6A - #OBSOLETE #Archive/MLC6A (Front &amp; Rearview).cdr</code></li>
-</ol>
-<details class="json"><summary>Contents (JSON)</summary><pre>{
- &quot;device&quot;: &quot;MLC6A&quot;,
- &quot;category&quot;: &quot;METERING&quot;,
- &quot;year&quot;: 2013,
- &quot;documents&quot;: [
-  {
-   &quot;file&quot;: &quot;Products/METERING/MLC8D/2018 - MLC8D - Rear.jpg&quot;,
-   &quot;year&quot;: 2018,
-   &quot;pages&quot;: 1,
-   &quot;holds&quot;: []
-  },
-  {
-   &quot;file&quot;: &quot;Products/METERING/MLC6A/19xx - MLC6A - Front.jpg&quot;,
-   &quot;year&quot;: null,
-   &quot;pages&quot;: 1,
-   &quot;holds&quot;: []
-  }
- ]
-}</pre></details><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_reels.js" defer></script><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_panel.js"></script><div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.kuzub.com">WBSps.Kuzub.com</a> · <a href="https://wbsps.ca">WBSps.ca</a><br><small>generated from MLC6A.md</small></div></article><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_scan.js?v=7792b3a7"></script></body></html>
+</ol><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_reels.js" defer></script><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_panel.js"></script><div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.ca">WBSps.ca</a><br><small>generated from MLC6A.md</small></div></article><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_scan.js?v=875e922b"></script></body></html>
