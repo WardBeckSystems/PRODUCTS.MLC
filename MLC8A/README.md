@@ -24,6 +24,12 @@ tags: ["product", "metering", "2010s"]
 | Variants | [MLC8](../MLC8/README.md), [MLC8-N](../MLC8-N/README.md), [MLC8B](../MLC8B/README.md), [MLC8C](../MLC8C/README.md), [MLC8D](../MLC8D/README.md) |
 | Folder | [Products/METERING/MLC8A](../Products/METERING/MLC8A/) |
 
+<!-- listings: Filtered Growth -->
+
+**For sale:** [1 listing seen for sale, pictures at full size](LISTINGS/README.md)
+
+<!-- /listings -->
+
 ## Front panel
 
 <svg class="wbs-panel solo" data-m="MLC8A" data-n="Multi-Channel Level Control" data-cat="METERING" role="img" aria-label="MLC8A front panel"></svg>
